@@ -47,7 +47,7 @@ function renderSide() {
   let h = '';
   for (let i = 0; i < Math.max(cap, G.bag.length); i++) {
     const cl = G.bag[i];
-    h += cl ? `<button class="bi" data-i="${i}" ${prep ? '' : 'disabled'} aria-label="${esc(IT[cl.id].name)}">${itemImg(cl.id, cl.lvl, 40)}</button>` : '<span class="bi empty"></span>';
+    h += cl ? `<button class="bi" data-i="${i}" ${prep ? '' : 'disabled'} aria-label="${esc(IT[cl.id].name)}">${itemImg(cl.id, cl.lvl, LAY.desk ? 96 : 40)}</button>` : '<span class="bi empty"></span>';
   }
   $('#bag').innerHTML = h; $('#bag').style.setProperty('--bagn', Math.min(12, Math.max(cap, G.bag.length)));
   $('#bag').classList.toggle('drop', !!hand && prep);

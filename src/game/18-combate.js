@@ -6,14 +6,19 @@ let CS = 1;
 const LAY = {desk: false, ks: 1, sx: 0, sy: 0, kb: 1, bx: 0, by: 0, split: SW, vx0: 0, vx1: SW, vy0: 0, vy1: H};
 const bbox = () => [WL - 24, CEIL - 24, WR + 24, SLOT_Y + TRON_H + 24]; // caja lógica de la mesa con su marco
 const isMob = () => document.documentElement.classList.contains('mob');
+function uiScale() {
+  const R = document.documentElement, desk = !isMob(); R.classList.toggle('desk', desk);
+  R.style.setProperty('--gz', desk ? Math.max(1, Math.min(2.2, innerWidth / 1500, innerHeight / 860)).toFixed(3) : '1');
+}
+uiScale(); addEventListener('resize', uiScale);
 function layoutCombat() {
   const cw = $('#sCombat .cwrap'); if (!cw) return;
   const desk = !isMob(); document.documentElement.classList.toggle('desk', desk);
   if (!desk) return;
-  document.documentElement.style.setProperty('--hudh', ($('#hud') ? $('#hud').offsetHeight : 0) + 'px');
+  document.documentElement.style.setProperty('--hudh', ($('#hud') ? $('#hud').getBoundingClientRect().height : 0) + 'px');
   const BBOX = bbox(), ch = cw.clientHeight, st = $('#sCombat .cstrip'), bw0 = BBOX[2] - BBOX[0], bh0 = BBOX[3] - BBOX[1];
   for (let k = 0; k < 3; k++) { // la altura de la tira depende del ancho de la columna: dos pasadas bastan
-    const hs = st ? st.offsetHeight : 0, kb = Math.max(.6, (ch - hs - 34) / bh0);
+    const hs = st ? st.getBoundingClientRect().height : 0, kb = Math.max(.6, (ch - hs - 34) / bh0);
     const bw = Math.round(Math.max(420, Math.min(kb * bw0, innerWidth * .46))) + 28;
     if (cw.style.getPropertyValue('--bw') === bw + 'px') break;
     cw.style.setProperty('--bw', bw + 'px');

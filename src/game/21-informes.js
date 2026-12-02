@@ -1,7 +1,7 @@
 // ---------- Datos de partidas (para balancear) ----------
 // Versión del juego: se sube en cada publicación y viaja con cada informe de partida.
-const GAME_VERSION = '0.88';
-const GAME_BUILD = '2026-12-02 · combate a pantalla completa';
+const GAME_VERSION = '0.89';
+const GAME_BUILD = '2026-12-02 · interfaz escalada a pantalla completa';
 document.getElementById('tVer').innerHTML = `<span>Versión</span><b>${GAME_VERSION}</b>`;
 let lastReport = null;
 function reportText() {

@@ -1,6 +1,9 @@
 // ---------- Novedades (changelog) ----------
 // La primera entrada es siempre la versión actual (GAME_VERSION). Añade una nueva arriba en cada versión.
 const CHANGELOG = [
+  {v: '0.89', date: '2 dic 2026', sec: [
+    ['Interfaz', ['Toda la interfaz escala con la pantalla en PC: menú, campamento, grimorio, mapa, tienda y ventanas', 'Iconos más grandes en la mochila']],
+  ]},
   {v: '0.88', date: '2 dic 2026', sec: [
     ['Interfaz', ['Combate rediseñado para pantalla completa: el escenario ocupa todo el lado izquierdo con el suelo más abajo, la mesa va a la derecha a toda altura con la mochila y los controles debajo', 'La ventana de recompensas escala con la pantalla y ya no tapa a tu personaje']],
   ]},

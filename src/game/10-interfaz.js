@@ -68,6 +68,9 @@ $('#mbox').addEventListener('click', e => {
 $('#mbox').addEventListener('input', e => { if (MH.input) MH.input(e.target); });
 function toast(msg) { const d = document.createElement('div'); d.textContent = msg; $('#toast').appendChild(d); setTimeout(() => d.remove(), 2200); }
 const TT = $('#tt');
+// Escala de interfaz en PC (zoom CSS): left/top quedan multiplicados por el zoom y offsetWidth no lo incluye.
+const ZZ = el => parseFloat(getComputedStyle(el).zoom) || 1;
+const zsz = el => { const z = ZZ(el); return [el.offsetWidth * z, el.offsetHeight * z, z]; };
 // Palabras clave coloreadas con icono en las descripciones; Shift muestra su explicación al lado.
 const KWT = [
   [/quemaduras?|en llamas/gi, 'quemadura', 'flame'], [/envenen\w*|venenos?/gi, 'veneno', 'drop'], [/escarcha|congel\w*/gi, 'escarcha', 'gem'],
@@ -92,14 +95,14 @@ function showTT2() {
   if (!ks.length) { TT2.hidden = true; return; }
   TT2.innerHTML = ks.map(k => { const d = kwDef(k); return `<div><b style="color:${d.c}">${d.n}</b><span class="dim">${d.t}</span></div>`; }).join('');
   TT2.hidden = false;
-  const r = TT.getBoundingClientRect(), w = TT2.offsetWidth, h = TT2.offsetHeight;
-  TT2.style.left = (r.right + 8 + w < innerWidth ? r.right + 8 : Math.max(6, r.left - w - 8)) + 'px';
-  TT2.style.top = Math.max(6, Math.min(r.top, innerHeight - h - 6)) + 'px';
+  const r = TT.getBoundingClientRect(), [w, h, z] = zsz(TT2);
+  TT2.style.left = (r.right + 8 + w < innerWidth ? r.right + 8 : Math.max(6, r.left - w - 8)) / z + 'px';
+  TT2.style.top = Math.max(6, Math.min(r.top, innerHeight - h - 6)) / z + 'px';
 }
 addEventListener('keydown', e => { if (e.key === 'Shift' && !shiftOn) { shiftOn = true; showTT2(); } });
 addEventListener('keyup', e => { if (e.key === 'Shift') { shiftOn = false; TT2.hidden = true; } });
 addEventListener('blur', () => { shiftOn = false; TT2.hidden = true; });
-function showTT(html, x, y) { TT.innerHTML = html + (/data-k=/.test(html) ? '<small class="tthint">Mantén Shift para ver los efectos</small>' : ''); TT.hidden = false; const w = TT.offsetWidth, h = TT.offsetHeight; TT.style.left = Math.max(6, Math.min(x + 16, innerWidth - w - 6)) + 'px'; TT.style.top = Math.max(6, Math.min(y + 16, innerHeight - h - 6)) + 'px'; showTT2(); }
+function showTT(html, x, y) { TT.innerHTML = html + (/data-k=/.test(html) ? '<small class="tthint">Mantén Shift para ver los efectos</small>' : ''); TT.hidden = false; const [w, h, z] = zsz(TT); TT.style.left = Math.max(6, Math.min(x + 16, innerWidth - w - 6)) / z + 'px'; TT.style.top = Math.max(6, Math.min(y + 16, innerHeight - h - 6)) / z + 'px'; showTT2(); }
 const hideTT = () => { TT.hidden = true; TT2.hidden = true; };
 document.addEventListener('pointerover', e => {
   const el = e.target.closest && e.target.closest('[data-tt]'); if (!el) return;
@@ -120,11 +123,11 @@ function cardPopShow(card) {
   CPOP.style.setProperty('--pe', getComputedStyle(card).getPropertyValue('--edge') || '#5e3d51');
   CPOP.innerHTML = `${nm ? `<b>${nm.innerHTML}</b>` : ''}${sm ? `<small>${sm.innerHTML}</small>` : ''}<ul>${ul.innerHTML}</ul>`;
   CPOP.hidden = false;
-  const r = card.getBoundingClientRect(), w = CPOP.offsetWidth, h = CPOP.offsetHeight;
+  const r = card.getBoundingClientRect(), [w, h, z] = zsz(CPOP);
   // Debajo de la tarjeta (o encima si no cabe), centrado en ella: no tapa a las otras opciones.
   const x = Math.max(6, Math.min(innerWidth - w - 6, r.left + r.width / 2 - w / 2));
   const y = r.bottom + 10 + h <= innerHeight - 6 ? r.bottom + 10 : Math.max(6, r.top - h - 10);
-  CPOP.style.left = x + 'px'; CPOP.style.top = y + 'px';
+  CPOP.style.left = x / z + 'px'; CPOP.style.top = y / z + 'px';
 }
 const cardPopHide = () => { CPOP.hidden = true; };
 document.addEventListener('mouseover', e => { const c = e.target.closest && e.target.closest('.modal.stage .card'); if (c) cardPopShow(c); else if (!CPOP.hidden) cardPopHide(); });

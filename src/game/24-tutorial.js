@@ -95,17 +95,18 @@ function tip(id) {
 function coachPlace() {
   const box = $('#coach'), ring = $('#coachRing');
   if (box.hidden) return;
-  if (coachTip) { ring.hidden = true; box.style.left = (innerWidth - box.offsetWidth) / 2 + 'px'; box.style.top = innerHeight - box.offsetHeight - 16 + 'px'; return; }
+  const [BW, BH, z] = zsz(box), at = (x, y) => { box.style.left = x / z + 'px'; box.style.top = y / z + 'px'; };
+  if (coachTip) { ring.hidden = true; at((innerWidth - BW) / 2, innerHeight - BH - 16); return; }
   if (coachStep === null) return;
   const st = TUT[coachStep], el = st.anchor && st.anchor();
   let r = el ? (el.getBoundingClientRect ? el.getBoundingClientRect() : el) : null;
   if (r && !r.width) r = null;
   if (r) {
     ring.hidden = false; Object.assign(ring.style, {left: r.left - 6 + 'px', top: r.top - 6 + 'px', width: r.width + 12 + 'px', height: r.height + 12 + 'px'});
-    const bw = box.offsetWidth, bh = box.offsetHeight;
+    const bw = BW, bh = BH;
     let x = r.left + r.width + 16, y = r.top;
     if (x + bw > innerWidth - 8) x = r.left - bw - 16;
     if (x < 8) { x = Math.max(8, Math.min(innerWidth - bw - 8, r.left)); y = r.top + r.height + 14; if (y + bh > innerHeight - 8) y = Math.max(8, r.top - bh - 14); }
-    box.style.left = x + 'px'; box.style.top = Math.max(8, Math.min(innerHeight - bh - 8, y)) + 'px';
-  } else { ring.hidden = true; box.style.left = (innerWidth - box.offsetWidth) / 2 + 'px'; box.style.top = innerHeight * .35 + 'px'; }
+    at(x, Math.max(8, Math.min(innerHeight - bh - 8, y)));
+  } else { ring.hidden = true; at((innerWidth - BW) / 2, innerHeight * .35); }
 }
