@@ -97,7 +97,6 @@ function toonScene(g, th, boss, t) {
     g.save(); g.globalCompositeOperation = 'lighter';
     for (const [x, y, z] of cbgT) { if (x < -120 || x > SW + 120) continue; const fl = .75 + Math.sin(t * 11 + x) * .12 + Math.sin(t * 6.3 + y) * .1, R = 170 * z * fl; const lg = g.createRadialGradient(x, y, 2, x, y, R); lg.addColorStop(0, `rgba(255,170,70,${.2 * fl})`); lg.addColorStop(1, 'rgba(255,120,40,0)'); g.fillStyle = lg; g.fillRect(x - R, y - R, R * 2, R * 2); }
     g.restore();
-    if (boss) { g.fillStyle = '#ff204014'; g.fillRect(0, 0, SW, H); }
     return;
   }
   toonWall(g, -20, -20, SW + 40, GROUND + 22, th);

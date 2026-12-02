@@ -81,12 +81,13 @@ async function endShot() {
   if (sh.pierce || has('flecha')) { let rem = main; const order = [t0, ...CB.enemies.filter(e => e.alive && e !== t0)].filter(Boolean); for (const e of order) { if (rem <= 0) break; rem = dealTo(e, rem, true); } }
   else if (t0 && main) dealTo(t0, main, true);
   if (total) { addShake(Math.min(24, 4 + Math.log2(total + 1) * 2)); sfx.impact(total); }
-  // Barril de pólvora / Ánfora de peste: estado a todos según el daño del tiro
+  // Barril de pólvora / Ánfora de peste: la quemadura o el veneno que ya tienen los enemigos sube un %
   for (const [k, col, nm] of [['endBurn', '#ff9a3c', 'quemadura'], ['endPoison', '#8de05a', 'veneno']]) {
-    if (!sh[k] || !total) continue; const v = Math.min(Number.MAX_VALUE, Math.round(Math.min(total, Number.MAX_VALUE) * sh[k] / 100));
-    for (const e of CB.enemies) if (e.alive) { if (k === 'endBurn') e.burn += v; else e.poison += v; float(e.x, e.y - 90, `+${bigN(v)} ${nm}`, col, 28); }
-    stt(k === 'endBurn' ? 'burn' : 'poison', 0);
+    if (!sh[k]) continue;
+    for (const e of CB.enemies) { if (!e.alive) continue; const cur = k === 'endBurn' ? e.burn : e.poison, add = Math.max(cur > 0 ? 1 : 0, Math.round(cur * sh[k] / 100)); if (add <= 0) continue;
+      if (k === 'endBurn') e.burn += add; else e.poison += add; float(e.x, e.y - 90, `+${bigN(add)} ${nm}`, col, 28); }
   }
+
   { const frac = CB.enemies.reduce((a, o) => a + Math.max(0, ((hp0.get(o) ?? o.hp) - Math.max(0, o.hp))) / Math.max(1, o.max), 0);
     const lp = (sh.leech || 0) * 2 + (has('sed') ? RV('sed', 6) : 0) + (isChar('vampiresa') ? 8 : 0);
     if (lp && frac > 0) { const h = Math.max(1, Math.round(G.P.max * lp / 100 * frac)); if (has('sed')) rs('sed', Math.round(G.P.max * RV('sed', 6) / 100 * frac)); float(PX, PY - 110, `+${bigN(healP(h))} vida`, '#e0484f', 26); }

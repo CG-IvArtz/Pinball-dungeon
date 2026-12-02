@@ -1,6 +1,10 @@
 // ---------- Novedades (changelog) ----------
 // La primera entrada es siempre la versión actual (GAME_VERSION). Añade una nueva arriba en cada versión.
 const CHANGELOG = [
+  {v: '0.76', date: '2 dic 2026', sec: [
+    ['Piezas', ['Barril de pólvora y Ánfora de peste: al final del tiro suben un 10% la quemadura o el veneno que ya tienen los enemigos (más con el nivel)']],
+    ['Interfaz', ['Las maldiciones de los jefes aparecen como pasiva en su ficha', 'Quitado el tinte rojo que se veía como un recuadro en los combates contra jefes', 'Aviso para recargar cuando hay una versión nueva publicada']],
+  ]},
   {v: '0.75', date: '2 dic 2026', sec: [
     ['Piezas', ['Las piezas de un uso por combate ahora son hexagonales y muestran sus usos con rombos', 'Tienen tantos usos por combate como su nivel (1, 2 o 3)', 'Barril de pólvora: al final del tiro suma un 5% de daño y quema a todos un 10% del daño del tiro', 'Ánfora de peste: igual, pero con veneno']],
   ]},
@@ -59,3 +63,14 @@ function openNews(back) {
 }
 refreshNewsBadge();
 document.getElementById('tVer').addEventListener('click', () => openNews());
+// Aviso de versión nueva: la web publicada puede quedarse en caché; si hay otra versión, se ofrece recargar.
+function checkUpdate() {
+  if (!/^https?:/.test(location.protocol)) return;
+  fetch('version.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(j => {
+    if (!j || !j.v || j.v === GAME_VERSION || document.getElementById('updBar')) return;
+    const b = document.createElement('button'); b.id = 'updBar'; b.className = 'upd';
+    b.innerHTML = `Hay una versión nueva (v${esc(j.v)}). <b>Pulsa para actualizar</b>`;
+    b.onclick = () => { saveRun(); location.reload(); }; document.body.appendChild(b);
+  }).catch(() => {});
+}
+checkUpdate(); setInterval(checkUpdate, 3 * 60 * 1000);

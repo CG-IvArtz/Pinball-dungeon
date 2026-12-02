@@ -180,7 +180,6 @@ function draw() {
       g.beginPath(); g.ellipse(e.x, GROUND - 2, 50 * e.s, 10, 0, 0, 7); g.stroke(); g.setLineDash([]);
     }
   });
-  if (CB.curse) { g.font = `20px ${FD}`; const cw = g.measureText('Maldición: ' + DATA.curses[CB.curse].name).width + 18; CB.curseW = cw; g.fillStyle = '#3a0a12dd'; g.fillRect(12, CB.kind === 'boss' ? 70 : 12, cw, 26); g.strokeStyle = '#ff6b6b'; g.lineWidth = 1.5; g.strokeRect(12, CB.kind === 'boss' ? 70 : 12, cw, 26); txt('Maldición: ' + DATA.curses[CB.curse].name, 20, (CB.kind === 'boss' ? 70 : 12) + 13, '#ff8a8a', 20, 'left'); }
   // Lectura del tiro (sin barra)
   const sh = CB.shot;
   if (sh && (CB.mode === 'shot' || CB.mode === 'resolve')) {

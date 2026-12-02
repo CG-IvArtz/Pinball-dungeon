@@ -41,8 +41,8 @@ function describe(cl) {
   if (d.burnMul) L.push(`Multiplica ×${fmt(stat(cl, 'burnMul'))} la quemadura del objetivo (una vez por tiro)`);
   if (d.poison) L.push(`+${stat(cl, 'poison')} veneno`);
   if (d.endDmgPct) L.push(`Al final del tiro: +${fmt(stat(cl, 'endDmgPct'))}% de daño`);
-  if (d.endBurnPct) L.push(`y quemadura a todos igual al ${fmt(stat(cl, 'endBurnPct'))}% del daño del tiro`);
-  if (d.endPoisonPct) L.push(`y veneno a todos igual al ${fmt(stat(cl, 'endPoisonPct'))}% del daño del tiro`);
+  if (d.endBurnPct) L.push(`y la quemadura de todos los enemigos sube un ${fmt(stat(cl, 'endBurnPct'))}%`);
+  if (d.endPoisonPct) L.push(`y el veneno de todos los enemigos sube un ${fmt(stat(cl, 'endPoisonPct'))}%`);
   if (d.poisonAll) L.push(`+${stat(cl, 'poisonAll')} veneno a todos`);
   if (d.poisonMul) L.push(`Multiplica ×${fmt(stat(cl, 'poisonMul'))} el veneno del objetivo (una vez por tiro)`);
   if (d.poisonSpread) L.push(`Contagia el ${Math.round(stat(cl, 'poisonSpread') * 100)}% del veneno del objetivo a los demás`);

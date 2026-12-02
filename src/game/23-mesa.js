@@ -88,7 +88,6 @@ function canvasTT(e, x, y) {
   const cl = hover && G.board[hover[1]][hover[0]], ei = x < SW ? enemyAt(x, y) : -1;
   const it = CB.enemies.find(en => en.alive && Math.abs(x - en.x) < 36 && Math.abs(y - intentY(en)) < 17);
   const stE = CB.enemies.find(en => en.alive && Math.abs(y - (GROUND + 44)) < 14 && Math.abs(x - en.x) < 60);
-  if (CB.curse && x < 12 + (CB.curseW || 190) && x > 12 && Math.abs(y - ((CB.kind === 'boss' ? 70 : 12) + 13)) < 14) { showTT(`<b>${DATA.curses[CB.curse].name}</b><span class="dim">${DATA.curses[CB.curse].text}</span>`, e.clientX, e.clientY); return; }
   if (it) { const mv = curMove(it), [t, d] = intentInfo(mv, it); showTT(`<b>${t}</b><span class="dim">${d}</span>`, e.clientX, e.clientY); return; }
   if (stE && (stE.armor || stE.burn || stE.poison || stE.str)) { showTT(`<b>Estados</b><ul>${stE.armor ? `<li>Armadura ${stE.armor}: bloquea daño de tu próximo tiro.</li>` : ''}${stE.burn ? `<li>Quemadura ${stE.burn}: al final del turno hace su valor y se reduce a la mitad.</li>` : ''}${stE.poison ? `<li>Veneno ${stE.poison}: al final del turno hace su valor y baja 1.</li>` : ''}${stE.str ? `<li>Fuerza +${stE.str}: sus ataques hacen más daño.</li>` : ''}</ul>`, e.clientX, e.clientY); return; }
   if (Math.abs(x - PX) < 60 && y > PY - 70 && y < GROUND + 60 && x < SW) { showTT(`<b>${esc(CH[G.char].name)}</b><span class="dim">${Math.max(0, G.P.hp)}/${G.P.max} vida · ${esc(CH[G.char].passive)}</span><ul>${G.P.armor ? `<li>Armadura ${G.P.armor}: bloquea daño este turno.</li>` : ''}${G.P.weak ? `<li>Debilidad ${G.P.weak}: tu próximo tiro hace −25%.</li>` : ''}${G.P.poison ? `<li>Veneno ${G.P.poison}: pierdes vida al final de cada turno.</li>` : ''}</ul>`, e.clientX, e.clientY); return; }
@@ -96,7 +95,7 @@ function canvasTT(e, x, y) {
     showTT(itemTT(cl, sameMerge(hand, cl) ? `<div class="fus">Soltar aquí: sube a nivel ${cl.lvl + 1}</div>` : ''), e.clientX, e.clientY);
   } else if (ei >= 0) {
     const en = CB.enemies[ei], mv = curMove(en);
-    const pas = en.affix && en.affix !== 'regenera' ? `<br><span style="color:#ff9a3c">${DATA.affixes[en.affix].name}: ${DATA.affixes[en.affix].text}</span>` : '';
+    const pas = (en.affix && en.affix !== 'regenera' ? `<br><span style="color:#ff9a3c">${DATA.affixes[en.affix].name}: ${DATA.affixes[en.affix].text}</span>` : '') + (en.d.boss && CB.curse && DATA.curses[CB.curse] ? `<br><span style="color:#ff8a8a">${esc(DATA.curses[CB.curse].name)}: ${esc(DATA.curses[CB.curse].text)}</span>` : '');
     showTT(`<b>${esc(en.d.name)}</b><span class="dim">${bigN(en.hp)}/${bigN(en.max)} vida</span>${pas}${en.d.phase2 && !en.ph2 ? `<br><span style="color:#ff9a3c">Al bajar del ${Math.round(en.d.phase2.at * 100)}% de vida: ${esc(en.d.phase2.text)}</span>` : ''}`, e.clientX, e.clientY);
   } else if (y > SLOT_Y && y < SLOT_Y + TRON_H && x > WL && x < WR) {
     const sw = (WR - WL) / G.slots.length, i = Math.max(0, Math.min(4, Math.floor((x - WL) / sw)));
