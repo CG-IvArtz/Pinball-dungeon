@@ -111,6 +111,7 @@ $('#mapSvg').addEventListener('click', e => { const g = e.target.closest('.mn.re
 $('#mapSvg').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.mn.reach')) { e.preventDefault(); enterNode(e.target.closest('.mn').dataset.node); } });
 function enterNode(id) {
   const n = G.map.nodes[id]; if (!n || !reachable().includes(id)) return;
+  coachEvent('node');
   audio(); sfx.ui();
   G.node = id; G.row = n.r; (G.trail = G.trail || []).push({a: G.act, t: n.type});
   const A = DATA.acts[AI()];

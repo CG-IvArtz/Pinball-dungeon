@@ -2,20 +2,20 @@
 // Una partida guiada, por lecciones cortas. Cada paso o espera a que hagas algo (wait) o se cierra con un botón (btn).
 // Los pasos con "on" esperan a que llegue ese momento del juego antes de aparecer.
 const TUT = [
-  {on: 'map', ch: 'El descenso', title: 'El mapa', text: 'Bajas sala a sala hasta el guardián de cada acto. Las salas iluminadas son las que puedes alcanzar.', todo: 'Entra en el combate iluminado.', anchor: () => document.querySelector('.mn.reach'), wait: 'prep'},
-  {ch: 'Tu mesa', title: 'La mesa', text: 'Aquí cae la bola. Cada pieza que toca hace su efecto: las espadas pegan, los escudos dan armadura, las piedras rebotan y suman un poco.', anchor: () => canvasRect(GX, GY, 380, 380), btn: 'Entendido'},
-  {ch: 'Tu mesa', title: 'Coloca una pieza', text: 'Tienes una espada nueva en la mochila.', todo: 'Arrástrala a una casilla vacía de la mesa.', anchor: () => $('#bag'), wait: 'placed', arg: 'espada'},
-  {ch: 'Tu mesa', title: 'Cadenas', text: 'La flecha de la espada señala a una vecina: cuando la bola golpea la espada, también activa esa pieza. Un golpe, dos efectos.', todo: 'Gira la espada con R, la rueda o el botón Girar.', anchor: () => canvasRect(GX, GY, 380, 380), wait: 'rotate'},
-  {ch: 'Combate', title: 'Intenciones', text: 'Sobre cada enemigo ves lo que hará en su turno. Si va a pegar fuerte, la armadura de tus escudos lo frena.', anchor: () => canvasRect(190, 40, 310, 340), btn: 'Entendido'},
+  {on: 'map', ch: 'El descenso', title: 'El mapa', until: ['prep'], text: 'Bajas sala a sala hasta el guardián de cada acto. Las salas iluminadas son las que puedes alcanzar.', todo: 'Entra en el combate iluminado.', anchor: () => document.querySelector('.mn.reach'), wait: 'prep'},
+  {ch: 'Tu mesa', title: 'La mesa', until: ['placed', 'fight'], text: 'Aquí cae la bola. Cada pieza que toca hace su efecto: las espadas pegan, los escudos dan armadura, las piedras rebotan y suman un poco.', anchor: () => canvasRect(GX, GY, 380, 380), btn: 'Entendido'},
+  {ch: 'Tu mesa', title: 'Coloca una pieza', until: ['fight'], text: 'Tienes una espada nueva en la mochila.', todo: 'Arrástrala a una casilla vacía de la mesa.', anchor: () => $('#bag'), wait: 'placed', arg: 'espada'},
+  {ch: 'Tu mesa', title: 'Cadenas', until: ['fight'], text: 'La flecha de la espada señala a una vecina: cuando la bola golpea la espada, también activa esa pieza. Un golpe, dos efectos.', todo: 'Gira la espada con R, la rueda o el botón Girar.', anchor: () => canvasRect(GX, GY, 380, 380), wait: 'rotate'},
+  {ch: 'Combate', title: 'Intenciones', until: ['fight'], text: 'Sobre cada enemigo ves lo que hará en su turno. Si va a pegar fuerte, la armadura de tus escudos lo frena.', anchor: () => canvasRect(190, 40, 310, 340), btn: 'Entendido'},
   {ch: 'Combate', title: '¡A luchar!', text: 'La mesa está lista. Puedes volver a colocar piezas antes de cada combate, nunca durante.', todo: 'Pulsa Combatir.', anchor: () => $('#bFight'), wait: 'fight'},
   {ch: 'Combate', title: 'Apunta y lanza', text: 'Mueve el puntero para apuntar: la línea muestra la salida de la bola. Busca tus mejores piezas.', todo: 'Haz clic en la mesa para lanzar.', anchor: () => canvasRect(GX, GY - 40, 380, 120), wait: 'launch'},
-  {on: 'resolved', ch: 'Combate', title: 'Daño × multiplicador', text: 'Las piezas suman daño; la tronera donde cae la bola suma multiplicador. Al final se multiplican: ahí salen los números grandes.', anchor: () => canvasRect(WL, SLOT_Y, WR - WL, TRON_H), btn: 'Entendido'},
-  {ch: 'Combate', title: 'Su turno', text: 'Después de tus lanzamientos actúan los enemigos. La parte clara de su barra de vida es el daño que les vas a quitar.', anchor: () => canvasRect(190, 40, 310, 340), btn: 'Seguir luchando'},
-  {on: 'reward', ch: 'Botín', title: 'Elige una pieza', text: 'Tras cada victoria eliges botín. Busca piezas que se potencien: veneno con lo que aprovecha veneno, armadura con lo que pega según tu armadura…', todo: 'Coge una (o pasa por 5 oro).', anchor: () => document.querySelector('#mbox .cards:last-of-type'), wait: 'pick'},
-  {on: 'map', ch: 'El descenso', title: 'Rutas', text: 'Los caminos se cruzan: tiendas, forjas, pozos, eventos, élites y altares. Cada sala que pises por primera vez te la explicaré allí mismo.', anchor: () => $('#legend'), btn: 'Entendido'},
-  {on: 'prep', ch: 'Fusión', title: 'Dos iguales, una mejor', text: 'Te he dado otra piedra. Dos piezas iguales del mismo nivel se funden en una de nivel superior.', todo: 'Suelta la piedra de la mochila sobre la piedra de la mesa.', anchor: () => $('#bag'), wait: 'fused'},
-  {ch: 'Reliquias', title: 'Reliquias', text: 'Arriba llevas tus reliquias: efectos pasivos para toda la partida. Los huecos son limitados; si encuentras otra con todo lleno, vendes una (15 oro) para hacerle sitio.', anchor: () => $('#hRel'), btn: 'Entendido'},
-  {ch: 'Listo', title: '¡A por todas!', text: 'Ya sabes lo esencial. El Grimorio guarda todo lo que vayas descubriendo, y te dejaré una pista la primera vez que entres en cada sala.', anchor: null, btn: 'Terminar'},
+  {on: 'resolved', ch: 'Combate', title: 'Daño × multiplicador', until: ['reward', 'map'], text: 'Las piezas suman daño; la tronera donde cae la bola suma multiplicador. Al final se multiplican: ahí salen los números grandes.', anchor: () => canvasRect(WL, SLOT_Y, WR - WL, TRON_H), btn: 'Entendido'},
+  {ch: 'Combate', title: 'Su turno', until: ['reward', 'map'], text: 'Después de tus lanzamientos actúan los enemigos. La parte clara de su barra de vida es el daño que les vas a quitar.', anchor: () => canvasRect(190, 40, 310, 340), btn: 'Seguir luchando'},
+  {on: 'reward', ch: 'Botín', title: 'Elige una pieza', until: ['map'], text: 'Tras cada victoria eliges botín. Busca piezas que se potencien: veneno con lo que aprovecha veneno, armadura con lo que pega según tu armadura…', todo: 'Coge una (o pasa por 5 oro).', anchor: () => document.querySelector('#mbox .cards:last-of-type'), wait: 'pick'},
+  {on: 'map', ch: 'El descenso', title: 'Rutas', until: ['node'], text: 'Los caminos se cruzan: tiendas, forjas, pozos, eventos, élites y altares. Cada sala que pises por primera vez te la explicaré allí mismo.', anchor: () => $('#legend'), btn: 'Entendido'},
+  {on: 'prep', ch: 'Fusión', title: 'Dos iguales, una mejor', until: ['fight'], text: 'Te he dado otra piedra. Dos piezas iguales del mismo nivel se funden en una de nivel superior.', todo: 'Suelta la piedra de la mochila sobre la piedra de la mesa.', anchor: () => $('#bag'), wait: 'fused'},
+  {ch: 'Reliquias', title: 'Reliquias', until: ['fight', 'node'], text: 'Arriba llevas tus reliquias: efectos pasivos para toda la partida. Los huecos son limitados; si encuentras otra con todo lleno, vendes una (15 oro) para hacerle sitio.', anchor: () => $('#hRel'), btn: 'Entendido'},
+  {ch: 'Listo', title: '¡A por todas!', until: ['fight', 'node'], text: 'Ya sabes lo esencial. El Grimorio guarda todo lo que vayas descubriendo, y te dejaré una pista la primera vez que entres en cada sala.', anchor: null, btn: 'Terminar'},
 ];
 
 // Pistas de un solo uso: aparecen la primera vez que ves algo, en cualquier partida.
@@ -36,9 +36,22 @@ const tutOn = () => G && G.tut >= 0 && G.tut < TUT.length;
 
 function coachEvent(ev, arg) {
   if (!tutOn()) return;
+  // Avanza por los pasos que este momento cumple (wait) o deja atrás (until), para que nunca quede una tarjeta fuera de lugar.
+  let moved = false;
+  while (tutOn()) {
+    const st = TUT[G.tut], live = coachStep !== null || !st.on;
+    if ((live && st.wait === ev && (!st.arg || arg === st.arg)) || (st.until && st.until.includes(ev))) { coachAdvance(); moved = true; continue; }
+    break;
+  }
+  if (!tutOn()) { coachHide(); return; }
   const st = TUT[G.tut];
-  if (coachStep === null) { if (st.on === ev) setTimeout(() => coachShow(), 250); return; }
-  if (st.wait === ev && (!st.arg || arg === st.arg)) coachNext();
+  if (coachStep === null && st.on === ev) setTimeout(() => { if (tutOn() && TUT[G.tut] === st && coachStep === null) coachShow(); }, 250);
+  else if (moved && !st.on) setTimeout(() => { if (tutOn() && TUT[G.tut] === st && coachStep === null) coachShow(); }, 200);
+}
+// Pasa al siguiente paso sin mostrarlo (coachEvent decide si toca mostrarlo).
+function coachAdvance() {
+  coachHide(); G.tut++; saveRun();
+  if (G.tut >= TUT.length) { G.tut = -1; META.tutDone = true; saveMeta(); }
 }
 function coachCard(head, title, text, todo, btns) {
   const box = $('#coach');
@@ -57,9 +70,8 @@ function coachShow() {
   $('#coachSkip').onclick = coachSkip;
 }
 function coachNext() {
-  coachHide(); G.tut++; saveRun();
-  if (G.tut >= TUT.length) { G.tut = -1; META.tutDone = true; saveMeta(); return; }
-  const st = TUT[G.tut]; if (!st.on) setTimeout(coachShow, 200);
+  coachAdvance();
+  if (tutOn() && !TUT[G.tut].on) setTimeout(() => { if (tutOn() && coachStep === null) coachShow(); }, 200);
 }
 function coachSkip() {
   coachHide(); if (G) { G.tut = -1; saveRun(); } META.tutDone = true; saveMeta();

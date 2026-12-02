@@ -1,0 +1,39 @@
+// ---------- Novedades (changelog) ----------
+// La primera entrada es siempre la versión actual (GAME_VERSION). Añade una nueva arriba en cada versión.
+const CHANGELOG = [
+  {v: '0.69', date: '2 dic 2026', sec: [
+    ['Interfaz', ['Novedades en el menú principal, con los cambios de cada versión', 'Pulsa la versión del menú para abrirlas']],
+    ['Tutorial', ['Las tarjetas ya no se quedan fuera de lugar si te adelantas: al ganar de un tiro o al entrar en una sala, pasa a la siguiente']],
+  ]},
+  {v: '0.68', date: '2 dic 2026', sec: [
+    ['Enemigos', ['18 enemigos nuevos pintados a mano: actos 4 y 5, jefes incluidos', 'Ya no queda ningún enemigo dibujado por código']],
+    ['Mesa', ['La bola se comporta igual a cualquier velocidad', 'Las runas tienen formas distintas (línea, V, Y y X) y ganan una flecha a nivel 3', 'La Alabarda activa en X', 'Corregidas las flechas de las piezas fusionadas en el altar']],
+    ['Equilibrio', ['Regenerador: 3% por turno y se anula con quemadura o veneno', 'Espinas: como mucho un 35% de tu vida máxima por tiro', 'Coraza de púas: quita un 4% de la vida máxima del atacante', 'Pozo: beber también cura la vida máxima ganada']],
+    ['Interfaz', ['Vista previa de daño ajustada a la barra de vida']],
+  ]},
+  {v: '0.67', date: '2 dic 2026', sec: [
+    ['Sistemas', ['Eliminadas las gemas y el joyero', 'Eliminado el relicario: si no tienes hueco, vendes una reliquia para coger otra']],
+    ['Tutorial', ['Tutorial nuevo por lecciones, con progreso y opción de saltarlo', 'Pistas la primera vez que entras en cada sala (desactivables en Ajustes)']],
+    ['Contenido', ['El evento Veta cristalina ahora da oro']],
+    ['Interfaz', ['Versión visible en el menú principal']],
+  ]},
+  {v: '0.66', date: 'nov 2026', sec: [
+    ['Enemigos', ['18 enemigos pintados a mano (tandas 1 a 3)', 'Los enemigos pisan el suelo y tienen tamaños ajustados']],
+    ['Plataformas', ['Modo móvil: combate, menús y ventanas adaptados', 'El juego se publica en la web y se actualiza solo']],
+  ]},
+];
+
+function newsUnseen() { return META.newsSeen !== GAME_VERSION; }
+function refreshNewsBadge() { const b = document.getElementById('bNews'); if (b) b.classList.toggle('fresh', newsUnseen()); }
+function openNews(back) {
+  META.newsSeen = GAME_VERSION; saveMeta(); refreshNewsBadge();
+  let open = 0;
+  const render = () => modal(`<div class="frame newsbox"><h2>Novedades</h2>
+    <div class="nw-tabs">${CHANGELOG.map((c, i) => `<button class="${i === open ? 'on' : ''}" data-m="v${i}">v${c.v}${i === 0 ? ' <i>actual</i>' : ''}</button>`).join('')}</div>
+    <div class="nw-body"><p class="nw-date">${esc(CHANGELOG[open].date)}</p>${CHANGELOG[open].sec.map(([h, L]) => `<h3>${esc(h)}</h3><ul>${L.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</div>
+    <button class="btn go" data-m="close" style="margin-top:14px">Cerrar</button></div>`,
+    Object.assign({close() { back ? back() : closeModal(); }}, ...CHANGELOG.map((_, i) => ({[`v${i}`]() { open = i; render(); }}))));
+  render();
+}
+refreshNewsBadge();
+document.getElementById('tVer').addEventListener('click', () => openNews());

@@ -274,6 +274,6 @@ $('#bLog').addEventListener('click', () => { audio(); if ($('#modal').hidden) op
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-go]'); if (!b) return;
   audio(); sfx.ui();
-  ({title: goTitle, chars: goChars, camp: goCamp, grim: () => openGrim(), opts: () => openOpts(), continue: continueRun})[b.dataset.go]();
+  ({title: goTitle, chars: goChars, camp: goCamp, grim: () => openGrim(), opts: () => openOpts(), news: () => openNews(), continue: continueRun})[b.dataset.go]();
 });
 

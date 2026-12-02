@@ -1,7 +1,7 @@
 // ---------- Datos de partidas (para balancear) ----------
 // Versión del juego: se sube en cada publicación y viaja con cada informe de partida.
-const GAME_VERSION = '0.68';
-const GAME_BUILD = '2026-12-02 · enemigos pintados completos; física de paso fijo; regenerador, coraza, espinas, pozo y runas revisados';
+const GAME_VERSION = '0.69';
+const GAME_BUILD = '2026-12-02 · novedades en el menú; tutorial que se adapta si te adelantas';
 document.getElementById('tVer').innerHTML = `<span>Versión</span><b>${GAME_VERSION}</b>`;
 let lastReport = null;
 function reportText() {
