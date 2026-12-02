@@ -1,6 +1,9 @@
 // ---------- Novedades (changelog) ----------
 // La primera entrada es siempre la versión actual (GAME_VERSION). Añade una nueva arriba en cada versión.
 const CHANGELOG = [
+  {v: '0.77', date: '2 dic 2026', sec: [
+    ['Interfaz', ['Descripciones de piezas unificadas: siempre en el mismo orden (daño, crítico, multiplicador, armadura, vida, estados, oro, efectos de mesa y usos)', 'Los límites «una vez por tiro» van juntos en la última línea, y no aparecen en piezas de combate ni agotables', 'Usos siempre como «N usos por tiro» o «N usos por combate»']],
+  ]},
   {v: '0.76', date: '2 dic 2026', sec: [
     ['Piezas', ['Barril de pólvora y Ánfora de peste: al final del tiro suben un 10% la quemadura o el veneno que ya tienen los enemigos (más con el nivel)']],
     ['Interfaz', ['Las maldiciones de los jefes aparecen como pasiva en su ficha', 'Quitado el tinte rojo que se veía como un recuadro en los combates contra jefes', 'Aviso para recargar cuando hay una versión nueva publicada']],

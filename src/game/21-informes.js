@@ -1,7 +1,7 @@
 // ---------- Datos de partidas (para balancear) ----------
 // Versión del juego: se sube en cada publicación y viaja con cada informe de partida.
-const GAME_VERSION = '0.76';
-const GAME_BUILD = '2026-12-02 · estados en % (barril, ánfora), maldición como pasiva del jefe, aviso de versión nueva';
+const GAME_VERSION = '0.77';
+const GAME_BUILD = '2026-12-02 · descripciones unificadas';
 document.getElementById('tVer').innerHTML = `<span>Versión</span><b>${GAME_VERSION}</b>`;
 let lastReport = null;
 function reportText() {

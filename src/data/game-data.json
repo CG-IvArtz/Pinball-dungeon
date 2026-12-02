@@ -549,7 +549,7 @@
   "agotable": {
    "n": "Agotable",
    "c": "#b9a79a",
-   "t": "Solo se activa una vez por tiro."
+   "t": "Se activa tantas veces por tiro como su nivel (1, 2 o 3)."
   },
   "area": {
    "n": "Área",
