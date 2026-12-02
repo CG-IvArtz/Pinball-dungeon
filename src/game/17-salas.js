@@ -104,10 +104,10 @@ function openWell() {
   modal(`<div class="frame" style="max-width:560px;margin:auto"><h2>Pozo de vida</h2><p class="dim">El agua brilla en la oscuridad.</p>
     <div class="cards">
       <button class="card frame" data-m="rest">${kk(0)}${iconImg('heart', 72, '#301414', '#e0484f')}<b>Descansar</b><ul><li>Te curas ${heal} de vida</li></ul></button>
-      <button class="card frame" data-m="bless">${kk(1)}${iconImg('drop', 72, '#14202e', '#ff8fa8')}<b>Beber</b><ul><li>+${mh} vida máxima</li><li>No cura</li></ul></button>
+      <button class="card frame" data-m="bless">${kk(1)}${iconImg('drop', 72, '#14202e', '#ff8fa8')}<b>Beber</b><ul><li>+${mh} vida máxima</li><li>Y te curas esos ${mh}</li></ul></button>
     </div></div>`, {
     rest() { G.P.hp = Math.min(G.P.max, G.P.hp + heal); sfx.heal(); finishNode(); },
-    bless() { G.P.max += mh; sfx.heal(); finishNode(); },
+    bless() { G.P.max += mh; G.P.hp = Math.min(G.P.max, G.P.hp + mh); sfx.heal(); finishNode(); },
   });
 }
 const openRest = openWell;

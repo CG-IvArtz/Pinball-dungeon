@@ -494,7 +494,7 @@
   },
   "regenera": {
    "name": "Regenerador",
-   "text": "Recupera un 6% de vida cada turno."
+   "text": "Recupera un 3% de vida cada turno, salvo si arde o está envenenado."
   }
  },
  "threats": [
@@ -1422,6 +1422,14 @@
     0,
     1,
     2
+   ],
+   "hexByLvl": [
+    [
+     0,
+     2,
+     3,
+     5
+    ]
    ]
   },
   {
@@ -1781,7 +1789,23 @@
     3
    ],
    "pack": "runas",
-   "imbueBurn": 1
+   "imbueBurn": 1,
+   "hexByLvl": [
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     2,
+     3,
+     4
+    ]
+   ]
   },
   {
    "id": "runa_toxica",
@@ -1800,7 +1824,25 @@
     2
    ],
    "pack": "runas",
-   "imbuePoison": 1
+   "imbuePoison": 1,
+   "hexByLvl": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     0,
+     1,
+     3,
+     5
+    ]
+   ]
   },
   {
    "id": "runa_sangre",
@@ -1820,7 +1862,23 @@
     3
    ],
    "pack": "runas",
-   "imbueHeal": 1
+   "imbueHeal": 1,
+   "hexByLvl": [
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     0,
+     2,
+     3
+    ]
+   ]
   },
   {
    "id": "runa_afilada",
@@ -1839,7 +1897,23 @@
     2
    ],
    "pack": "runas",
-   "imbueCrit": 15
+   "imbueCrit": 15,
+   "hexByLvl": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     1,
+     3,
+     4
+    ]
+   ]
   },
   {
    "id": "runa_mayor",
@@ -2072,6 +2146,22 @@
    "links": [
     0,
     2
+   ],
+   "hexByLvl": [
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     0,
+     1,
+     3,
+     4
+    ]
    ]
   },
   {
@@ -2089,6 +2179,24 @@
    "links": [
     1,
     3
+   ],
+   "hexByLvl": [
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     0,
+     1,
+     2,
+     4
+    ]
    ]
   },
   {
@@ -2855,6 +2963,22 @@
    "links": [
     0,
     2
+   ],
+   "hexByLvl": [
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     2,
+     3,
+     4
+    ]
    ]
   },
   {
@@ -2873,6 +2997,26 @@
    "links": [
     1,
     3
+   ],
+   "hexByLvl": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
    ]
   },
   {
@@ -3348,7 +3492,7 @@
    "name": "Coraza de púas",
    "icon": "spikes",
    "rar": "r",
-   "text": "Cuando bloqueas un ataque por completo, el atacante recibe 5 de daño.",
+   "text": "Cuando bloqueas un ataque por completo, el atacante pierde un 4% de su vida máxima.",
    "up": true
   },
   {

@@ -10,7 +10,7 @@ function stat(cl, k) {
   const v = b * LVF[cl.lvl - 1];
   return DECK.includes(k) ? Math.round(v * 100) / 100 : Math.round(v);
 }
-const links = cl => { const d = IT[cl.id], L = d.linksByLvl ? d.linksByLvl[cl.lvl - 1] : (d.links || []); if (C.offsetGrid) { const H = [...new Set(L.map(x => (HEX[x] + (cl.rot || 0)) % 6))]; return H.length === 4 && cl.lvl >= 3 && !d.linksByLvl ? [0, 1, 2, 3, 4, 5] : H; } return L.map(x => x < 4 ? (x + cl.rot) % 4 : 4 + (x - 4 + cl.rot) % 4); };
+const links = cl => { const d = IT[cl.id]; if (C.offsetGrid && (d.hex || d.hexByLvl)) { const B = d.hexByLvl ? d.hexByLvl[Math.min(cl.lvl, d.hexByLvl.length) - 1] : d.hex; return [...new Set(B.map(x => (x + (cl.rot || 0)) % 6))]; } const L = d.linksByLvl ? d.linksByLvl[cl.lvl - 1] : (d.links || []); if (C.offsetGrid) { const H = [...new Set(L.map(x => (HEX[x] + (cl.rot || 0)) % 6))]; return H.length === 4 && cl.lvl >= 3 && !d.linksByLvl ? [0, 1, 2, 3, 4, 5] : H; } return L.map(x => x < 4 ? (x + cl.rot) % 4 : 4 + (x - 4 + cl.rot) % 4); };
 const dirAng = d => C.offsetGrid ? (d * 60 + 30) * Math.PI / 180 : d < 4 ? d * Math.PI / 2 : (d - 4) * Math.PI / 2 + Math.PI / 4;
 function describe(cl) {
   const d = IT[cl.id], L = [];
@@ -103,7 +103,7 @@ function fusionResult(a, b) {
     d[k] = k === 'crit' ? Math.max(va, vb) + 5 : ['kick', 'burnMul', 'poisonMul', 'critX'].includes(k) ? Math.max(va, vb) : DECK.includes(k) ? Math.round((va + vb) * .8 * 100) / 100 : Math.max(1, Math.round((va + vb) * .8));
   }
   for (const k of ['aoe', 'echo', 'split', 'pierce', 'slow', 'recharge', 'once']) if (A[k] || B[k]) d[k] = true;
-  const la = links(a), lb = links(b), L = [...new Set([...la, ...lb])].sort((x, y) => x - y); if (L.length) d.links = L;
+  const la = links(a), lb = links(b), L = [...new Set([...la, ...lb])].sort((x, y) => x - y); if (L.length) { d.links = L; if (C.offsetGrid) d.hex = L; }
   return {evo: false, def: d, lvl: 1};
 }
 function registerCustom(id, def) { IT[id] = def; }

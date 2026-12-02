@@ -193,7 +193,7 @@ function intentInfo(mv, e) {
     wound: ['Herida', `Te herirá: durante ${v} turnos tu curación se reduce a la mitad.`],
     web: ['Telarañas', `Envolverá ${v} piezas de tu mesa: no se activarán en tu próximo tiro.`],
     shell: ['Caparazón', `Se esconde en su caparazón: tu próximo tiro no le hace daño, y gana ${v} de fuerza. El veneno y la quemadura sí le afectan.`],
-    thorns: ['Espinas', `Se cubre de espinas: en tu próximo tiro recibes ${v} de daño por cada 10 golpes.`],
+    thorns: ['Espinas', `Se cubre de espinas: en tu próximo tiro recibes ${v} de daño por cada 10 golpes (como mucho, un 35% de tu vida máxima).`],
     drain: ['Drenar', 'Te drenará: tu próximo tiro empieza con el multiplicador a la mitad.'],
     summon: ['Invocar', `Invocará ${EN[mv.id] ? EN[mv.id].name.toLowerCase() : 'aliado'}s hasta tener ${mv.n || 1} a su lado.`],
   }[mv.t];

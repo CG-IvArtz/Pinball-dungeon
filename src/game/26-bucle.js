@@ -1,5 +1,6 @@
 // ---------- Bucle ----------
 // Aceleración potencial: los tiros largos se aceleran cada vez más.
+const PHYS_H = 1 / 420;
 const shotAccel = () => !CB || CB.mode !== 'shot' ? 1 : Math.min(C.speedMax, 1 + C.speedK * Math.pow(Math.max(0, CB.shotT - C.speedDelay), C.speedPow));
 const shotSpeed = () => (fastHeld ? 3 : 1) * OPT.speed * shotAccel();
 function update(dt) {
@@ -11,8 +12,11 @@ function update(dt) {
   eachCell(cl => { cl.flash = Math.max(0, cl.flash - dt * 4); cl.cd -= dt * fast; cl.sq = Math.max(0, (cl.sq || 0) - dt * 6); });
   if (CB.mode === 'shot') {
     CB.shotT += dt; time += dt * (fast - 1);
-    const reps = Math.ceil(fast / 3), h = dt * fast / (8 * reps);
-    for (let rep = 0; rep < reps; rep++) for (const b of CB.balls) { for (let s = 0; s < 8; s++) stepBall(b, h); b.trail.push([b.x, b.y]); if (b.trail.length > 10) b.trail.shift(); }
+    // Paso de física fijo: acelerar solo hace más pasos por fotograma, la trayectoria no cambia.
+    CB.acc = Math.min((CB.acc || 0) + dt * fast, PHYS_H * 480);
+    let n = Math.floor(CB.acc / PHYS_H); CB.acc -= n * PHYS_H;
+    const every = Math.max(8, Math.ceil(n / 3));
+    for (let s = 1; s <= n; s++) for (const b of CB.balls) { if (b.y > FLOOR_Y) continue; stepBall(b, PHYS_H); if (s % every === 0 || s === n) { b.trail.push([b.x, b.y]); if (b.trail.length > 10) b.trail.shift(); } }
     CB.balls = CB.balls.filter(b => b.y > FLOOR_Y ? land(b) : true);
     if (CB.shotT > 25) CB.balls = [];
     if (CB.queue.length) {
@@ -47,7 +51,10 @@ const shade = (hex, amt) => { const n = parseInt(hex.slice(1), 16), c = k => Mat
 // Sprites pintados de enemigos (assets/en/<id>.webp). h = altura en unidades; fly = vuela (sombra más separada)
 const EN_ART = {rata: {h: 104}, murcielago: {h: 100, fly: 1}, limo: {h: 98}, esqueleto: {h: 130}, cultista: {h: 130}, golem: {h: 134},
   caballero: {h: 130}, liche: {h: 192}, arana: {h: 96}, diablillo: {h: 118}, mimico: {h: 114}, sombra: {h: 112, fly: 1},
-  hongo: {h: 110}, quimera: {h: 128}, gusano: {h: 186}, ojo: {h: 74, fly: 1}, demonio: {h: 134}, dragon: {h: 186}};
+  hongo: {h: 110}, quimera: {h: 128}, gusano: {h: 186}, ojo: {h: 74, fly: 1}, demonio: {h: 134}, dragon: {h: 186},
+  automata: {h: 140}, salamandra: {h: 96}, herrero: {h: 132}, golem_fuego: {h: 142}, gargola: {h: 112}, coloso: {h: 200},
+  espectro: {h: 126, fly: 1}, vigia: {h: 88, fly: 1}, heraldo: {h: 140}, abominacion: {h: 122}, caballero_negro: {h: 142}, rey_vacio: {h: 204},
+  erizo: {h: 86}, tortuga: {h: 92}, reina_arana: {h: 122}, sanguijuela_e: {h: 112}, tortuga_lava: {h: 98}, espinoso: {h: 162}};
 for (const id in EN_ART) { const im = new Image(); im.onload = () => { for (const k in imgCache) if (k.includes(id) || k.startsWith('boss')) delete imgCache[k]; }; im.src = `assets/en/${id}.webp`; EN_ART[id].img = im; }
 const enArt = id => { const a = EN_ART[id]; return a && a.img.complete && a.img.naturalWidth ? a : null; };
 // Escala de un sprite pintado en combate: cabe en su hueco y no depende del número de enemigos salvo para no solaparse

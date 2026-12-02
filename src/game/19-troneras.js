@@ -85,7 +85,7 @@ async function endShot() {
     if (lp && frac > 0) { const h = Math.max(1, Math.round(G.P.max * lp / 100 * frac)); if (has('sed')) rs('sed', Math.round(G.P.max * RV('sed', 6) / 100 * frac)); float(PX, PY - 110, `+${bigN(healP(h))} vida`, '#e0484f', 26); }
     if (has('caliz') && frac > 0) { const h = Math.max(1, Math.round(G.P.max * RV('caliz', 6) / 100 * frac)); rs('caliz', h); relicPing('caliz'); float(PX, PY - 80, `+${healP(h)} vida`, '#8de05a', 26); } }
   if (sh.hits >= 15) big = {txt: `Combo ×${sh.hits}`, life: 1.2};
-  for (const e of CB.enemies) if (e.alive && e.thorns && sh.hits >= 10) { const raw = Math.floor(sh.hits / 10) * e.thorns, bl = Math.min(G.P.armor, raw), dmg = raw - bl; G.P.armor -= bl; G.P.hp = Math.max(0, G.P.hp - dmg); hitLog(`${e.d.name} · espinas`, dmg); plHurt = 1; float(PX, PY - 90, dmg ? `-${bigN(dmg)} espinas` : 'espinas bloqueadas', '#ff9a3c', 26); sfx.thorns(); }
+  for (const e of CB.enemies) if (e.alive && e.thorns && sh.hits >= 10) { const raw = Math.min(Math.floor(sh.hits / 10) * e.thorns, Math.ceil(G.P.max * .35)), bl = Math.min(G.P.armor, raw), dmg = raw - bl; G.P.armor -= bl; G.P.hp = Math.max(0, G.P.hp - dmg); hitLog(`${e.d.name} · espinas`, dmg); plHurt = 1; float(PX, PY - 90, dmg ? `-${bigN(dmg)} espinas` : 'espinas bloqueadas', '#ff9a3c', 26); sfx.thorns(); }
   if (G.P.hp <= 0) return endRun(false);
   for (const e of CB.enemies) { e.armor = 0; if (e.vuln) e.vuln--; }
   if (G.P.weak > 0) G.P.weak--;
@@ -107,7 +107,7 @@ async function endShot() {
     CB.acting = CB.enemies.indexOf(e); renderTurns();
     if (e.affix === 'blindado') { e.armor += 6; float(e.x, e.y - 66, '+6 armadura', '#7fb2ff', 22); }
     if (e.affix === 'furioso') { e.str += 1; float(e.x, e.y - 66, '+1 fuerza', '#c27bff', 22); }
-    if (e.affix === 'regenera') { const h = Math.round(e.max * .06); e.hp = Math.min(e.max, e.hp + h); float(e.x, e.y - 66, `+${h}`, '#8de05a', 22); }
+    if (e.affix === 'regenera') { if (e.burn > 0 || e.poison > 0) float(e.x, e.y - 66, 'Sin regenerar', '#ff9a3c', 20); else { const h = Math.round(e.max * .03); e.hp = Math.min(e.max, e.hp + h); float(e.x, e.y - 66, `+${bigN(h)}`, '#8de05a', 22); } }
     e.shell = false; e.thorns = 0;
     if (e.ctlRes) e.ctlRes--;
     if (e.stunned || e.frozen) {
@@ -125,7 +125,7 @@ async function endShot() {
       for (let k = 0; k < n; k++) {
         const v = atkVal(mv, e), bl = Math.min(mv.t === 'release' ? Math.floor(G.P.armor / 2) : G.P.armor, v), dmg = v - bl;
         G.P.armor -= bl; stt('blocked', bl); G.P.hp -= dmg; hitLog(`${e.d.name} · ${mv.t === 'release' ? 'golpe cargado' : mv.t === 'multi' ? 'ataque múltiple' : 'ataque'}${bl ? ` (${bigN(bl)} bloqueado)` : ''}`, dmg); addShake(5 + dmg / 2); if (dmg) redFlash = Math.min(.6, .2 + dmg / 30);
-        if (!dmg && has('coraza')) { rs('coraza', RVi('coraza', 5)); dealTo(e, RVi('coraza', 5), false, '#7fb2ff'); relicPing('coraza'); }
+        if (!dmg && has('coraza')) { const cz = Math.max(5, Math.round(e.max * RV('coraza', .04))); rs('coraza', cz); dealTo(e, cz, false, '#7fb2ff'); relicPing('coraza'); }
         slashes.push({x: PX + (k - (n - 1) / 2) * 30, y: PY, life: .35}); plHurt = 1;
         float(PX + (k - (n - 1) / 2) * 30, PY - 80 - k * 10, dmg ? `-${dmg}` : 'bloqueado', dmg ? '#ff6b6b' : '#7fb2ff', 32);
         dmg ? sfx.hurt(k) : sfx.block();
