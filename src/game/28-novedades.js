@@ -1,6 +1,9 @@
 // ---------- Novedades (changelog) ----------
 // La primera entrada es siempre la versión actual (GAME_VERSION). Añade una nueva arriba en cada versión.
 const CHANGELOG = [
+  {v: '0.72', date: '2 dic 2026', sec: [
+    ['Rendimiento', ['Las reacciones en cadena gigantes ya no congelan el juego: se reparten entre fotogramas', 'Con cientos de miles de activaciones se omiten los efectos pequeños', 'Las cadenas desbordadas se detienen en un tope (verás «¡Cadena al límite!»)']],
+  ]},
   {v: '0.71', date: '2 dic 2026', sec: [
     ['Rendimiento', ['Los tiros enormes ya no ralentizan el juego: brillos de piezas y enemigos mucho más ligeros', 'Menos textos flotantes a la vez durante el tiro, para que se lean mejor', 'Física de la bola más eficiente']],
   ]},

@@ -1,7 +1,7 @@
 // ---------- Datos de partidas (para balancear) ----------
 // Versión del juego: se sube en cada publicación y viaja con cada informe de partida.
-const GAME_VERSION = '0.71';
-const GAME_BUILD = '2026-12-02 · rendimiento en tiros enormes (brillos horneados, menos textos, física por filas)';
+const GAME_VERSION = '0.72';
+const GAME_BUILD = '2026-12-02 · cola de activaciones en montículo con presupuesto por fotograma y tope';
 document.getElementById('tVer').innerHTML = `<span>Versión</span><b>${GAME_VERSION}</b>`;
 let lastReport = null;
 function reportText() {

@@ -19,11 +19,14 @@ function update(dt) {
     for (let s = 1; s <= n; s++) for (const b of CB.balls) { if (b.y > FLOOR_Y) continue; stepBall(b, PHYS_H); if (s % every === 0 || s === n) { b.trail.push([b.x, b.y]); if (b.trail.length > 10) b.trail.shift(); } }
     CB.balls = CB.balls.filter(b => b.y > FLOOR_Y ? land(b) : true);
     if (CB.shotT > 25) CB.balls = [];
+    if (CB.shotT > 40) CB.queue = [];
     if (CB.queue.length) {
-      const due = [], rest = [];
-      for (const q of CB.queue) (q.t <= time ? due : rest).push(q);
-      CB.queue = rest;
-      for (const q of due) { const it = G.board[q.r][q.c]; if (it && it.uid === q.uid && !it.disabled) trigger(it, q.c, q.r, q.set, q.depth); }
+      // Presupuesto de ~8 ms por fotograma: si hay más activaciones pendientes, siguen en el siguiente.
+      const t0 = performance.now(); let n = 0;
+      while (CB.queue.length && CB.queue[0].t <= time) {
+        const q = qpop(), it = G.board[q.r][q.c]; if (it && it.uid === q.uid && !it.disabled) trigger(it, q.c, q.r, q.set, q.depth);
+        if ((++n & 31) === 0 && performance.now() - t0 > 8) break;
+      }
     }
     if (!CB.shot.inf && isInf()) { CB.shot.inf = true; CB.balls = []; CB.queue = []; big = {txt: '∞', life: 2.2}; whiteFlash = .8; addShake(24); sfx.infinite(); }
     if (!CB.balls.length && !CB.queue.length) endShot();

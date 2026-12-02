@@ -155,7 +155,21 @@ function addFrost(e, v) {
 }
 const vulnF = () => has('verdugo') ? RV('verdugo', .15) : .1;
 function addPoison(e, v, spread = true) { if (!e) return 0; if (has('jeringa')) rs('jeringa', RVi('jeringa', 1)); v += (has('jeringa') ? RVi('jeringa', 1) : 0) + (isChar('alquimista') ? 1 : 0); e.poison += v; if (spread && has('nido') && CB && e === tgt()) { const h = Math.floor(v * RV('nido', .5)); if (h) for (const o of CB.enemies) if (o.alive && o !== e) { o.poison += h; rs('nido', h); } } return v; }
-const qpush = q => CB.queue.push(q);
+// Cola de activaciones diferidas: montículo ordenado por tiempo (antes se recorría entera cada fotograma).
+const QCAP = 20000;
+function qpush(q) {
+  const Q = CB.queue;
+  if (Q.length >= QCAP) { if (CB.shot && !CB.shot.capped) { CB.shot.capped = true; big = {txt: '¡Cadena al límite!', life: 1.6}; } return; }
+  Q.push(q); let i = Q.length - 1;
+  while (i > 0) { const p = (i - 1) >> 1; if (Q[p].t <= Q[i].t) break; [Q[p], Q[i]] = [Q[i], Q[p]]; i = p; }
+}
+function qpop() {
+  const Q = CB.queue, top = Q[0], last = Q.pop();
+  if (Q.length) { Q[0] = last; let i = 0; for (;;) { const l = i * 2 + 1, r = l + 1; let m = i; if (l < Q.length && Q[l].t < Q[m].t) m = l; if (r < Q.length && Q[r].t < Q[m].t) m = r; if (m === i) break; [Q[m], Q[i]] = [Q[i], Q[m]]; i = m; } }
+  return top;
+}
+// Con la cola muy llena se omiten los efectos pequeños (textos, chispas) para que el juego no se congele.
+const busyShot = () => CB && CB.queue.length > 1500;
 function trigger(cell, c, r, set, depth) {
   const d = IT[cell.id], [x, y] = center(c, r), sh = CB.shot, e = tgt(), kw = d.kw || [];
   set.add(cell.uid); cell.flash = 1; cell.sq = 1;
