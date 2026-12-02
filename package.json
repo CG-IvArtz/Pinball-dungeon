@@ -1,0 +1,40 @@
+{
+  "name": "pinball-de-mazmorra",
+  "productName": "Pinball de mazmorra",
+  "version": "0.66.0",
+  "private": true,
+  "description": "Roguelike de pachinko en una mazmorra",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "node scripts/check.mjs",
+    "app": "npm run build && electron .",
+    "app:dev": "concurrently -k \"vite --port 5173 --strictPort\" \"wait-on tcp:5173 && cross-env DEV_URL=http://localhost:5173 electron .\"",
+    "dist": "npm run build && electron-builder",
+    "dist:win": "npm run build && electron-builder --win",
+    "single": "npm run build && node scripts/single-file.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "magic-string": "^0.30.12",
+    "vite": "^6.0.0",
+    "wait-on": "^8.0.1"
+  },
+  "optionalDependencies": {
+    "steamworks.js": "^0.4.0"
+  },
+  "build": {
+    "appId": "es.ivartz.pinballdemazmorra",
+    "productName": "Pinball de mazmorra",
+    "directories": { "output": "release" },
+    "files": ["dist/**", "electron/**", "package.json"],
+    "win": { "target": ["nsis", "portable"] },
+    "linux": { "target": ["AppImage"] },
+    "mac": { "target": ["dmg"] }
+  }
+}

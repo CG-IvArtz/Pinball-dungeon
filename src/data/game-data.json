@@ -1,0 +1,6954 @@
+{
+ "config": {
+  "cols": 7,
+  "rows": 7,
+  "ballSpeed": 400,
+  "gravity": 820,
+  "relicSlots": 5,
+  "bagCap": 10,
+  "interestPer": 5,
+  "interestMax": 5,
+  "acts": 5,
+  "mapRows": 8,
+  "hpMul": 1.4,
+  "hpGrowth": 1.18,
+  "endlessDmg": 1.3,
+  "offsetGrid": true,
+  "speedDelay": 4,
+  "speedK": 0.15,
+  "speedPow": 1.6,
+  "speedMax": 16,
+  "maxParticles": 1500,
+  "maxFloats": 140,
+  "actHp": [
+   1,
+   1.5,
+   3,
+   10,
+   25
+  ],
+  "actDmg": [
+   1,
+   1.4,
+   1.7,
+   2.2,
+   2.8
+  ],
+  "minFights": 4,
+  "enemyDmgMul": 0.5,
+  "endlessHpK": 0.15,
+  "stashCap": 6,
+  "endlessSoulMul": 0.25,
+  "ballDmg": 2
+ },
+ "acts": [
+  {
+   "name": "La Cripta",
+   "theme": {
+    "sky": [
+     "#5a3a6e",
+     "#3a2450"
+    ],
+    "board": [
+     "#2a1a38",
+     "#36224a"
+    ],
+    "pin": "#a088bc",
+    "frame": "#3a2450",
+    "torch": "#ffa83c",
+    "brick": "#6b4a82",
+    "mortar": "#3a2450",
+    "floor": "#56406a",
+    "banner": "#8a3a5a",
+    "grass": "#5a9a4a"
+   },
+   "song": {
+    "bpm": 108,
+    "root": 45,
+    "prog": [
+     0,
+     -4,
+     3,
+     -2
+    ]
+   },
+   "easy": [
+    [
+     "rata"
+    ],
+    [
+     "murcielago",
+     "murcielago"
+    ],
+    [
+     "limo"
+    ],
+    [
+     "erizo"
+    ]
+   ],
+   "hard": [
+    [
+     "rata",
+     "rata"
+    ],
+    [
+     "esqueleto",
+     "rata"
+    ],
+    [
+     "limo",
+     "murcielago"
+    ],
+    [
+     "cultista",
+     "esqueleto"
+    ],
+    [
+     "erizo",
+     "rata"
+    ]
+   ],
+   "elite": [
+    [
+     "golem"
+    ],
+    [
+     "caballero"
+    ]
+   ],
+   "boss": [
+    "esqueleto",
+    "liche"
+   ],
+   "curse": "sello"
+  },
+  {
+   "name": "Las Cavernas",
+   "theme": {
+    "sky": [
+     "#2f5a70",
+     "#1c3848"
+    ],
+    "board": [
+     "#16303e",
+     "#1e3a4a"
+    ],
+    "pin": "#8fc4d0",
+    "frame": "#24394a",
+    "torch": "#6fe8df",
+    "brick": "#3f7590",
+    "mortar": "#1c3848",
+    "floor": "#2e5468",
+    "banner": "#2a6a7a",
+    "grass": "#4a9a8a"
+   },
+   "song": {
+    "bpm": 100,
+    "root": 43,
+    "prog": [
+     0,
+     -2,
+     -4,
+     -5
+    ]
+   },
+   "easy": [
+    [
+     "arana"
+    ],
+    [
+     "diablillo",
+     "diablillo"
+    ],
+    [
+     "sombra"
+    ]
+   ],
+   "hard": [
+    [
+     "arana",
+     "arana"
+    ],
+    [
+     "mimico"
+    ],
+    [
+     "sombra",
+     "diablillo"
+    ],
+    [
+     "hongo",
+     "arana"
+    ],
+    [
+     "hongo",
+     "hongo"
+    ],
+    [
+     "tortuga"
+    ],
+    [
+     "tortuga",
+     "diablillo"
+    ]
+   ],
+   "elite": [
+    [
+     "quimera"
+    ],
+    [
+     "caballero",
+     "caballero"
+    ],
+    [
+     "reina_arana"
+    ]
+   ],
+   "boss": [
+    "gusano"
+   ],
+   "curse": "gravedad"
+  },
+  {
+   "name": "El Abismo",
+   "theme": {
+    "sky": [
+     "#6e2a34",
+     "#401820"
+    ],
+    "board": [
+     "#30121a",
+     "#3c1820"
+    ],
+    "pin": "#d08a80",
+    "frame": "#401820",
+    "torch": "#ff7a4a",
+    "brick": "#8a3e48",
+    "mortar": "#3e161e",
+    "floor": "#5e2a32",
+    "banner": "#4a1a22",
+    "grass": "#8a6a3a"
+   },
+   "song": {
+    "bpm": 124,
+    "root": 40,
+    "prog": [
+     0,
+     1,
+     -2,
+     -4
+    ]
+   },
+   "easy": [
+    [
+     "ojo",
+     "sombra"
+    ],
+    [
+     "demonio"
+    ],
+    [
+     "sanguijuela_e"
+    ]
+   ],
+   "hard": [
+    [
+     "sombra",
+     "sombra",
+     "diablillo"
+    ],
+    [
+     "ojo",
+     "ojo",
+     "mimico"
+    ],
+    [
+     "demonio",
+     "ojo"
+    ],
+    [
+     "sanguijuela_e",
+     "ojo"
+    ]
+   ],
+   "elite": [
+    [
+     "quimera",
+     "ojo"
+    ],
+    [
+     "golem",
+     "demonio"
+    ]
+   ],
+   "boss": [
+    "ojo",
+    "dragon",
+    "ojo"
+   ],
+   "curse": "piedras"
+  },
+  {
+   "name": "Las Fraguas",
+   "theme": {
+    "sky": [
+     "#7a4a2a",
+     "#4a2a18"
+    ],
+    "board": [
+     "#34200f",
+     "#402a16"
+    ],
+    "pin": "#e0b080",
+    "frame": "#4a2a18",
+    "torch": "#ffcf5a",
+    "brick": "#9a6440",
+    "mortar": "#4a2a18",
+    "floor": "#6a4428",
+    "banner": "#5a2a14",
+    "grass": "#8a8a3a"
+   },
+   "song": {
+    "bpm": 116,
+    "root": 42,
+    "prog": [
+     0,
+     -3,
+     -5,
+     -2
+    ]
+   },
+   "easy": [
+    [
+     "automata"
+    ],
+    [
+     "salamandra",
+     "salamandra"
+    ],
+    [
+     "herrero"
+    ]
+   ],
+   "hard": [
+    [
+     "automata",
+     "salamandra"
+    ],
+    [
+     "herrero",
+     "automata"
+    ],
+    [
+     "salamandra",
+     "salamandra",
+     "salamandra"
+    ],
+    [
+     "herrero",
+     "herrero"
+    ],
+    [
+     "tortuga_lava"
+    ],
+    [
+     "tortuga_lava",
+     "salamandra"
+    ]
+   ],
+   "elite": [
+    [
+     "golem_fuego"
+    ],
+    [
+     "gargola"
+    ],
+    [
+     "gargola",
+     "salamandra"
+    ]
+   ],
+   "boss": [
+    "coloso"
+   ],
+   "curse": "ceniza"
+  },
+  {
+   "name": "El Trono del Vacío",
+   "theme": {
+    "sky": [
+     "#3e2a6a",
+     "#22164a"
+    ],
+    "board": [
+     "#1a1236",
+     "#241a46"
+    ],
+    "pin": "#b0a0e0",
+    "frame": "#22164a",
+    "torch": "#d99bff",
+    "brick": "#56428e",
+    "mortar": "#22164a",
+    "floor": "#3a2e66",
+    "banner": "#2a1a5a",
+    "grass": "#6a5aa0"
+   },
+   "song": {
+    "bpm": 96,
+    "root": 38,
+    "prog": [
+     0,
+     1,
+     -4,
+     -3
+    ]
+   },
+   "easy": [
+    [
+     "espectro"
+    ],
+    [
+     "vigia"
+    ],
+    [
+     "espectro",
+     "espectro"
+    ]
+   ],
+   "hard": [
+    [
+     "vigia",
+     "espectro"
+    ],
+    [
+     "heraldo",
+     "espectro"
+    ],
+    [
+     "vigia",
+     "vigia"
+    ],
+    [
+     "heraldo",
+     "vigia",
+     "espectro"
+    ],
+    [
+     "espinoso"
+    ],
+    [
+     "espinoso",
+     "espectro"
+    ]
+   ],
+   "elite": [
+    [
+     "abominacion"
+    ],
+    [
+     "caballero_negro"
+    ],
+    [
+     "caballero_negro",
+     "espectro"
+    ]
+   ],
+   "boss": [
+    "heraldo",
+    "rey_vacio",
+    "heraldo"
+   ],
+   "curse": "vacio"
+  }
+ ],
+ "gems": {
+  "oro": {
+   "name": "Topacio",
+   "col": "#f2c14e",
+   "vals": [
+    3,
+    5,
+    8
+   ],
+   "text": "+{v} oro por cada bola que cae aquí.",
+   "verb": "Paga"
+  },
+  "fuego": {
+   "name": "Rubí",
+   "col": "#ff8a3c",
+   "vals": [
+    0.5,
+    1,
+    1.5
+   ],
+   "text": "Quemadura al objetivo igual a {v}× los golpes del tiro.",
+   "verb": "Arde"
+  },
+  "veneno": {
+   "name": "Esmeralda",
+   "col": "#8de05a",
+   "vals": [
+    0.5,
+    1,
+    1.5
+   ],
+   "text": "Veneno al objetivo igual a {v}× los golpes del tiro.",
+   "verb": "Envenena",
+   "f": true
+  },
+  "vida": {
+   "name": "Granate",
+   "col": "#e0484f",
+   "vals": [
+    3,
+    5,
+    8
+   ],
+   "text": "Te cura un {v}% de tu vida máxima.",
+   "verb": "Sangra"
+  },
+  "escudo": {
+   "name": "Zafiro",
+   "col": "#7fb2ff",
+   "vals": [
+    4,
+    8,
+    13
+   ],
+   "text": "+{v} armadura (crece en cada acto).",
+   "verb": "Protege"
+  },
+  "rebote": {
+   "name": "Ojo de gato",
+   "col": "#45d6cf",
+   "vals": [
+    1,
+    2,
+    3
+   ],
+   "text": "La bola vuelve a salir desde arriba ({v} por bola).",
+   "verb": "Rebota"
+  },
+  "eco": {
+   "name": "Ópalo",
+   "col": "#c8dcff",
+   "vals": [
+    2,
+    3,
+    4
+   ],
+   "text": "Repite las {v} últimas piezas activadas.",
+   "verb": "Repite"
+  },
+  "prisma": {
+   "name": "Diamante",
+   "col": "#ff7ad9",
+   "vals": [
+    1.25,
+    1.5,
+    2
+   ],
+   "text": "La primera bola de cada tiro que cae aquí multiplica el multiplicador ×{v}.",
+   "verb": "Multiplica"
+  },
+  "cristal": {
+   "name": "Cuarzo",
+   "col": "#9be7ff",
+   "vals": [
+    0.1,
+    0.2,
+    0.3
+   ],
+   "text": "Cada bola que cae aquí suma +{v} a esta tronera para toda la partida.",
+   "verb": "Crece"
+  },
+  "tormenta": {
+   "name": "Amatista",
+   "col": "#b38cff",
+   "vals": [
+    1,
+    2,
+    3
+   ],
+   "text": "Daño a todos igual a {v}× los golpes del tiro.",
+   "verb": "Truena",
+   "f": true
+  },
+  "vacio": {
+   "name": "Obsidiana",
+   "col": "#6b5cff",
+   "vals": [
+    1,
+    2,
+    3
+   ],
+   "text": "Recarga tus piezas agotables (hasta {v} veces por tiro).",
+   "verb": "Recarga",
+   "f": true
+  },
+  "vitalidad": {
+   "name": "Perla",
+   "col": "#ff8fa8",
+   "vals": [
+    2,
+    4,
+    6
+   ],
+   "text": "La primera bola de cada combate que cae aquí te da +{v} vida máxima.",
+   "verb": "Fortalece",
+   "f": true
+  }
+ },
+ "curses": {
+  "sello": {
+   "name": "Sello del liche",
+   "text": "Cada turno una tronera al azar queda sellada en ×1."
+  },
+  "gravedad": {
+   "name": "Peso de la tierra",
+   "text": "La bola cae un 35% más rápido."
+  },
+  "piedras": {
+   "name": "Piedras muertas",
+   "text": "Las piedras no hacen daño."
+  },
+  "ceniza": {
+   "name": "Aliento de ceniza",
+   "text": "Tus tiros empiezan con el multiplicador a ×0,5."
+  },
+  "vacio": {
+   "name": "Mirada del vacío",
+   "text": "Cada turno, dos piezas al azar de tu mesa quedan apagadas."
+  }
+ },
+ "affixes": {
+  "blindado": {
+   "name": "Blindado",
+   "text": "Gana 6 de armadura cada turno."
+  },
+  "furioso": {
+   "name": "Furioso",
+   "text": "Gana 1 de fuerza cada turno."
+  },
+  "regenera": {
+   "name": "Regenerador",
+   "text": "Recupera un 6% de vida cada turno."
+  }
+ },
+ "threats": [
+  "Sin modificadores.",
+  "Enemigos con +15% de vida.",
+  "+1 daño enemigo.",
+  "Tienda un 25% más cara.",
+  "El pozo de vida cura un 25%.",
+  "Guardianes con +25% de vida."
+ ],
+ "keywords": {
+  "arma": {
+   "n": "Arma",
+   "c": "#e0a868",
+   "t": "Golpe directo."
+  },
+  "critico": {
+   "n": "Crítico",
+   "c": "#ff7a7a",
+   "t": "Probabilidad de hacer el doble de daño."
+  },
+  "cadena": {
+   "n": "Cadena",
+   "c": "#45d6cf",
+   "t": "Activa a las piezas vecinas hacia las que apunta."
+  },
+  "combo": {
+   "n": "Combo",
+   "c": "#f2c14e",
+   "t": "Mejora cuantos más golpes lleva el tiro."
+  },
+  "armadura": {
+   "n": "Armadura",
+   "c": "#7fb2ff",
+   "t": "Bloquea daño del próximo ataque enemigo. Se pierde al acabar el turno."
+  },
+  "quemadura": {
+   "n": "Quemadura",
+   "c": "#ff9a3c",
+   "t": "Al final del turno daña su valor y se reduce a la mitad."
+  },
+  "veneno": {
+   "n": "Veneno",
+   "c": "#8de05a",
+   "t": "Al final del turno daña su valor y baja en 1."
+  },
+  "oro": {
+   "n": "Oro",
+   "c": "#f2c14e",
+   "t": "Da o usa oro."
+  },
+  "agotable": {
+   "n": "Agotable",
+   "c": "#b9a79a",
+   "t": "Solo se activa una vez por tiro."
+  },
+  "area": {
+   "n": "Área",
+   "c": "#ff6b6b",
+   "t": "Golpea a todos los enemigos."
+  },
+  "piedra": {
+   "n": "Piedra",
+   "c": "#c9c1b6",
+   "t": "Relacionado con las piedras de tu mesa."
+  },
+  "mult": {
+   "n": "Multiplicador",
+   "c": "#ff5a6a",
+   "t": "Aumenta el multiplicador del tiro."
+  },
+  "vida": {
+   "n": "Vida",
+   "c": "#e0484f",
+   "t": "Te cura."
+  },
+  "bola": {
+   "n": "Bola",
+   "c": "#c27bff",
+   "t": "Afecta a la bola."
+  },
+  "perforante": {
+   "n": "Perforante",
+   "c": "#dfe6ff",
+   "t": "El daño que sobra al matar al objetivo pasa al siguiente enemigo."
+  },
+  "runa": {
+   "n": "Runa",
+   "c": "#8f84ff",
+   "t": "Las runas imbuyen a las piezas que activan con su efecto."
+  },
+  "unico": {
+   "n": "Única",
+   "c": "#f2c14e",
+   "t": "Solo se activa una vez por combate."
+  },
+  "aturdir": {
+   "n": "Aturdir",
+   "c": "#ffd257",
+   "t": "El enemigo aturdido pierde su próxima acción. Los guardianes no pueden quedar aturdidos dos turnos seguidos."
+  },
+  "escarcha": {
+   "n": "Escarcha",
+   "c": "#7fc8ff",
+   "t": "Con 10 de escarcha el enemigo se congela y pierde su próxima acción."
+  },
+  "vulnerable": {
+   "n": "Vulnerable",
+   "c": "#ff7a7a",
+   "t": "Cada acumulación hace que el enemigo reciba un 10% más de daño. Baja 1 por turno."
+  },
+  "debilitar": {
+   "n": "Debilitar",
+   "c": "#c27bff",
+   "t": "El enemigo debilitado hace un 25% menos de daño. Baja 1 por turno."
+  },
+  "herida": {
+   "n": "Herida",
+   "c": "#e0484f",
+   "t": "Mientras dure, toda tu curación se reduce a la mitad."
+  }
+ },
+ "chars": [
+  {
+   "id": "exploradora",
+   "name": "Exploradora",
+   "color": "#c08a4a",
+   "hat": "hood",
+   "hp": 20,
+   "start": [
+    "piedra",
+    "piedra",
+    "piedra"
+   ],
+   "passive": "El primer tiro de cada combate suma +1 al multiplicador."
+  },
+  {
+   "id": "herrera",
+   "name": "Herrera",
+   "color": "#8a5a3c",
+   "hat": "helm",
+   "hp": 23,
+   "start": [
+    "piedra",
+    "piedra",
+    "daga"
+   ],
+   "passive": "Las armas hacen +1 daño."
+  },
+  {
+   "id": "alquimista",
+   "name": "Alquimista",
+   "color": "#4b7a3a",
+   "hat": "wizard",
+   "hp": 18,
+   "start": [
+    "piedra",
+    "piedra",
+    "veneno"
+   ],
+   "passive": "Aplicas +1 de veneno cada vez que envenenas."
+  },
+  {
+   "id": "piromana",
+   "name": "Pirómana",
+   "color": "#b0401a",
+   "hat": "spiky",
+   "hp": 18,
+   "start": [
+    "piedra",
+    "piedra",
+    "antorcha"
+   ],
+   "passive": "La quemadura no se reduce al final del turno."
+  },
+  {
+   "id": "tahur",
+   "name": "Tahúr",
+   "color": "#7a5a10",
+   "hat": "top",
+   "hp": 17,
+   "start": [
+    "piedra",
+    "piedra",
+    "moneda"
+   ],
+   "passive": "Ganas un 50% más de oro en combate y la tienda le cobra un 15% menos."
+  },
+  {
+   "id": "duelista",
+   "name": "Duelista",
+   "color": "#6a4a8a",
+   "hat": "top",
+   "hp": 18,
+   "start": [
+    "piedra",
+    "piedra",
+    "estoque"
+   ],
+   "passive": "Todas tus piezas tienen +10% de crítico."
+  },
+  {
+   "id": "vampiresa",
+   "name": "Vampiresa",
+   "color": "#7a1a2a",
+   "hat": "hood",
+   "hp": 16,
+   "start": [
+    "piedra",
+    "piedra",
+    "sanguijuela"
+   ],
+   "passive": "Robo de vida: te curas un 8% de tu vida máxima por cada 100% de vida enemiga que quitas."
+  }
+ ],
+ "camp": [
+  {
+   "id": "vida",
+   "name": "Corazón endurecido",
+   "text": "+3 vida máxima",
+   "costs": [
+    8,
+    19,
+    32
+   ],
+   "branch": "Supervivencia",
+   "icon": "heart"
+  },
+  {
+   "id": "oro",
+   "name": "Bolsa heredada",
+   "text": "+10 oro al empezar",
+   "costs": [
+    10,
+    19
+   ],
+   "branch": "Fortuna",
+   "icon": "coin"
+  },
+  {
+   "id": "tronera",
+   "name": "Tronera bruñida",
+   "text": "Tronera central +0,5",
+   "costs": [
+    13,
+    26
+   ],
+   "branch": "Mesa",
+   "icon": "gemslot"
+  },
+  {
+   "id": "mochila",
+   "name": "Mochila de cuero",
+   "text": "+5 huecos de mochila",
+   "costs": [
+    13
+   ],
+   "branch": "Mesa",
+   "icon": "chest"
+  },
+  {
+   "id": "eleccion",
+   "name": "Herencia",
+   "text": "Empiezas eligiendo 1 de 3 piezas",
+   "costs": [
+    19
+   ],
+   "branch": "Fortuna",
+   "icon": "q"
+  },
+  {
+   "id": "reliquia",
+   "name": "Amuleto familiar",
+   "text": "Empiezas con una reliquia",
+   "costs": [
+    64
+   ],
+   "branch": "Fortuna",
+   "icon": "chalice"
+  },
+  {
+   "id": "hueco",
+   "name": "Collar de engarces",
+   "text": "+1 hueco de reliquia",
+   "costs": [
+    96
+   ],
+   "branch": "Mesa",
+   "icon": "gem"
+  },
+  {
+   "id": "forja",
+   "name": "Yunque del campamento",
+   "text": "En cada forja puedes hacer un segundo trabajo",
+   "costs": [
+    38
+   ],
+   "branch": "Fortuna",
+   "icon": "hammer"
+  },
+  {
+   "id": "almas",
+   "name": "Cuenco de almas",
+   "text": "+15% almas al acabar cada partida",
+   "costs": [
+    24,
+    56,
+    96
+   ],
+   "branch": "Almas",
+   "icon": "skull"
+  },
+  {
+   "id": "regateo",
+   "name": "Labia de buhonero",
+   "text": "Precios de la tienda −6%",
+   "costs": [
+    16,
+    35,
+    64
+   ],
+   "branch": "Fortuna",
+   "icon": "scale"
+  },
+  {
+   "id": "rebusca",
+   "name": "Ojo de chamarilero",
+   "text": "El primer Rebuscar de cada tienda es gratis",
+   "costs": [
+    22
+   ],
+   "branch": "Fortuna",
+   "icon": "eye"
+  },
+  {
+   "id": "manantial",
+   "name": "Manantial",
+   "text": "El Pozo de vida cura un 10% más",
+   "costs": [
+    13,
+    29
+   ],
+   "branch": "Supervivencia",
+   "icon": "potion"
+  }
+ ],
+ "items": [
+  {
+   "id": "piedra",
+   "name": "Piedra",
+   "rarity": "starter",
+   "kw": [
+    "piedra"
+   ],
+   "color": "#6b5f58",
+   "icon": "stone",
+   "dmg": 2
+  },
+  {
+   "id": "telarana",
+   "name": "Telaraña",
+   "rarity": "curse",
+   "color": "#3a3a40",
+   "icon": "web",
+   "sticky": true,
+   "text": "Atrapa la bola. Desaparece al acabar el combate."
+  },
+  {
+   "id": "espada",
+   "name": "Espada",
+   "rarity": "common",
+   "kw": [
+    "arma",
+    "cadena"
+   ],
+   "color": "#8a5a3c",
+   "icon": "sword",
+   "dmg": 4,
+   "links": [
+    1
+   ]
+  },
+  {
+   "id": "daga",
+   "name": "Daga",
+   "rarity": "common",
+   "kw": [
+    "arma",
+    "critico"
+   ],
+   "color": "#5d4a6e",
+   "icon": "dagger",
+   "dmg": 3,
+   "crit": 35
+  },
+  {
+   "id": "mazo",
+   "name": "Mazo de cantero",
+   "rarity": "common",
+   "kw": [
+    "arma",
+    "piedra"
+   ],
+   "color": "#6a5a4a",
+   "icon": "hammer",
+   "dmg": 1,
+   "perStone": 1
+  },
+  {
+   "id": "escudo",
+   "name": "Escudo",
+   "rarity": "common",
+   "kw": [
+    "armadura"
+   ],
+   "color": "#3f5f86",
+   "icon": "shield",
+   "armor": 4
+  },
+  {
+   "id": "muelle",
+   "name": "Muelle",
+   "rarity": "common",
+   "kw": [
+    "cadena",
+    "bola"
+   ],
+   "color": "#3d6b5a",
+   "icon": "spring",
+   "dmg": 2,
+   "kick": 280,
+   "links": [
+    0
+   ]
+  },
+  {
+   "id": "ancla",
+   "name": "Ancla",
+   "rarity": "common",
+   "kw": [
+    "combo",
+    "bola"
+   ],
+   "color": "#4a5a6a",
+   "icon": "anchor",
+   "dmg": 2,
+   "slow": true,
+   "grow": 1
+  },
+  {
+   "id": "antorcha",
+   "name": "Antorcha",
+   "rarity": "common",
+   "kw": [
+    "quemadura",
+    "cadena"
+   ],
+   "color": "#9a4a22",
+   "icon": "flame",
+   "burn": 2,
+   "links": [
+    1,
+    3
+   ],
+   "dmg": 1
+  },
+  {
+   "id": "moneda",
+   "name": "Moneda",
+   "rarity": "common",
+   "kw": [
+    "oro"
+   ],
+   "color": "#8a6a1f",
+   "icon": "coin",
+   "dmg": 2,
+   "gold": 1
+  },
+  {
+   "id": "cofre",
+   "name": "Cofrecillo",
+   "rarity": "common",
+   "kw": [
+    "oro",
+    "agotable"
+   ],
+   "color": "#6a4a20",
+   "icon": "chest",
+   "gold": 10,
+   "once": true
+  },
+  {
+   "id": "veneno",
+   "name": "Frasco de veneno",
+   "rarity": "common",
+   "kw": [
+    "veneno"
+   ],
+   "color": "#4b6b2a",
+   "icon": "drop",
+   "poison": 3
+  },
+  {
+   "id": "lanza",
+   "name": "Lanza",
+   "rarity": "rare",
+   "kw": [
+    "arma",
+    "cadena"
+   ],
+   "color": "#6a5a3a",
+   "icon": "spear",
+   "dmg": 4,
+   "links": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "ballesta",
+   "name": "Ballesta",
+   "rarity": "rare",
+   "kw": [
+    "arma",
+    "perforante"
+   ],
+   "color": "#5a4a3a",
+   "icon": "crossbow",
+   "dmg": 5,
+   "pierce": true
+  },
+  {
+   "id": "rayo",
+   "name": "Vara de rayos",
+   "rarity": "rare",
+   "kw": [
+    "area",
+    "cadena"
+   ],
+   "color": "#3a4a8a",
+   "icon": "bolt",
+   "arc": 3,
+   "links": [
+    0
+   ]
+  },
+  {
+   "id": "hacha",
+   "name": "Hacha",
+   "rarity": "rare",
+   "kw": [
+    "arma"
+   ],
+   "color": "#7a4030",
+   "icon": "axe",
+   "dmg": 7,
+   "crit": 15
+  },
+  {
+   "id": "puas",
+   "name": "Escudo de púas",
+   "rarity": "rare",
+   "kw": [
+    "armadura",
+    "arma"
+   ],
+   "color": "#4a4a6a",
+   "icon": "spikes",
+   "dmgFromArmor": 1,
+   "armor": 2
+  },
+  {
+   "id": "tambor",
+   "name": "Tambor de guerra",
+   "rarity": "rare",
+   "kw": [
+    "combo"
+   ],
+   "color": "#7a3a2a",
+   "icon": "drum",
+   "dmg": 2,
+   "grow": 1
+  },
+  {
+   "id": "fuelle",
+   "name": "Fuelle",
+   "rarity": "rare",
+   "kw": [
+    "quemadura",
+    "agotable"
+   ],
+   "color": "#7a5030",
+   "icon": "bellows",
+   "burnMul": 2,
+   "once": true,
+   "burn": 3
+  },
+  {
+   "id": "aguijon",
+   "name": "Aguijón",
+   "rarity": "rare",
+   "kw": [
+    "veneno",
+    "critico"
+   ],
+   "color": "#5a6a2a",
+   "icon": "stinger",
+   "dmg": 1,
+   "poison": 2,
+   "crit": 25
+  },
+  {
+   "id": "detonador",
+   "name": "Detonador tóxico",
+   "rarity": "rare",
+   "kw": [
+    "veneno"
+   ],
+   "color": "#3a5a1a",
+   "icon": "flask",
+   "dmgFromPoison": 1.5
+  },
+  {
+   "id": "balanza",
+   "name": "Balanza codiciosa",
+   "rarity": "rare",
+   "kw": [
+    "oro"
+   ],
+   "color": "#8a7a30",
+   "icon": "scale",
+   "dmgPerGold": 0.1
+  },
+  {
+   "id": "cristal",
+   "name": "Cristal",
+   "rarity": "rare",
+   "kw": [
+    "mult"
+   ],
+   "color": "#2f6f7a",
+   "icon": "gem",
+   "mult": 0.25
+  },
+  {
+   "id": "runa",
+   "name": "Runa de enlace",
+   "rarity": "epic",
+   "kw": [
+    "cadena",
+    "runa"
+   ],
+   "color": "#3a3f7a",
+   "icon": "rune",
+   "linksByLvl": [
+    [
+     1,
+     3
+    ],
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   ]
+  },
+  {
+   "id": "pocion",
+   "name": "Poción",
+   "rarity": "rare",
+   "kw": [
+    "vida",
+    "agotable"
+   ],
+   "color": "#8a2f4a",
+   "icon": "potion",
+   "heal": 5,
+   "once": true
+  },
+  {
+   "id": "colmillo",
+   "name": "Colmillo vampírico",
+   "rarity": "rare",
+   "kw": [
+    "vida",
+    "arma"
+   ],
+   "color": "#6a1a2a",
+   "icon": "fang",
+   "dmg": 3,
+   "heal": 1
+  },
+  {
+   "id": "calavera",
+   "name": "Calavera",
+   "rarity": "epic",
+   "kw": [
+    "combo"
+   ],
+   "color": "#5a5248",
+   "icon": "skull",
+   "perItem": 0.75
+  },
+  {
+   "id": "espejo",
+   "name": "Espejo",
+   "rarity": "epic",
+   "pack": "arcano",
+   "kw": [
+    "cadena"
+   ],
+   "color": "#5a6a7a",
+   "icon": "mirror",
+   "echo": true
+  },
+  {
+   "id": "prisma",
+   "name": "Prisma",
+   "rarity": "legendary",
+   "pack": "arcano",
+   "kw": [
+    "bola",
+    "agotable"
+   ],
+   "color": "#5a3a7a",
+   "icon": "prism",
+   "split": true,
+   "once": true
+  },
+  {
+   "id": "bomba",
+   "name": "Bomba",
+   "rarity": "epic",
+   "pack": "explosivos",
+   "kw": [
+    "area",
+    "agotable",
+    "cadena"
+   ],
+   "color": "#3a3030",
+   "icon": "bomb",
+   "dmg": 18,
+   "aoe": true,
+   "once": true,
+   "links": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "barril",
+   "name": "Barril de pólvora",
+   "rarity": "rare",
+   "pack": "explosivos",
+   "kw": [
+    "area",
+    "quemadura",
+    "agotable"
+   ],
+   "color": "#6a3a1a",
+   "icon": "barrel",
+   "dmg": 12,
+   "aoe": true,
+   "burn": 5,
+   "once": true
+  },
+  {
+   "id": "mecha",
+   "name": "Mecha",
+   "rarity": "legendary",
+   "pack": "explosivos",
+   "kw": [
+    "agotable",
+    "cadena"
+   ],
+   "color": "#5a3a20",
+   "icon": "fuse",
+   "recharge": true,
+   "once": true,
+   "links": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "corona",
+   "name": "Corona",
+   "rarity": "legendary",
+   "pack": "arcano",
+   "kw": [
+    "mult",
+    "oro"
+   ],
+   "color": "#7a5a10",
+   "icon": "crown",
+   "mult": 0.75,
+   "gold": 1
+  },
+  {
+   "id": "espada_fuego",
+   "name": "Espada flamígera",
+   "rarity": "evo",
+   "kw": [
+    "arma",
+    "quemadura",
+    "cadena"
+   ],
+   "color": "#b0401a",
+   "icon": "sword",
+   "dmg": 8,
+   "burn": 3,
+   "links": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "daga_veneno",
+   "name": "Colmillo de víbora",
+   "rarity": "evo",
+   "kw": [
+    "arma",
+    "veneno",
+    "critico"
+   ],
+   "color": "#3a6a3a",
+   "icon": "dagger",
+   "dmg": 5,
+   "crit": 40,
+   "poison": 4
+  },
+  {
+   "id": "escudo_muelle",
+   "name": "Escudo saltarín",
+   "rarity": "evo",
+   "kw": [
+    "armadura",
+    "cadena"
+   ],
+   "color": "#2f6a7a",
+   "icon": "shield",
+   "armor": 7,
+   "dmg": 3,
+   "kick": 320,
+   "links": [
+    0
+   ]
+  },
+  {
+   "id": "tambor_runico",
+   "name": "Tambor rúnico",
+   "rarity": "evo",
+   "kw": [
+    "combo",
+    "cadena",
+    "runa"
+   ],
+   "color": "#4a2f7a",
+   "icon": "drum",
+   "dmg": 3,
+   "grow": 2,
+   "links": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "hacha_oro",
+   "name": "Hacha del rey",
+   "rarity": "evo",
+   "kw": [
+    "arma",
+    "oro"
+   ],
+   "color": "#9a7a20",
+   "icon": "axe",
+   "dmg": 10,
+   "dmgPerGold": 0.15
+  },
+  {
+   "id": "infierno",
+   "name": "Barril infernal",
+   "rarity": "evo",
+   "kw": [
+    "area",
+    "quemadura"
+   ],
+   "color": "#9a2a10",
+   "icon": "barrel",
+   "dmg": 10,
+   "aoe": true,
+   "burn": 6,
+   "links": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "alabarda",
+   "name": "Alabarda",
+   "rarity": "evo",
+   "kw": [
+    "arma",
+    "cadena"
+   ],
+   "color": "#8a6a4a",
+   "icon": "spear",
+   "dmg": 10,
+   "links": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "bastion",
+   "name": "Bastión",
+   "rarity": "evo",
+   "kw": [
+    "armadura",
+    "arma"
+   ],
+   "color": "#3a4a6a",
+   "icon": "spikes",
+   "armor": 7,
+   "dmgFromArmor": 1
+  },
+  {
+   "id": "plaga",
+   "name": "Frasco de plaga",
+   "rarity": "evo",
+   "kw": [
+    "veneno",
+    "area"
+   ],
+   "color": "#2a4a1a",
+   "icon": "flask",
+   "poisonAll": 4
+  },
+  {
+   "id": "arpon",
+   "name": "Arpón",
+   "rarity": "evo",
+   "kw": [
+    "arma",
+    "perforante",
+    "cadena"
+   ],
+   "color": "#4a5a6a",
+   "icon": "spear",
+   "dmg": 10,
+   "pierce": true,
+   "links": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "tormenta",
+   "name": "Báculo de tormenta",
+   "rarity": "evo",
+   "kw": [
+    "area",
+    "cadena"
+   ],
+   "color": "#2a3a9a",
+   "icon": "bolt",
+   "arc": 6,
+   "links": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "cantera",
+   "name": "Martillo de la cantera",
+   "rarity": "evo",
+   "kw": [
+    "arma",
+    "piedra"
+   ],
+   "color": "#7a6a5a",
+   "icon": "hammer",
+   "dmg": 4,
+   "perStone": 2,
+   "links": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "estoque",
+   "name": "Estoque",
+   "rarity": "common",
+   "kw": [
+    "arma",
+    "critico"
+   ],
+   "color": "#6a5a7e",
+   "icon": "dagger",
+   "dmg": 2,
+   "crit": 30,
+   "links": [
+    1
+   ],
+   "pack": "filo"
+  },
+  {
+   "id": "hoja_gemela",
+   "name": "Hoja gemela",
+   "rarity": "rare",
+   "kw": [
+    "arma",
+    "critico",
+    "mult"
+   ],
+   "color": "#7a4a6e",
+   "icon": "sword",
+   "dmg": 3,
+   "crit": 25,
+   "critMultAdd": 0.3,
+   "pack": "filo"
+  },
+  {
+   "id": "afilador",
+   "name": "Piedra de afilar",
+   "rarity": "rare",
+   "kw": [
+    "critico"
+   ],
+   "color": "#5a6070",
+   "icon": "stone",
+   "critShot": 8,
+   "pack": "filo"
+  },
+  {
+   "id": "guadana",
+   "name": "Guadaña",
+   "rarity": "epic",
+   "kw": [
+    "arma",
+    "critico"
+   ],
+   "color": "#3a3448",
+   "icon": "axe",
+   "dmg": 6,
+   "crit": 20,
+   "critX": 3,
+   "pack": "filo"
+  },
+  {
+   "id": "asesina",
+   "name": "Daga de la asesina",
+   "rarity": "legendary",
+   "kw": [
+    "arma",
+    "critico",
+    "combo"
+   ],
+   "color": "#2e2440",
+   "icon": "dagger",
+   "dmg": 4,
+   "crit": 30,
+   "dmgPerCrit": 2,
+   "pack": "filo"
+  },
+  {
+   "id": "seta",
+   "name": "Seta venenosa",
+   "rarity": "common",
+   "kw": [
+    "veneno"
+   ],
+   "color": "#5a7a3a",
+   "icon": "drop",
+   "poison": 2,
+   "dmg": 1,
+   "pack": "plaga"
+  },
+  {
+   "id": "cerbatana",
+   "name": "Cerbatana",
+   "rarity": "common",
+   "kw": [
+    "veneno",
+    "arma",
+    "cadena"
+   ],
+   "color": "#4a6a3a",
+   "icon": "spear",
+   "dmg": 1,
+   "poison": 1,
+   "links": [
+    0
+   ],
+   "pack": "plaga"
+  },
+  {
+   "id": "incensario",
+   "name": "Incensario",
+   "rarity": "rare",
+   "kw": [
+    "veneno",
+    "area"
+   ],
+   "color": "#4a5a2a",
+   "icon": "chalice",
+   "poisonSpread": 0.4,
+   "pack": "plaga"
+  },
+  {
+   "id": "catalizador",
+   "name": "Catalizador",
+   "rarity": "epic",
+   "kw": [
+    "veneno",
+    "agotable"
+   ],
+   "color": "#3a6a4a",
+   "icon": "flask",
+   "poisonMul": 1.5,
+   "once": true,
+   "pack": "plaga"
+  },
+  {
+   "id": "craneo",
+   "name": "Cráneo pútrido",
+   "rarity": "legendary",
+   "kw": [
+    "veneno",
+    "mult",
+    "agotable"
+   ],
+   "color": "#3a4a2a",
+   "icon": "skull",
+   "multFromPoison": 0.1,
+   "pack": "plaga",
+   "once": true
+  },
+  {
+   "id": "yesquero",
+   "name": "Yesquero",
+   "rarity": "common",
+   "kw": [
+    "quemadura",
+    "arma"
+   ],
+   "color": "#8a4a22",
+   "icon": "coal",
+   "burn": 2,
+   "dmg": 1,
+   "pack": "brasas"
+  },
+  {
+   "id": "brasero",
+   "name": "Brasero",
+   "rarity": "common",
+   "kw": [
+    "quemadura",
+    "area"
+   ],
+   "color": "#9a3a1a",
+   "icon": "flame",
+   "burnAll": 1,
+   "pack": "brasas"
+  },
+  {
+   "id": "grimorio_igneo",
+   "name": "Grimorio ígneo",
+   "rarity": "epic",
+   "kw": [
+    "quemadura"
+   ],
+   "color": "#a04020",
+   "icon": "flame",
+   "dmgFromBurn": 0.5,
+   "pack": "brasas"
+  },
+  {
+   "id": "volcan",
+   "name": "Corazón de volcán",
+   "rarity": "legendary",
+   "kw": [
+    "quemadura",
+    "area",
+    "mult",
+    "agotable"
+   ],
+   "color": "#c03010",
+   "icon": "coal",
+   "burnAll": 2,
+   "multFromBurn": 0.1,
+   "pack": "brasas",
+   "once": true
+  },
+  {
+   "id": "sanguijuela",
+   "name": "Sanguijuela",
+   "rarity": "common",
+   "kw": [
+    "vida",
+    "arma"
+   ],
+   "color": "#6a2a3a",
+   "icon": "drop",
+   "dmg": 1,
+   "leech": 3,
+   "pack": "sangre"
+  },
+  {
+   "id": "corazon_latente",
+   "name": "Corazón latente",
+   "rarity": "rare",
+   "kw": [
+    "vida",
+    "arma"
+   ],
+   "color": "#8a2030",
+   "icon": "heart",
+   "dmgPerHp": 0.1,
+   "pack": "sangre"
+  },
+  {
+   "id": "daga_ritual",
+   "name": "Daga ritual",
+   "rarity": "epic",
+   "kw": [
+    "vida",
+    "arma",
+    "critico"
+   ],
+   "color": "#5a1020",
+   "icon": "dagger",
+   "dmg": 12,
+   "crit": 10,
+   "selfDmg": 2,
+   "pack": "sangre"
+  },
+  {
+   "id": "medallon",
+   "name": "Medallón vampírico",
+   "rarity": "legendary",
+   "kw": [
+    "vida",
+    "mult"
+   ],
+   "color": "#7a1030",
+   "icon": "chalice",
+   "heal": 1,
+   "multPerHeal": 0.04,
+   "pack": "sangre"
+  },
+  {
+   "id": "runa_ignea",
+   "name": "Runa ígnea",
+   "rarity": "rare",
+   "kw": [
+    "cadena",
+    "quemadura",
+    "runa"
+   ],
+   "color": "#7a3a2a",
+   "icon": "rune",
+   "burn": 1,
+   "links": [
+    1,
+    3
+   ],
+   "pack": "runas",
+   "imbueBurn": 1
+  },
+  {
+   "id": "runa_toxica",
+   "name": "Runa tóxica",
+   "rarity": "rare",
+   "kw": [
+    "cadena",
+    "veneno",
+    "runa"
+   ],
+   "color": "#3a6a3a",
+   "icon": "rune",
+   "poison": 1,
+   "links": [
+    0,
+    2
+   ],
+   "pack": "runas",
+   "imbuePoison": 1
+  },
+  {
+   "id": "runa_sangre",
+   "name": "Runa de sangre",
+   "rarity": "rare",
+   "kw": [
+    "cadena",
+    "vida",
+    "runa"
+   ],
+   "color": "#7a2a3a",
+   "icon": "rune",
+   "heal": 1,
+   "dmg": 1,
+   "links": [
+    1,
+    3
+   ],
+   "pack": "runas",
+   "imbueHeal": 1
+  },
+  {
+   "id": "runa_afilada",
+   "name": "Runa afilada",
+   "rarity": "rare",
+   "kw": [
+    "cadena",
+    "critico",
+    "runa"
+   ],
+   "color": "#5a5a7a",
+   "icon": "rune",
+   "critShot": 4,
+   "links": [
+    0,
+    2
+   ],
+   "pack": "runas",
+   "imbueCrit": 15
+  },
+  {
+   "id": "runa_mayor",
+   "name": "Runa mayor",
+   "rarity": "legendary",
+   "kw": [
+    "cadena",
+    "combo",
+    "runa"
+   ],
+   "color": "#4a3a9a",
+   "icon": "rune",
+   "chainDmg": 2,
+   "linksByLvl": [
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     6
+    ],
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   ],
+   "pack": "runas"
+  },
+  {
+   "id": "tizona",
+   "name": "Tizona",
+   "rarity": "evo",
+   "kw": [
+    "arma",
+    "critico",
+    "mult",
+    "cadena"
+   ],
+   "color": "#8a3a6e",
+   "icon": "sword",
+   "dmg": 8,
+   "crit": 35,
+   "critMultAdd": 0.5,
+   "links": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "pandemia",
+   "name": "Pandemia",
+   "rarity": "evo",
+   "kw": [
+    "veneno",
+    "area"
+   ],
+   "color": "#2a5a2a",
+   "icon": "flask",
+   "poisonAll": 3,
+   "poisonMul": 1.25
+  },
+  {
+   "id": "sol_negro",
+   "name": "Sol negro",
+   "rarity": "evo",
+   "kw": [
+    "quemadura",
+    "area"
+   ],
+   "color": "#5a1a0a",
+   "icon": "flame",
+   "burnAll": 3,
+   "dmgFromBurn": 0.75,
+   "aoe": true
+  },
+  {
+   "id": "conde",
+   "name": "Conde sangriento",
+   "rarity": "evo",
+   "kw": [
+    "vida",
+    "arma"
+   ],
+   "color": "#5a0a20",
+   "icon": "fang",
+   "dmg": 6,
+   "heal": 2,
+   "leech": 6
+  },
+  {
+   "id": "totem",
+   "name": "Tótem vital",
+   "rarity": "rare",
+   "kw": [
+    "unico",
+    "vida"
+   ],
+   "color": "#6a3a2a",
+   "icon": "heart",
+   "perCombat": true,
+   "maxhp": 2,
+   "pack": "unicas"
+  },
+  {
+   "id": "cuerno",
+   "name": "Cuerno de guerra",
+   "rarity": "epic",
+   "kw": [
+    "unico",
+    "mult"
+   ],
+   "color": "#7a5a3a",
+   "icon": "drum",
+   "perCombat": true,
+   "mult": 1.5,
+   "pack": "unicas"
+  },
+  {
+   "id": "idolo",
+   "name": "Ídolo dorado",
+   "rarity": "rare",
+   "kw": [
+    "unico",
+    "oro"
+   ],
+   "color": "#9a7a20",
+   "icon": "crown",
+   "perCombat": true,
+   "gold": 12,
+   "pack": "unicas"
+  },
+  {
+   "id": "pergamino",
+   "name": "Pergamino ígneo",
+   "rarity": "rare",
+   "kw": [
+    "unico",
+    "quemadura",
+    "area"
+   ],
+   "color": "#a04a20",
+   "icon": "flame",
+   "perCombat": true,
+   "burnAll": 6,
+   "pack": "unicas"
+  },
+  {
+   "id": "anfora",
+   "name": "Ánfora de peste",
+   "rarity": "rare",
+   "kw": [
+    "unico",
+    "veneno",
+    "area"
+   ],
+   "color": "#3a5a2a",
+   "icon": "flask",
+   "perCombat": true,
+   "poisonAll": 6,
+   "pack": "unicas"
+  },
+  {
+   "id": "caliz_reyes",
+   "name": "Cáliz de reyes",
+   "rarity": "epic",
+   "kw": [
+    "unico",
+    "vida"
+   ],
+   "color": "#8a6a20",
+   "icon": "chalice",
+   "perCombat": true,
+   "heal": 8,
+   "maxhp": 1,
+   "pack": "unicas"
+  },
+  {
+   "id": "estandarte",
+   "name": "Estandarte",
+   "rarity": "legendary",
+   "kw": [
+    "unico",
+    "critico",
+    "mult"
+   ],
+   "color": "#8a2a3a",
+   "icon": "spear",
+   "perCombat": true,
+   "critShot": 25,
+   "mult": 1,
+   "pack": "unicas"
+  },
+  {
+   "id": "cincel",
+   "name": "Cincel",
+   "rarity": "rare",
+   "kw": [
+    "mult"
+   ],
+   "color": "#5a6a6a",
+   "icon": "hammer",
+   "slotUp": 0.1
+  },
+  {
+   "id": "runa_dorada",
+   "name": "Runa dorada",
+   "rarity": "rare",
+   "pack": "runas",
+   "kw": [
+    "cadena",
+    "runa",
+    "oro"
+   ],
+   "color": "#8a7a2a",
+   "icon": "rune",
+   "imbueGold": 1,
+   "links": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "runa_eco",
+   "name": "Runa del eco",
+   "rarity": "epic",
+   "pack": "runas",
+   "kw": [
+    "cadena",
+    "runa"
+   ],
+   "color": "#5a6a9a",
+   "icon": "rune",
+   "echo": true,
+   "links": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "resonante",
+   "name": "Piedra resonante",
+   "rarity": "rare",
+   "pack": "runas",
+   "kw": [
+    "runa",
+    "combo"
+   ],
+   "color": "#4a4a8a",
+   "icon": "stone",
+   "dmgPerRune": 1
+  },
+  {
+   "id": "florete",
+   "name": "Florete",
+   "rarity": "evo",
+   "kw": [
+    "arma",
+    "critico",
+    "cadena"
+   ],
+   "color": "#6a4a8e",
+   "icon": "dagger",
+   "dmg": 5,
+   "crit": 45,
+   "links": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "segadora",
+   "name": "Segadora",
+   "rarity": "evo",
+   "kw": [
+    "arma",
+    "critico"
+   ],
+   "color": "#2a2438",
+   "icon": "axe",
+   "dmg": 9,
+   "crit": 30,
+   "critX": 3.5,
+   "critShot": 6
+  },
+  {
+   "id": "miasma",
+   "name": "Miasma",
+   "rarity": "evo",
+   "kw": [
+    "veneno",
+    "area"
+   ],
+   "color": "#2a4a3a",
+   "icon": "chalice",
+   "poisonMul": 1.4,
+   "poisonSpread": 0.6
+  },
+  {
+   "id": "lanzallamas",
+   "name": "Lanzallamas",
+   "rarity": "evo",
+   "kw": [
+    "quemadura",
+    "area",
+    "cadena"
+   ],
+   "color": "#b04a1a",
+   "icon": "flame",
+   "burn": 4,
+   "burnAll": 2,
+   "links": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "sacrificio",
+   "name": "Daga del sacrificio",
+   "rarity": "evo",
+   "kw": [
+    "vida",
+    "arma"
+   ],
+   "color": "#4a0a1a",
+   "icon": "dagger",
+   "dmg": 20,
+   "selfDmg": 1,
+   "leech": 5
+  },
+  {
+   "id": "diadema",
+   "name": "Diadema",
+   "rarity": "evo",
+   "kw": [
+    "mult",
+    "oro"
+   ],
+   "color": "#5a8a9a",
+   "icon": "crown",
+   "mult": 1.25,
+   "gold": 2
+  },
+  {
+   "id": "tesoro",
+   "name": "Tesoro del dragón",
+   "rarity": "evo",
+   "kw": [
+    "oro",
+    "arma"
+   ],
+   "color": "#aa8a20",
+   "icon": "chest",
+   "gold": 4,
+   "dmgPerGold": 0.06
+  },
+  {
+   "id": "runa_espejo",
+   "name": "Runa espejo",
+   "rarity": "evo",
+   "kw": [
+    "cadena",
+    "runa"
+   ],
+   "color": "#5a6a8a",
+   "icon": "rune",
+   "echo": true,
+   "links": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "corazon_dragon",
+   "name": "Corazón de dragón",
+   "rarity": "evo",
+   "kw": [
+    "vida",
+    "arma"
+   ],
+   "color": "#9a2a2a",
+   "icon": "heart",
+   "dmgPerHp": 0.2,
+   "heal": 3
+  },
+  {
+   "id": "fuente",
+   "name": "Fuente de la vida",
+   "rarity": "evo",
+   "kw": [
+    "unico",
+    "vida"
+   ],
+   "color": "#3a7a5a",
+   "icon": "potion",
+   "perCombat": true,
+   "maxhp": 4,
+   "heal": 10
+  },
+  {
+   "id": "tambor_ancestral",
+   "name": "Tambor ancestral",
+   "rarity": "evo",
+   "kw": [
+    "unico",
+    "combo",
+    "mult"
+   ],
+   "color": "#6a3a1a",
+   "icon": "drum",
+   "perCombat": true,
+   "mult": 3,
+   "grow": 2,
+   "dmg": 3
+  },
+  {
+   "id": "buril",
+   "name": "Buril maestro",
+   "rarity": "evo",
+   "kw": [
+    "mult",
+    "piedra"
+   ],
+   "color": "#6a7a7a",
+   "icon": "hammer",
+   "slotUp": 0.15,
+   "perStone": 1
+  },
+  {
+   "id": "maza",
+   "name": "Maza",
+   "rarity": "common",
+   "pack": "control",
+   "kw": [
+    "arma",
+    "aturdir"
+   ],
+   "color": "#6a5a5a",
+   "icon": "hammer",
+   "dmg": 3,
+   "stun": 10
+  },
+  {
+   "id": "martillo_guerra",
+   "name": "Martillo de guerra",
+   "rarity": "epic",
+   "pack": "control",
+   "kw": [
+    "arma",
+    "aturdir"
+   ],
+   "color": "#5a4a4a",
+   "icon": "hammer",
+   "dmg": 8,
+   "stun": 25
+  },
+  {
+   "id": "cristal_hielo",
+   "name": "Cristal de hielo",
+   "rarity": "common",
+   "pack": "control",
+   "kw": [
+    "escarcha"
+   ],
+   "color": "#5a9aba",
+   "icon": "gem",
+   "frost": 3
+  },
+  {
+   "id": "ventisca",
+   "name": "Ventisca",
+   "rarity": "rare",
+   "pack": "control",
+   "kw": [
+    "escarcha",
+    "area"
+   ],
+   "color": "#4a8aaa",
+   "icon": "feather",
+   "frostAll": 3
+  },
+  {
+   "id": "lanza_hielo",
+   "name": "Lanza de hielo",
+   "rarity": "rare",
+   "pack": "control",
+   "kw": [
+    "escarcha",
+    "arma",
+    "cadena"
+   ],
+   "color": "#3a7a9a",
+   "icon": "spear",
+   "dmg": 2,
+   "dmgFromFrost": 1,
+   "links": [
+    0
+   ]
+  },
+  {
+   "id": "garra",
+   "name": "Garra",
+   "rarity": "common",
+   "pack": "control",
+   "kw": [
+    "vulnerable",
+    "arma"
+   ],
+   "color": "#7a4a3a",
+   "icon": "fang",
+   "dmg": 2,
+   "vuln": 1
+  },
+  {
+   "id": "marca",
+   "name": "Marca del cazador",
+   "rarity": "rare",
+   "pack": "control",
+   "kw": [
+    "vulnerable"
+   ],
+   "color": "#8a3a2a",
+   "icon": "eye",
+   "vuln": 2
+  },
+  {
+   "id": "grito",
+   "name": "Grito de guerra",
+   "rarity": "rare",
+   "pack": "control",
+   "kw": [
+    "debilitar",
+    "armadura"
+   ],
+   "color": "#7a5a3a",
+   "icon": "drum",
+   "eweak": 1,
+   "armor": 2
+  },
+  {
+   "id": "cadenas_p",
+   "name": "Cadenas",
+   "rarity": "legendary",
+   "pack": "control",
+   "kw": [
+    "aturdir",
+    "cadena"
+   ],
+   "color": "#4a4a5a",
+   "icon": "chain",
+   "stun": 15,
+   "dmgVsCtrl": 10,
+   "links": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "escudo_aturdidor",
+   "name": "Escudo aturdidor",
+   "rarity": "evo",
+   "kw": [
+    "armadura",
+    "aturdir"
+   ],
+   "color": "#4a5a7a",
+   "icon": "shield",
+   "armor": 6,
+   "stun": 20,
+   "dmg": 3
+  },
+  {
+   "id": "tormenta_hielo",
+   "name": "Tormenta de hielo",
+   "rarity": "evo",
+   "kw": [
+    "escarcha",
+    "area",
+    "cadena"
+   ],
+   "color": "#3a6a9a",
+   "icon": "bolt",
+   "frostAll": 5,
+   "arc": 3,
+   "links": [
+    0
+   ]
+  },
+  {
+   "id": "garra_sangrienta",
+   "name": "Garra sangrienta",
+   "rarity": "evo",
+   "kw": [
+    "vulnerable",
+    "arma",
+    "critico"
+   ],
+   "color": "#8a2a2a",
+   "icon": "fang",
+   "dmg": 5,
+   "crit": 30,
+   "vuln": 2
+  },
+  {
+   "id": "ballesta_cazador",
+   "name": "Ballesta del cazador",
+   "rarity": "evo",
+   "kw": [
+    "vulnerable",
+    "arma",
+    "perforante"
+   ],
+   "color": "#6a3a2a",
+   "icon": "crossbow",
+   "dmg": 8,
+   "vuln": 3,
+   "pierce": true
+  },
+  {
+   "id": "glaciar",
+   "name": "Glaciar",
+   "rarity": "evo",
+   "kw": [
+    "escarcha",
+    "area"
+   ],
+   "color": "#2a5a8a",
+   "icon": "spear",
+   "frostAll": 5,
+   "dmgFromFrost": 2,
+   "aoe": true
+  },
+  {
+   "id": "estrella",
+   "name": "Estrella fugaz",
+   "rarity": "legendary",
+   "kw": [
+    "bola",
+    "critico",
+    "agotable"
+   ],
+   "color": "#8a7aca",
+   "icon": "prism",
+   "dmg": 6,
+   "crit": 20,
+   "split": true,
+   "once": true
+  },
+  {
+   "id": "corona_espinas",
+   "name": "Corona de espinas",
+   "rarity": "legendary",
+   "kw": [
+    "mult",
+    "vida"
+   ],
+   "color": "#6a2a3a",
+   "icon": "crown",
+   "mult": 1,
+   "dmg": 5,
+   "selfDmg": 1
+  },
+  {
+   "id": "escudo_batalla",
+   "name": "Escudo de batalla",
+   "rarity": "rare",
+   "kw": [
+    "armadura",
+    "combo",
+    "agotable"
+   ],
+   "color": "#3f5f86",
+   "icon": "shield",
+   "armorPerHits": 0.25,
+   "once": true
+  },
+  {
+   "id": "coraza_vital",
+   "name": "Coraza vital",
+   "rarity": "rare",
+   "kw": [
+    "armadura",
+    "vida",
+    "agotable"
+   ],
+   "color": "#5a3f6a",
+   "icon": "heart",
+   "armorPctHp": 15,
+   "once": true
+  },
+  {
+   "id": "muro",
+   "name": "Muro de escudos",
+   "rarity": "common",
+   "kw": [
+    "armadura"
+   ],
+   "color": "#4a5a70",
+   "icon": "wall",
+   "armor": 2,
+   "armorPerNb": 2
+  },
+  {
+   "id": "falange",
+   "name": "Falange",
+   "rarity": "evo",
+   "kw": [
+    "armadura",
+    "cadena"
+   ],
+   "color": "#3a5a8a",
+   "icon": "wall",
+   "armor": 4,
+   "armorPerNb": 5,
+   "links": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "baluarte_p",
+   "name": "Baluarte",
+   "rarity": "evo",
+   "kw": [
+    "armadura",
+    "combo",
+    "agotable"
+   ],
+   "color": "#2f4f7a",
+   "icon": "shield",
+   "armorPerHits": 0.5,
+   "armorPctHp": 10,
+   "once": true
+  },
+  {
+   "id": "danza_filos",
+   "name": "Danza de filos",
+   "rarity": "evo",
+   "kw": [
+    "arma",
+    "critico",
+    "mult"
+   ],
+   "color": "#4a3a6a",
+   "icon": "dagger",
+   "dmg": 4,
+   "crit": 30,
+   "critMultAdd": 0.4,
+   "critShot": 6
+  },
+  {
+   "id": "escorpion",
+   "name": "Escorpión",
+   "rarity": "evo",
+   "kw": [
+    "veneno",
+    "critico",
+    "arma"
+   ],
+   "color": "#4a5a1a",
+   "icon": "stinger",
+   "dmg": 2,
+   "crit": 35,
+   "poison": 3,
+   "poisonOnCrit": 5
+  },
+  {
+   "id": "daga_ascua",
+   "name": "Daga de ascuas",
+   "rarity": "evo",
+   "kw": [
+    "quemadura",
+    "critico",
+    "arma"
+   ],
+   "color": "#a0401a",
+   "icon": "dagger",
+   "dmg": 4,
+   "crit": 35,
+   "burn": 2,
+   "burnOnCrit": 5
+  },
+  {
+   "id": "ballesta_toxica",
+   "name": "Ballesta tóxica",
+   "rarity": "evo",
+   "kw": [
+    "veneno",
+    "perforante",
+    "arma"
+   ],
+   "color": "#3a5a2a",
+   "icon": "crossbow",
+   "dmg": 5,
+   "pierce": true,
+   "poison": 3,
+   "poisonSpread": 0.25
+  },
+  {
+   "id": "pira_pestilente",
+   "name": "Pira pestilente",
+   "rarity": "evo",
+   "kw": [
+    "veneno",
+    "quemadura",
+    "area"
+   ],
+   "color": "#5a4a1a",
+   "icon": "flame",
+   "burnAll": 2,
+   "poisonAll": 2
+  },
+  {
+   "id": "tratado_ruina",
+   "name": "Tratado de la ruina",
+   "rarity": "evo",
+   "kw": [
+    "quemadura",
+    "veneno"
+   ],
+   "color": "#4a1a2a",
+   "icon": "flask",
+   "dmgFromBurn": 0.5,
+   "dmgFromPoison": 1
+  },
+  {
+   "id": "llama_gelida",
+   "name": "Llama gélida",
+   "rarity": "evo",
+   "kw": [
+    "escarcha",
+    "quemadura",
+    "cadena"
+   ],
+   "color": "#5a7aaa",
+   "icon": "flame",
+   "frost": 5,
+   "burn": 3,
+   "dmgFromFrost": 1,
+   "links": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "caramb_perf",
+   "name": "Carámbano perforante",
+   "rarity": "evo",
+   "kw": [
+    "escarcha",
+    "perforante",
+    "arma"
+   ],
+   "color": "#6aa0c8",
+   "icon": "spear",
+   "dmg": 4,
+   "dmgFromFrost": 2,
+   "pierce": true,
+   "links": [
+    0
+   ]
+  },
+  {
+   "id": "mazo_escarcha",
+   "name": "Mazo de escarcha",
+   "rarity": "evo",
+   "kw": [
+    "arma",
+    "aturdir",
+    "escarcha"
+   ],
+   "color": "#5a7a9a",
+   "icon": "hammer",
+   "dmg": 4,
+   "stun": 15,
+   "frost": 5,
+   "dmgVsCtrl": 6
+  },
+  {
+   "id": "terremoto",
+   "name": "Terremoto",
+   "rarity": "evo",
+   "kw": [
+    "arma",
+    "aturdir",
+    "area",
+    "piedra"
+   ],
+   "color": "#6a5a4a",
+   "icon": "hammer",
+   "dmg": 5,
+   "perStone": 2,
+   "stun": 15,
+   "aoe": true
+  },
+  {
+   "id": "zarpa_cazador",
+   "name": "Zarpa del cazador",
+   "rarity": "evo",
+   "kw": [
+    "vulnerable",
+    "arma",
+    "critico"
+   ],
+   "color": "#8a3a2a",
+   "icon": "spikes",
+   "dmg": 3,
+   "vuln": 3,
+   "crit": 20
+  },
+  {
+   "id": "rugido_hierro",
+   "name": "Rugido de hierro",
+   "rarity": "evo",
+   "kw": [
+    "armadura",
+    "debilitar",
+    "arma"
+   ],
+   "color": "#6a6a7a",
+   "icon": "shield",
+   "armor": 4,
+   "eweak": 1,
+   "dmgFromArmor": 1
+  },
+  {
+   "id": "corazon_vampiro",
+   "name": "Corazón vampírico",
+   "rarity": "evo",
+   "kw": [
+    "vida",
+    "arma"
+   ],
+   "color": "#7a1a2a",
+   "icon": "heart",
+   "dmgPerHp": 0.15,
+   "leech": 4
+  },
+  {
+   "id": "runa_ruina",
+   "name": "Runa de la ruina",
+   "rarity": "evo",
+   "kw": [
+    "cadena",
+    "quemadura",
+    "veneno",
+    "runa"
+   ],
+   "color": "#6a3a1a",
+   "icon": "rune",
+   "burn": 2,
+   "poison": 2,
+   "imbueBurn": 1,
+   "imbuePoison": 1,
+   "links": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "runa_carmesi",
+   "name": "Runa carmesí",
+   "rarity": "evo",
+   "kw": [
+    "cadena",
+    "vida",
+    "critico",
+    "runa"
+   ],
+   "color": "#8a1a3a",
+   "icon": "rune",
+   "heal": 1,
+   "critShot": 4,
+   "imbueHeal": 1,
+   "imbueCrit": 15,
+   "links": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "runa_avaro",
+   "name": "Runa del avaro",
+   "rarity": "evo",
+   "kw": [
+    "cadena",
+    "oro",
+    "runa"
+   ],
+   "color": "#a08a2a",
+   "icon": "rune",
+   "gold": 2,
+   "imbueGold": 1,
+   "dmgPerGold": 0.05,
+   "links": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "coro_runico",
+   "name": "Coro rúnico",
+   "rarity": "evo",
+   "kw": [
+    "cadena",
+    "runa",
+    "combo"
+   ],
+   "color": "#5a5a9a",
+   "icon": "rune",
+   "dmgPerRune": 2,
+   "echo": true,
+   "links": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "bomba_escarcha",
+   "name": "Bomba de escarcha",
+   "rarity": "evo",
+   "kw": [
+    "area",
+    "agotable",
+    "escarcha",
+    "cadena"
+   ],
+   "color": "#4a7a9a",
+   "icon": "bomb",
+   "dmg": 14,
+   "aoe": true,
+   "frostAll": 6,
+   "once": true,
+   "links": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "codice_plaga",
+   "name": "Códice de la plaga ígnea",
+   "rarity": "evo",
+   "kw": [
+    "unico",
+    "quemadura",
+    "veneno",
+    "area"
+   ],
+   "color": "#6a4a1a",
+   "icon": "flask",
+   "perCombat": true,
+   "burnAll": 7,
+   "poisonAll": 7
+  },
+  {
+   "id": "pendulo",
+   "name": "Péndulo",
+   "rarity": "evo",
+   "kw": [
+    "combo",
+    "bola"
+   ],
+   "color": "#6a5a3a",
+   "icon": "anchor",
+   "dmg": 2,
+   "slow": true,
+   "grow": 2
+  }
+ ],
+ "recipes": [
+  [
+   "espada",
+   "antorcha",
+   "espada_fuego"
+  ],
+  [
+   "daga",
+   "veneno",
+   "daga_veneno"
+  ],
+  [
+   "escudo",
+   "muelle",
+   "escudo_muelle"
+  ],
+  [
+   "tambor",
+   "runa",
+   "tambor_runico"
+  ],
+  [
+   "hacha",
+   "moneda",
+   "hacha_oro"
+  ],
+  [
+   "antorcha",
+   "barril",
+   "infierno"
+  ],
+  [
+   "lanza",
+   "espada",
+   "alabarda"
+  ],
+  [
+   "escudo",
+   "puas",
+   "bastion"
+  ],
+  [
+   "veneno",
+   "detonador",
+   "plaga"
+  ],
+  [
+   "ballesta",
+   "lanza",
+   "arpon"
+  ],
+  [
+   "rayo",
+   "runa",
+   "tormenta"
+  ],
+  [
+   "mazo",
+   "piedra",
+   "cantera"
+  ],
+  [
+   "estoque",
+   "hoja_gemela",
+   "tizona"
+  ],
+  [
+   "seta",
+   "catalizador",
+   "pandemia"
+  ],
+  [
+   "brasero",
+   "grimorio_igneo",
+   "sol_negro"
+  ],
+  [
+   "sanguijuela",
+   "colmillo",
+   "conde"
+  ],
+  [
+   "estoque",
+   "daga",
+   "florete"
+  ],
+  [
+   "guadana",
+   "afilador",
+   "segadora"
+  ],
+  [
+   "catalizador",
+   "incensario",
+   "miasma"
+  ],
+  [
+   "yesquero",
+   "antorcha",
+   "lanzallamas"
+  ],
+  [
+   "daga_ritual",
+   "colmillo",
+   "sacrificio"
+  ],
+  [
+   "cristal",
+   "corona",
+   "diadema"
+  ],
+  [
+   "moneda",
+   "cofre",
+   "tesoro"
+  ],
+  [
+   "runa",
+   "espejo",
+   "runa_espejo"
+  ],
+  [
+   "corazon_latente",
+   "pocion",
+   "corazon_dragon"
+  ],
+  [
+   "totem",
+   "pocion",
+   "fuente"
+  ],
+  [
+   "cuerno",
+   "tambor",
+   "tambor_ancestral"
+  ],
+  [
+   "cincel",
+   "mazo",
+   "buril"
+  ],
+  [
+   "maza",
+   "escudo",
+   "escudo_aturdidor"
+  ],
+  [
+   "cristal_hielo",
+   "rayo",
+   "tormenta_hielo"
+  ],
+  [
+   "garra",
+   "daga",
+   "garra_sangrienta"
+  ],
+  [
+   "marca",
+   "ballesta",
+   "ballesta_cazador"
+  ],
+  [
+   "ventisca",
+   "lanza_hielo",
+   "glaciar"
+  ],
+  [
+   "muro",
+   "grito",
+   "falange"
+  ],
+  [
+   "escudo_batalla",
+   "coraza_vital",
+   "baluarte_p"
+  ],
+  [
+   "hoja_gemela",
+   "afilador",
+   "danza_filos"
+  ],
+  [
+   "aguijon",
+   "seta",
+   "escorpion"
+  ],
+  [
+   "yesquero",
+   "daga",
+   "daga_ascua"
+  ],
+  [
+   "cerbatana",
+   "ballesta",
+   "ballesta_toxica"
+  ],
+  [
+   "incensario",
+   "brasero",
+   "pira_pestilente"
+  ],
+  [
+   "grimorio_igneo",
+   "detonador",
+   "tratado_ruina"
+  ],
+  [
+   "cristal_hielo",
+   "antorcha",
+   "llama_gelida"
+  ],
+  [
+   "lanza_hielo",
+   "ballesta",
+   "caramb_perf"
+  ],
+  [
+   "maza",
+   "cristal_hielo",
+   "mazo_escarcha"
+  ],
+  [
+   "martillo_guerra",
+   "mazo",
+   "terremoto"
+  ],
+  [
+   "garra",
+   "marca",
+   "zarpa_cazador"
+  ],
+  [
+   "grito",
+   "puas",
+   "rugido_hierro"
+  ],
+  [
+   "sanguijuela",
+   "corazon_latente",
+   "corazon_vampiro"
+  ],
+  [
+   "runa_ignea",
+   "runa_toxica",
+   "runa_ruina"
+  ],
+  [
+   "runa_sangre",
+   "runa_afilada",
+   "runa_carmesi"
+  ],
+  [
+   "runa_dorada",
+   "moneda",
+   "runa_avaro"
+  ],
+  [
+   "resonante",
+   "runa_eco",
+   "coro_runico"
+  ],
+  [
+   "bomba",
+   "cristal_hielo",
+   "bomba_escarcha"
+  ],
+  [
+   "pergamino",
+   "anfora",
+   "codice_plaga"
+  ],
+  [
+   "ancla",
+   "tambor",
+   "pendulo"
+  ]
+ ],
+ "relics": [
+  {
+   "id": "joyero",
+   "name": "Joyero",
+   "icon": "gem",
+   "rar": "r",
+   "text": "Todas tus gemas actúan un nivel por encima.",
+   "up": false
+  },
+  {
+   "id": "engaste",
+   "name": "Engaste",
+   "icon": "gemslot",
+   "rar": "c",
+   "text": "Cada bola que cae en una tronera con gema: +0,3 al multiplicador.",
+   "up": true
+  },
+  {
+   "id": "resonancia",
+   "name": "Diapasón",
+   "icon": "drum",
+   "rar": "r",
+   "text": "Dos troneras contiguas con la misma gema actúan un nivel por encima.",
+   "up": false
+  },
+  {
+   "id": "jeringa",
+   "name": "Jeringa",
+   "icon": "syringe",
+   "rar": "c",
+   "text": "Cuando envenenas, aplicas 1 más.",
+   "up": true
+  },
+  {
+   "id": "yesca",
+   "name": "Yesca",
+   "icon": "flame",
+   "rar": "c",
+   "text": "La quemadura hace un 50% más de daño.",
+   "up": true
+  },
+  {
+   "id": "pedernal",
+   "name": "Pedernal",
+   "icon": "coal",
+   "rar": "c",
+   "text": "Cada vez que aplicas quemadura, aplicas 1 más.",
+   "up": true
+  },
+  {
+   "id": "egida",
+   "name": "Égida",
+   "icon": "shield",
+   "rar": "c",
+   "text": "En el primer combate de cada acto empiezas con armadura igual al 20% de tu vida máxima.",
+   "up": true
+  },
+  {
+   "id": "mercader",
+   "name": "Sello del gremio",
+   "icon": "pig",
+   "rar": "c",
+   "text": "La tienda es un 20% más barata.",
+   "up": true
+  },
+  {
+   "id": "avaro",
+   "name": "Bolsa del avaro",
+   "icon": "coin",
+   "rar": "c",
+   "text": "+6 oro al ganar cada combate.",
+   "up": true
+  },
+  {
+   "id": "cazador",
+   "name": "Trofeo de cazador",
+   "icon": "skull",
+   "rar": "c",
+   "text": "El primer enemigo que derrotas en cada combate da +8 oro.",
+   "up": true
+  },
+  {
+   "id": "lupa",
+   "name": "Lupa del joyero",
+   "icon": "lens",
+   "rar": "c",
+   "text": "Todas las piezas tienen +10% de crítico.",
+   "up": true
+  },
+  {
+   "id": "conductor",
+   "name": "Conductor",
+   "icon": "chain",
+   "rar": "c",
+   "text": "Las activaciones encadenadas hacen +2 daño.",
+   "up": true
+  },
+  {
+   "id": "canteria",
+   "name": "Gremio de canteros",
+   "icon": "stone",
+   "rar": "c",
+   "text": "Las piedras hacen +2 daño.",
+   "up": true
+  },
+  {
+   "id": "corazon",
+   "name": "Corazón de piedra",
+   "icon": "heart",
+   "rar": "c",
+   "text": "+8% de vida máxima al conseguirla y al empezar cada acto.",
+   "up": true
+  },
+  {
+   "id": "pluma",
+   "name": "Pluma de fénix",
+   "icon": "feather",
+   "rar": "c",
+   "text": "+0,3 al multiplicador de cada tiro.",
+   "up": true
+  },
+  {
+   "id": "antidoto",
+   "name": "Antídoto",
+   "icon": "drop",
+   "rar": "c",
+   "text": "Inmune al veneno y a la debilidad.",
+   "up": false
+  },
+  {
+   "id": "tijeras",
+   "name": "Tijeras de plata",
+   "icon": "scissors",
+   "rar": "c",
+   "text": "Las telarañas enemigas no pueden envolver tus piezas.",
+   "up": false
+  },
+  {
+   "id": "matraz",
+   "name": "Matraz corrosivo",
+   "icon": "flask",
+   "rar": "r",
+   "text": "El veneno no baja al final del turno.",
+   "up": false
+  },
+  {
+   "id": "brasas",
+   "name": "Brasas eternas",
+   "icon": "coal",
+   "rar": "r",
+   "text": "Al empezar el combate, todos los enemigos reciben 4 de quemadura.",
+   "up": true
+  },
+  {
+   "id": "muralla",
+   "name": "Muralla",
+   "icon": "wall",
+   "rar": "r",
+   "text": "Conservas un 30% de tu armadura entre turnos.",
+   "up": true
+  },
+  {
+   "id": "coraza",
+   "name": "Coraza de púas",
+   "icon": "spikes",
+   "rar": "r",
+   "text": "Cuando bloqueas un ataque por completo, el atacante recibe 5 de daño.",
+   "up": true
+  },
+  {
+   "id": "halcon",
+   "name": "Ojo de halcón",
+   "icon": "eye",
+   "rar": "r",
+   "text": "Los críticos hacen ×3 en vez de ×2.",
+   "up": true
+  },
+  {
+   "id": "metronomo",
+   "name": "Metrónomo",
+   "icon": "metronome",
+   "rar": "r",
+   "text": "Cada 10 golpes de un tiro: +0,5 al multiplicador.",
+   "up": true
+  },
+  {
+   "id": "chispa",
+   "name": "Talismán de chispa",
+   "icon": "bolt",
+   "rar": "r",
+   "text": "Cada 8 golpes de un tiro: 3 de daño a todos los enemigos.",
+   "up": true
+  },
+  {
+   "id": "flecha",
+   "name": "Flecha perforante",
+   "icon": "crossbow",
+   "rar": "r",
+   "text": "Todo tu daño es perforante.",
+   "up": false
+  },
+  {
+   "id": "polvora",
+   "name": "Saco de pólvora",
+   "icon": "bomb",
+   "rar": "r",
+   "text": "Tu daño en área hace un 50% más.",
+   "up": true
+  },
+  {
+   "id": "mechacorta",
+   "name": "Mecha corta",
+   "icon": "fuse",
+   "rar": "r",
+   "text": "Las piezas agotables tienen 1 uso más por tiro.",
+   "up": true
+  },
+  {
+   "id": "iman",
+   "name": "Imán dorado",
+   "icon": "magnet",
+   "rar": "r",
+   "text": "La tronera central gana +1.",
+   "up": false
+  },
+  {
+   "id": "caliz",
+   "name": "Cáliz de sangre",
+   "icon": "chalice",
+   "rar": "r",
+   "text": "Te curas un 6% de tu vida máxima por cada 100% de vida enemiga que quitas.",
+   "up": true
+  },
+  {
+   "id": "reloj",
+   "name": "Reloj de arena",
+   "icon": "hourglass",
+   "rar": "r",
+   "text": "Cada 3.er tiro de un combate hace el doble de daño.",
+   "up": true
+  },
+  {
+   "id": "iniciativa",
+   "name": "Capa de sombras",
+   "icon": "cloak",
+   "rar": "r",
+   "text": "Los enemigos no responden a tu primer tiro de cada combate.",
+   "up": false
+  },
+  {
+   "id": "amuleto",
+   "name": "Amuleto de rebote",
+   "icon": "balls",
+   "rar": "r",
+   "text": "La primera bola que cae en cada tiro vuelve a salir desde arriba.",
+   "up": false
+  },
+  {
+   "id": "doble",
+   "name": "Bola gemela",
+   "icon": "balls",
+   "rar": "b",
+   "text": "Lanzas dos bolas en cada tiro.",
+   "up": false
+  },
+  {
+   "id": "pacto",
+   "name": "Pacto de sangre",
+   "icon": "chalice",
+   "rar": "b",
+   "text": "+1 al multiplicador de cada tiro, pero cada tiro te cuesta 1 de vida.",
+   "up": true
+  },
+  {
+   "id": "plomo",
+   "name": "Bola de plomo",
+   "icon": "stone",
+   "rar": "b",
+   "text": "Cada golpe directo de la bola hace +3 daño, pero cae un 20% más rápido.",
+   "up": true
+  },
+  {
+   "id": "doblefilo",
+   "name": "Doble filo",
+   "icon": "sword",
+   "rar": "b",
+   "text": "Tu daño final se multiplica ×1,5, pero los enemigos te hacen +1 de daño.",
+   "up": true
+  },
+  {
+   "id": "ojodragon",
+   "name": "Ojo del dragón",
+   "icon": "eye",
+   "rar": "b",
+   "text": "Todas las troneras suman +0,5, pero los enemigos tienen un 10% más de vida.",
+   "up": true
+  },
+  {
+   "id": "filo",
+   "name": "Filo de duelista",
+   "icon": "dagger",
+   "rar": "r",
+   "text": "Cada crítico suma +0,2 al multiplicador.",
+   "pack": "filo",
+   "up": true
+  },
+  {
+   "id": "cuchillas",
+   "name": "Cuchillas gemelas",
+   "icon": "sword",
+   "rar": "c",
+   "text": "El primer crítico de cada tiro hace ×5.",
+   "pack": "filo",
+   "up": true
+  },
+  {
+   "id": "mira",
+   "name": "Mira telescópica",
+   "icon": "lens",
+   "rar": "r",
+   "text": "Cada crítico da +5% de crítico al resto del tiro.",
+   "pack": "filo",
+   "up": true
+  },
+  {
+   "id": "esporas",
+   "name": "Saco de esporas",
+   "icon": "drop",
+   "rar": "c",
+   "text": "Al empezar el combate, todos los enemigos reciben 5 de veneno.",
+   "pack": "plaga",
+   "up": true
+  },
+  {
+   "id": "nido",
+   "name": "Nido de víboras",
+   "icon": "stinger",
+   "rar": "r",
+   "text": "Cuando envenenas al objetivo, los demás enemigos reciben la mitad.",
+   "pack": "plaga",
+   "up": true
+  },
+  {
+   "id": "mortaja",
+   "name": "Mortaja",
+   "icon": "cloak",
+   "rar": "r",
+   "text": "Cuando muere un enemigo envenenado, su veneno pasa a otro enemigo.",
+   "pack": "plaga",
+   "up": false
+  },
+  {
+   "id": "carbon",
+   "name": "Carbón eterno",
+   "icon": "coal",
+   "rar": "c",
+   "text": "La quemadura de cada enemigo también hace un 25% de su daño a los demás.",
+   "pack": "brasas",
+   "up": true
+  },
+  {
+   "id": "fenix",
+   "name": "Cenizas de fénix",
+   "icon": "feather",
+   "rar": "r",
+   "text": "Cuando muere un enemigo en llamas, su quemadura pasa a los demás.",
+   "pack": "brasas",
+   "up": false
+  },
+  {
+   "id": "combustion",
+   "name": "Combustión",
+   "icon": "flame",
+   "rar": "r",
+   "text": "Al lanzar: +0,1 al multiplicador por cada 5 de quemadura del objetivo.",
+   "pack": "brasas",
+   "up": true
+  },
+  {
+   "id": "sed",
+   "name": "Sed de sangre",
+   "icon": "fang",
+   "rar": "r",
+   "text": "Robo de vida: te curas un 6% de tu vida máxima por cada 100% de vida enemiga que quitas.",
+   "pack": "sangre",
+   "up": true
+  },
+  {
+   "id": "espesa",
+   "name": "Sangre espesa",
+   "icon": "heart",
+   "rar": "r",
+   "text": "La mitad de la curación que sobrepasa tu vida máxima se convierte en armadura.",
+   "pack": "sangre",
+   "up": false
+  },
+  {
+   "id": "colmillos",
+   "name": "Colmillos",
+   "icon": "fang",
+   "rar": "c",
+   "text": "Cada vez que te curas durante un tiro: +2 de daño al tiro.",
+   "pack": "sangre",
+   "up": true
+  },
+  {
+   "id": "berserker",
+   "name": "Furia de sangre",
+   "icon": "skull",
+   "rar": "b",
+   "text": "+0,3 al multiplicador por cada 10% de vida que te falta, pero te curas un 25% menos.",
+   "pack": "sangre",
+   "up": true
+  },
+  {
+   "id": "tinta",
+   "name": "Tinta rúnica",
+   "icon": "rune",
+   "rar": "c",
+   "pack": "runas",
+   "up": true,
+   "text": "Las imbuiciones de tus runas son el doble de fuertes."
+  },
+  {
+   "id": "circulo",
+   "name": "Círculo rúnico",
+   "icon": "rune",
+   "rar": "r",
+   "pack": "runas",
+   "up": true,
+   "text": "Cada 5 runas activadas en un tiro: +0,5 al multiplicador."
+  },
+  {
+   "id": "angular",
+   "name": "Piedra angular",
+   "icon": "stone",
+   "rar": "r",
+   "pack": "runas",
+   "up": true,
+   "text": "Tus runas hacen +3 de daño."
+  },
+  {
+   "id": "reliquiario",
+   "name": "Corazón de roble",
+   "icon": "heart",
+   "rar": "r",
+   "up": true,
+   "text": "Al ganar cada combate te curas un 8% de tu vida máxima."
+  },
+  {
+   "id": "grilletes",
+   "name": "Grilletes",
+   "icon": "chain",
+   "rar": "r",
+   "pack": "control",
+   "up": true,
+   "text": "Los enemigos aturdidos o congelados reciben un 50% más de daño."
+  },
+  {
+   "id": "helado",
+   "name": "Corazón helado",
+   "icon": "gem",
+   "rar": "c",
+   "pack": "control",
+   "up": true,
+   "text": "Tras cada congelación, el aguante del enemigo a la escarcha sube un 25% en vez de un 50%."
+  },
+  {
+   "id": "verdugo",
+   "name": "Ojo del verdugo",
+   "icon": "eye",
+   "rar": "r",
+   "pack": "control",
+   "up": true,
+   "text": "Cada acumulación de vulnerable da +15% de daño en vez de +10%."
+  },
+  {
+   "id": "conmocion",
+   "name": "Conmoción",
+   "icon": "bolt",
+   "rar": "c",
+   "pack": "control",
+   "up": true,
+   "text": "+3 de aturdimiento a tus piezas que aturden."
+  },
+  {
+   "id": "laurel",
+   "name": "Laurel del campeón",
+   "icon": "crown",
+   "rar": "r",
+   "up": true,
+   "text": "+0,5 al multiplicador de cada tiro."
+  },
+  {
+   "id": "abismo",
+   "name": "Ojo del abismo",
+   "icon": "eye",
+   "rar": "b",
+   "up": true,
+   "text": "Tu daño final se multiplica ×2, pero los enemigos tienen un 25% más de vida."
+  },
+  {
+   "id": "templado",
+   "name": "Acero templado",
+   "icon": "hammer",
+   "rar": "r",
+   "up": true,
+   "text": "Al terminar tu tiro, la armadura que has ganado en él se duplica."
+  },
+  {
+   "id": "baluarte",
+   "name": "Estandarte del baluarte",
+   "icon": "wall",
+   "rar": "c",
+   "up": true,
+   "text": "Al empezar cada turno ganas 2 de armadura por cada pieza de armadura de tu mesa."
+  }
+ ],
+ "enemies": [
+  {
+   "id": "rata",
+   "act": 0,
+   "name": "Rata",
+   "hp": 10,
+   "color": "#8a7f76",
+   "body": "ellipse",
+   "extras": [
+    "ears",
+    "tail"
+   ],
+   "scale": 0.7,
+   "moves": [
+    {
+     "t": "atk",
+     "v": 3
+    },
+    {
+     "t": "atk",
+     "v": 4
+    }
+   ]
+  },
+  {
+   "id": "murcielago",
+   "act": 0,
+   "name": "Murciélago",
+   "hp": 7,
+   "color": "#4a3a5a",
+   "body": "ellipse",
+   "extras": [
+    "batwings",
+    "ears"
+   ],
+   "scale": 0.6,
+   "moves": [
+    {
+     "t": "multi",
+     "v": 2,
+     "n": 2
+    },
+    {
+     "t": "atk",
+     "v": 2
+    }
+   ]
+  },
+  {
+   "id": "limo",
+   "act": 0,
+   "name": "Limo",
+   "hp": 17,
+   "color": "#6fae5c",
+   "body": "slime",
+   "extras": [],
+   "scale": 0.8,
+   "moves": [
+    {
+     "t": "def",
+     "v": 4
+    },
+    {
+     "t": "atk",
+     "v": 5
+    },
+    {
+     "t": "weak",
+     "v": 1
+    }
+   ]
+  },
+  {
+   "id": "esqueleto",
+   "act": 0,
+   "name": "Esqueleto",
+   "hp": 15,
+   "color": "#d9d2c0",
+   "body": "ellipse",
+   "eyes": "socket",
+   "extras": [
+    "teeth"
+   ],
+   "scale": 0.75,
+   "moves": [
+    {
+     "t": "atk",
+     "v": 5
+    },
+    {
+     "t": "buf",
+     "v": 1
+    }
+   ]
+  },
+  {
+   "id": "cultista",
+   "act": 0,
+   "name": "Cultista",
+   "hp": 20,
+   "color": "#5a2a5a",
+   "body": "hood",
+   "eyes": "glow",
+   "extras": [],
+   "scale": 0.8,
+   "moves": [
+    {
+     "t": "weak",
+     "v": 1
+    },
+    {
+     "t": "atk",
+     "v": 6
+    },
+    {
+     "t": "heal",
+     "v": 5
+    }
+   ]
+  },
+  {
+   "id": "golem",
+   "act": 0,
+   "name": "Gólem",
+   "hp": 52,
+   "color": "#7d8a96",
+   "body": "box",
+   "extras": [
+    "cracks"
+   ],
+   "scale": 1,
+   "moves": [
+    {
+     "t": "def",
+     "v": 8
+    },
+    {
+     "t": "charge"
+    },
+    {
+     "t": "release",
+     "v": 22
+    },
+    {
+     "t": "atk",
+     "v": 10
+    }
+   ]
+  },
+  {
+   "id": "caballero",
+   "act": 0,
+   "name": "Caballero hueco",
+   "hp": 46,
+   "color": "#6a6f7a",
+   "body": "box",
+   "eyes": "glow",
+   "extras": [
+    "helm"
+   ],
+   "scale": 0.95,
+   "moves": [
+    {
+     "t": "atk",
+     "v": 7
+    },
+    {
+     "t": "charge"
+    },
+    {
+     "t": "release",
+     "v": 20
+    },
+    {
+     "t": "multi",
+     "v": 3,
+     "n": 3
+    },
+    {
+     "t": "def",
+     "v": 8
+    }
+   ]
+  },
+  {
+   "id": "liche",
+   "act": 0,
+   "name": "Rey liche",
+   "hp": 120,
+   "color": "#5a3a7a",
+   "body": "hood",
+   "eyes": "glow",
+   "extras": [
+    "crown"
+   ],
+   "scale": 1.1,
+   "boss": true,
+   "moves": [
+    {
+     "t": "defall",
+     "v": 6
+    },
+    {
+     "t": "atk",
+     "v": 9
+    },
+    {
+     "t": "charge"
+    },
+    {
+     "t": "release",
+     "v": 30
+    },
+    {
+     "t": "weak",
+     "v": 2
+    },
+    {
+     "t": "multi",
+     "v": 3,
+     "n": 3
+    },
+    {
+     "t": "heal",
+     "v": 10
+    }
+   ],
+   "phase2": {
+    "at": 0.5,
+    "text": "Invoca a su guardia de huesos.",
+    "str": 1,
+    "moves": [
+     {
+      "t": "summon",
+      "id": "esqueleto",
+      "n": 2
+     },
+     {
+      "t": "charge"
+     },
+     {
+      "t": "release",
+      "v": 36
+     },
+     {
+      "t": "atk",
+      "v": 10
+     },
+     {
+      "t": "weak",
+      "v": 2
+     },
+     {
+      "t": "multi",
+      "v": 3,
+      "n": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "arana",
+   "act": 1,
+   "name": "Araña",
+   "hp": 30,
+   "color": "#3a2a2a",
+   "body": "ellipse",
+   "eyes": "many",
+   "extras": [
+    "legs"
+   ],
+   "scale": 0.75,
+   "moves": [
+    {
+     "t": "web",
+     "v": 2
+    },
+    {
+     "t": "atk",
+     "v": 7
+    },
+    {
+     "t": "ppoison",
+     "v": 3
+    }
+   ]
+  },
+  {
+   "id": "diablillo",
+   "act": 1,
+   "name": "Diablillo",
+   "hp": 20,
+   "color": "#b0403a",
+   "body": "ellipse",
+   "extras": [
+    "horns",
+    "tail"
+   ],
+   "scale": 0.6,
+   "moves": [
+    {
+     "t": "multi",
+     "v": 2,
+     "n": 3
+    },
+    {
+     "t": "buf",
+     "v": 1
+    }
+   ]
+  },
+  {
+   "id": "mimico",
+   "act": 1,
+   "name": "Mímico",
+   "hp": 55,
+   "color": "#a0672e",
+   "body": "box",
+   "extras": [
+    "teeth"
+   ],
+   "scale": 0.9,
+   "moves": [
+    {
+     "t": "atk",
+     "v": 8
+    },
+    {
+     "t": "atk",
+     "v": 13
+    }
+   ]
+  },
+  {
+   "id": "sombra",
+   "act": 1,
+   "name": "Sombra",
+   "hp": 38,
+   "color": "#2a2035",
+   "body": "slime",
+   "eyes": "glow",
+   "extras": [],
+   "scale": 0.8,
+   "moves": [
+    {
+     "t": "atk",
+     "v": 9
+    },
+    {
+     "t": "weak",
+     "v": 1
+    },
+    {
+     "t": "def",
+     "v": 7
+    }
+   ]
+  },
+  {
+   "id": "hongo",
+   "act": 1,
+   "name": "Hongo",
+   "hp": 32,
+   "color": "#9a5a7a",
+   "body": "slime",
+   "extras": [
+    "cap"
+   ],
+   "scale": 0.75,
+   "moves": [
+    {
+     "t": "ppoison",
+     "v": 2
+    },
+    {
+     "t": "heal",
+     "v": 6
+    },
+    {
+     "t": "atk",
+     "v": 6
+    },
+    {
+     "t": "wound",
+     "v": 2
+    }
+   ]
+  },
+  {
+   "id": "quimera",
+   "act": 1,
+   "name": "Quimera",
+   "hp": 130,
+   "color": "#8a5a3a",
+   "body": "ellipse",
+   "extras": [
+    "horns",
+    "dragonwings",
+    "tail"
+   ],
+   "scale": 1,
+   "moves": [
+    {
+     "t": "multi",
+     "v": 4,
+     "n": 3
+    },
+    {
+     "t": "ppoison",
+     "v": 4
+    },
+    {
+     "t": "charge"
+    },
+    {
+     "t": "release",
+     "v": 40
+    },
+    {
+     "t": "atk",
+     "v": 15
+    },
+    {
+     "t": "buf",
+     "v": 2
+    }
+   ]
+  },
+  {
+   "id": "gusano",
+   "act": 1,
+   "name": "Gusano rey",
+   "hp": 280,
+   "color": "#9a6a5a",
+   "body": "slime",
+   "eyes": "one",
+   "extras": [
+    "teeth"
+   ],
+   "scale": 1.3,
+   "boss": true,
+   "moves": [
+    {
+     "t": "atk",
+     "v": 14
+    },
+    {
+     "t": "web",
+     "v": 3
+    },
+    {
+     "t": "charge"
+    },
+    {
+     "t": "release",
+     "v": 45
+    },
+    {
+     "t": "def",
+     "v": 18
+    },
+    {
+     "t": "multi",
+     "v": 5,
+     "n": 3
+    },
+    {
+     "t": "atk",
+     "v": 20
+    }
+   ],
+   "phase2": {
+    "at": 0.5,
+    "text": "Se acoraza y muerde con furia.",
+    "str": 2,
+    "moves": [
+     {
+      "t": "shell",
+      "v": 3
+     },
+     {
+      "t": "charge"
+     },
+     {
+      "t": "release",
+      "v": 55
+     },
+     {
+      "t": "multi",
+      "v": 6,
+      "n": 3
+     },
+     {
+      "t": "web",
+      "v": 3
+     },
+     {
+      "t": "atk",
+      "v": 24
+     }
+    ]
+   }
+  },
+  {
+   "id": "ojo",
+   "act": 2,
+   "name": "Ojo vigía",
+   "hp": 50,
+   "color": "#c0a0b0",
+   "body": "ellipse",
+   "eyes": "one",
+   "extras": [],
+   "scale": 0.7,
+   "moves": [
+    {
+     "t": "buf",
+     "v": 3
+    },
+    {
+     "t": "atk",
+     "v": 10
+    },
+    {
+     "t": "defall",
+     "v": 8
+    }
+   ]
+  },
+  {
+   "id": "demonio",
+   "act": 2,
+   "name": "Demonio",
+   "hp": 100,
+   "color": "#8a2030",
+   "body": "box",
+   "eyes": "glow",
+   "extras": [
+    "horns",
+    "dragonwings"
+   ],
+   "scale": 1,
+   "moves": [
+    {
+     "t": "atk",
+     "v": 14
+    },
+    {
+     "t": "multi",
+     "v": 4,
+     "n": 4
+    },
+    {
+     "t": "weak",
+     "v": 2
+    },
+    {
+     "t": "buf",
+     "v": 3
+    }
+   ]
+  },
+  {
+   "id": "dragon",
+   "act": 2,
+   "name": "Dragón del abismo",
+   "hp": 520,
+   "color": "#c23b3b",
+   "body": "ellipse",
+   "extras": [
+    "horns",
+    "dragonwings"
+   ],
+   "scale": 1.35,
+   "boss": true,
+   "moves": [
+    {
+     "t": "atk",
+     "v": 18
+    },
+    {
+     "t": "defall",
+     "v": 20
+    },
+    {
+     "t": "charge"
+    },
+    {
+     "t": "release",
+     "v": 60
+    },
+    {
+     "t": "multi",
+     "v": 6,
+     "n": 4
+    },
+    {
+     "t": "ppoison",
+     "v": 5
+    },
+    {
+     "t": "atk",
+     "v": 28
+    },
+    {
+     "t": "buf",
+     "v": 4
+    }
+   ],
+   "phase2": {
+    "at": 0.5,
+    "text": "Escupe fuego sin descanso.",
+    "str": 4,
+    "moves": [
+     {
+      "t": "multi",
+      "v": 8,
+      "n": 4
+     },
+     {
+      "t": "charge"
+     },
+     {
+      "t": "release",
+      "v": 75
+     },
+     {
+      "t": "thorns",
+      "v": 3
+     },
+     {
+      "t": "atk",
+      "v": 34
+     },
+     {
+      "t": "drain"
+     }
+    ]
+   }
+  },
+  {
+   "id": "automata",
+   "act": 3,
+   "name": "Autómata",
+   "hp": 70,
+   "color": "#8a6a4a",
+   "body": "box",
+   "extras": [
+    "cracks"
+   ],
+   "scale": 0.85,
+   "moves": [
+    {
+     "t": "def",
+     "v": 12
+    },
+    {
+     "t": "atk",
+     "v": 12
+    }
+   ]
+  },
+  {
+   "id": "salamandra",
+   "act": 3,
+   "name": "Salamandra",
+   "hp": 60,
+   "color": "#c0502a",
+   "body": "ellipse",
+   "extras": [
+    "tail",
+    "horns"
+   ],
+   "scale": 0.75,
+   "moves": [
+    {
+     "t": "multi",
+     "v": 5,
+     "n": 3
+    },
+    {
+     "t": "atk",
+     "v": 11
+    }
+   ]
+  },
+  {
+   "id": "herrero",
+   "act": 3,
+   "name": "Herrero maldito",
+   "hp": 85,
+   "color": "#6a4a3a",
+   "body": "hood",
+   "extras": [
+    "helm"
+   ],
+   "scale": 0.85,
+   "moves": [
+    {
+     "t": "buf",
+     "v": 3
+    },
+    {
+     "t": "defall",
+     "v": 10
+    },
+    {
+     "t": "atk",
+     "v": 15
+    },
+    {
+     "t": "wound",
+     "v": 2
+    }
+   ]
+  },
+  {
+   "id": "golem_fuego",
+   "act": 3,
+   "name": "Gólem ígneo",
+   "hp": 230,
+   "color": "#b04a1a",
+   "body": "box",
+   "extras": [
+    "cracks",
+    "horns"
+   ],
+   "scale": 1.05,
+   "moves": [
+    {
+     "t": "def",
+     "v": 20
+    },
+    {
+     "t": "charge"
+    },
+    {
+     "t": "release",
+     "v": 60
+    },
+    {
+     "t": "atk",
+     "v": 22
+    },
+    {
+     "t": "multi",
+     "v": 7,
+     "n": 3
+    }
+   ]
+  },
+  {
+   "id": "gargola",
+   "act": 3,
+   "name": "Gárgola",
+   "hp": 190,
+   "color": "#6a6a72",
+   "body": "ellipse",
+   "extras": [
+    "dragonwings",
+    "horns"
+   ],
+   "scale": 1,
+   "moves": [
+    {
+     "t": "atk",
+     "v": 17
+    },
+    {
+     "t": "weak",
+     "v": 2
+    },
+    {
+     "t": "charge"
+    },
+    {
+     "t": "release",
+     "v": 55
+    },
+    {
+     "t": "multi",
+     "v": 6,
+     "n": 4
+    }
+   ]
+  },
+  {
+   "id": "coloso",
+   "act": 3,
+   "name": "Coloso de la forja",
+   "hp": 700,
+   "boss": true,
+   "color": "#9a5a2a",
+   "body": "box",
+   "extras": [
+    "crown",
+    "cracks"
+   ],
+   "scale": 1.4,
+   "moves": [
+    {
+     "t": "defall",
+     "v": 30
+    },
+    {
+     "t": "atk",
+     "v": 26
+    },
+    {
+     "t": "charge"
+    },
+    {
+     "t": "release",
+     "v": 70
+    },
+    {
+     "t": "multi",
+     "v": 8,
+     "n": 4
+    },
+    {
+     "t": "buf",
+     "v": 4
+    },
+    {
+     "t": "atk",
+     "v": 38
+    }
+   ],
+   "phase2": {
+    "at": 0.5,
+    "text": "Su núcleo se sobrecalienta.",
+    "str": 5,
+    "moves": [
+     {
+      "t": "shell",
+      "v": 5
+     },
+     {
+      "t": "charge"
+     },
+     {
+      "t": "release",
+      "v": 85
+     },
+     {
+      "t": "multi",
+      "v": 10,
+      "n": 4
+     },
+     {
+      "t": "thorns",
+      "v": 5
+     },
+     {
+      "t": "atk",
+      "v": 45
+     }
+    ]
+   }
+  },
+  {
+   "id": "espectro",
+   "act": 4,
+   "name": "Espectro",
+   "hp": 95,
+   "color": "#5a4a8a",
+   "body": "slime",
+   "extras": [],
+   "scale": 0.8,
+   "moves": [
+    {
+     "t": "atk",
+     "v": 15
+    },
+    {
+     "t": "weak",
+     "v": 2
+    },
+    {
+     "t": "wound",
+     "v": 2
+    }
+   ]
+  },
+  {
+   "id": "vigia",
+   "act": 4,
+   "name": "Vigía del vacío",
+   "hp": 115,
+   "color": "#3a2a5a",
+   "body": "ellipse",
+   "extras": [
+    "teeth"
+   ],
+   "scale": 0.85,
+   "moves": [
+    {
+     "t": "defall",
+     "v": 12
+    },
+    {
+     "t": "atk",
+     "v": 19
+    },
+    {
+     "t": "ppoison",
+     "v": 6
+    },
+    {
+     "t": "wound",
+     "v": 2
+    }
+   ]
+  },
+  {
+   "id": "heraldo",
+   "act": 4,
+   "name": "Heraldo",
+   "hp": 135,
+   "color": "#4a2a4a",
+   "body": "hood",
+   "extras": [
+    "horns"
+   ],
+   "scale": 0.9,
+   "moves": [
+    {
+     "t": "buf",
+     "v": 4
+    },
+    {
+     "t": "heal",
+     "v": 20
+    },
+    {
+     "t": "atk",
+     "v": 17
+    },
+    {
+     "t": "wound",
+     "v": 3
+    }
+   ]
+  },
+  {
+   "id": "abominacion",
+   "act": 4,
+   "name": "Abominación",
+   "hp": 420,
+   "color": "#4a3a2a",
+   "body": "slime",
+   "extras": [
+    "teeth",
+    "cap"
+   ],
+   "scale": 1.1,
+   "moves": [
+    {
+     "t": "multi",
+     "v": 8,
+     "n": 4
+    },
+    {
+     "t": "charge"
+    },
+    {
+     "t": "release",
+     "v": 75
+    },
+    {
+     "t": "atk",
+     "v": 32
+    },
+    {
+     "t": "def",
+     "v": 30
+    }
+   ]
+  },
+  {
+   "id": "caballero_negro",
+   "act": 4,
+   "name": "Caballero negro",
+   "hp": 380,
+   "color": "#2a2a3a",
+   "body": "box",
+   "extras": [
+    "helm",
+    "horns"
+   ],
+   "scale": 1.05,
+   "moves": [
+    {
+     "t": "atk",
+     "v": 27
+    },
+    {
+     "t": "multi",
+     "v": 9,
+     "n": 3
+    },
+    {
+     "t": "charge"
+    },
+    {
+     "t": "release",
+     "v": 70
+    },
+    {
+     "t": "def",
+     "v": 26
+    },
+    {
+     "t": "wound",
+     "v": 2
+    }
+   ]
+  },
+  {
+   "id": "rey_vacio",
+   "act": 4,
+   "name": "Rey del vacío",
+   "hp": 2000,
+   "boss": true,
+   "color": "#2a1a3a",
+   "body": "hood",
+   "extras": [
+    "crown",
+    "horns"
+   ],
+   "scale": 1.45,
+   "moves": [
+    {
+     "t": "atk",
+     "v": 30
+    },
+    {
+     "t": "defall",
+     "v": 40
+    },
+    {
+     "t": "multi",
+     "v": 10,
+     "n": 5
+    },
+    {
+     "t": "charge"
+    },
+    {
+     "t": "release",
+     "v": 90
+    },
+    {
+     "t": "weak",
+     "v": 3
+    },
+    {
+     "t": "buf",
+     "v": 5
+    },
+    {
+     "t": "atk",
+     "v": 48
+    },
+    {
+     "t": "heal",
+     "v": 150
+    }
+   ],
+   "phase2": {
+    "at": 0.5,
+    "text": "El vacío responde a su llamada.",
+    "str": 6,
+    "moves": [
+     {
+      "t": "summon",
+      "id": "espectro",
+      "n": 2
+     },
+     {
+      "t": "charge"
+     },
+     {
+      "t": "release",
+      "v": 110
+     },
+     {
+      "t": "drain"
+     },
+     {
+      "t": "multi",
+      "v": 12,
+      "n": 5
+     },
+     {
+      "t": "shell",
+      "v": 6
+     },
+     {
+      "t": "atk",
+      "v": 60
+     }
+    ]
+   }
+  },
+  {
+   "id": "erizo",
+   "act": 0,
+   "name": "Erizo",
+   "hp": 16,
+   "color": "#7a6a4a",
+   "body": "ellipse",
+   "extras": [
+    "ears"
+   ],
+   "scale": 0.65,
+   "moves": [
+    {
+     "t": "thorns",
+     "v": 1
+    },
+    {
+     "t": "atk",
+     "v": 4
+    }
+   ]
+  },
+  {
+   "id": "tortuga",
+   "act": 1,
+   "name": "Tortuga acorazada",
+   "hp": 60,
+   "color": "#4a7a5a",
+   "body": "slime",
+   "extras": [
+    "cracks"
+   ],
+   "scale": 0.85,
+   "moves": [
+    {
+     "t": "atk",
+     "v": 7
+    },
+    {
+     "t": "shell",
+     "v": 2
+    },
+    {
+     "t": "atk",
+     "v": 9
+    }
+   ]
+  },
+  {
+   "id": "reina_arana",
+   "act": 1,
+   "name": "Reina araña",
+   "hp": 170,
+   "color": "#3a2a3a",
+   "body": "ellipse",
+   "extras": [
+    "legs",
+    "crown"
+   ],
+   "scale": 1,
+   "moves": [
+    {
+     "t": "web",
+     "v": 3
+    },
+    {
+     "t": "summon",
+     "id": "arana",
+     "n": 2
+    },
+    {
+     "t": "charge"
+    },
+    {
+     "t": "release",
+     "v": 30
+    },
+    {
+     "t": "multi",
+     "v": 5,
+     "n": 3
+    },
+    {
+     "t": "ppoison",
+     "v": 4
+    }
+   ]
+  },
+  {
+   "id": "sanguijuela_e",
+   "act": 2,
+   "name": "Chupasangre",
+   "hp": 70,
+   "color": "#7a2a3a",
+   "body": "slime",
+   "extras": [
+    "teeth"
+   ],
+   "scale": 0.8,
+   "moves": [
+    {
+     "t": "drain"
+    },
+    {
+     "t": "atk",
+     "v": 12
+    },
+    {
+     "t": "wound",
+     "v": 2
+    }
+   ]
+  },
+  {
+   "id": "tortuga_lava",
+   "act": 3,
+   "name": "Tortuga de lava",
+   "hp": 120,
+   "color": "#a04020",
+   "body": "slime",
+   "extras": [
+    "cracks",
+    "horns"
+   ],
+   "scale": 0.95,
+   "moves": [
+    {
+     "t": "shell",
+     "v": 4
+    },
+    {
+     "t": "atk",
+     "v": 18
+    },
+    {
+     "t": "thorns",
+     "v": 3
+    }
+   ]
+  },
+  {
+   "id": "espinoso",
+   "act": 4,
+   "name": "Ángel de espinas",
+   "hp": 160,
+   "color": "#5a3a6a",
+   "body": "hood",
+   "extras": [
+    "horns"
+   ],
+   "scale": 0.95,
+   "moves": [
+    {
+     "t": "thorns",
+     "v": 5
+    },
+    {
+     "t": "atk",
+     "v": 20
+    },
+    {
+     "t": "drain"
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "title": "Altar de sangre",
+   "text": "La losa late con luz roja.",
+   "options": [
+    {
+     "label": "−3 vida: mejora una pieza al azar",
+     "fx": {
+      "hp": -3,
+      "upgradeRandom": 1
+     }
+    },
+    {
+     "label": "Marcharse",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "title": "Mercader encapuchado",
+   "text": "«¿Tienes oro?»",
+   "options": [
+    {
+     "label": "Pagar 30 oro: reliquia",
+     "fx": {
+      "gold": -30,
+      "relic": 1
+     },
+     "need": 30
+    },
+    {
+     "label": "No",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "title": "Fuente luminosa",
+   "text": "El agua brilla en azul.",
+   "options": [
+    {
+     "label": "Beber: +6 vida",
+     "fx": {
+      "heal": 6
+     }
+    },
+    {
+     "label": "Llenar la cantimplora: +2 vida máxima",
+     "fx": {
+      "maxhp": 2
+     }
+    }
+   ]
+  },
+  {
+   "title": "Mecanismo olvidado",
+   "text": "Un engranaje oxidado encaja en tu mesa.",
+   "options": [
+    {
+     "label": "Instalarlo: tronera +0,5",
+     "fx": {
+      "slotUp": 1
+     }
+    },
+    {
+     "label": "Fundirlo: +20 oro",
+     "fx": {
+      "gold": 20
+     }
+    }
+   ]
+  },
+  {
+   "title": "Veta cristalina",
+   "text": "Una gema late dentro de la roca.",
+   "options": [
+    {
+     "label": "Extraerla: gema al azar",
+     "fx": {
+      "gem": 1
+     }
+    },
+    {
+     "label": "Seguir",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "title": "El apostador",
+   "text": "«¿Doble o nada?»",
+   "options": [
+    {
+     "label": "Apostar 15 oro (50%: +40)",
+     "fx": {
+      "gamble": 1
+     },
+     "need": 15
+    },
+    {
+     "label": "Pasar",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "title": "Forja abandonada",
+   "text": "Aún quedan brasas en el yunque.",
+   "options": [
+    {
+     "label": "−2 vida: mejora una pieza",
+     "fx": {
+      "hp": -2,
+      "upgrade": 1
+     }
+    },
+    {
+     "label": "Calentarte: +3 vida",
+     "fx": {
+      "heal": 3
+     }
+    }
+   ]
+  },
+  {
+   "title": "Espíritu errante",
+   "text": "Un fantasma ofrece un trato.",
+   "options": [
+    {
+     "label": "−2 vida máxima: pieza épica",
+     "fx": {
+      "maxhp": -2,
+      "epic": 1
+     }
+    },
+    {
+     "label": "Rechazar",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "title": "Cantera",
+   "text": "Montones de piedra pulida.",
+   "options": [
+    {
+     "label": "Coger una piedra",
+     "fx": {
+      "item": "piedra"
+     }
+    },
+    {
+     "label": "Venderlas: +12 oro",
+     "fx": {
+      "gold": 12
+     }
+    }
+   ]
+  }
+ ],
+ "packs": [
+  {
+   "id": "filo",
+   "name": "Arsenal del duelista",
+   "text": "Piezas y reliquias de críticos.",
+   "cost": 12,
+   "color": "#ff7a7a",
+   "icon": "dagger"
+  },
+  {
+   "id": "plaga",
+   "name": "Herbario de la plaga",
+   "text": "Piezas y reliquias de veneno.",
+   "cost": 12,
+   "color": "#8de05a",
+   "icon": "drop"
+  },
+  {
+   "id": "brasas",
+   "name": "Forja de brasas",
+   "text": "Piezas y reliquias de quemadura.",
+   "cost": 12,
+   "color": "#ff9a3c",
+   "icon": "flame"
+  },
+  {
+   "id": "sangre",
+   "name": "Cripta de sangre",
+   "text": "Piezas y reliquias de vampirismo.",
+   "cost": 14,
+   "color": "#e0484f",
+   "icon": "fang"
+  },
+  {
+   "id": "runas",
+   "name": "Piedras rúnicas",
+   "text": "Runas que encadenan y potencian cada estilo.",
+   "cost": 18,
+   "color": "#8f84ff",
+   "icon": "rune"
+  },
+  {
+   "id": "control",
+   "name": "Grilletes y escarcha",
+   "text": "Aturdir, congelar, vulnerable y debilitar.",
+   "cost": 14,
+   "color": "#7fc8ff",
+   "icon": "chain"
+  },
+  {
+   "id": "unicas",
+   "name": "Cofre de los reyes",
+   "text": "Piezas únicas: se activan una vez por combate con efectos enormes.",
+   "cost": 14,
+   "color": "#f2c14e",
+   "icon": "crown"
+  },
+  {
+   "id": "arcano",
+   "name": "Tomo arcano",
+   "text": "Prisma, Espejo y Corona.",
+   "cost": 16,
+   "color": "#c27bff",
+   "icon": "prism"
+  },
+  {
+   "id": "explosivos",
+   "name": "Caja de pólvora",
+   "text": "Bomba, Barril y Mecha.",
+   "cost": 16,
+   "color": "#ff6b6b",
+   "icon": "bomb"
+  }
+ ],
+ "challenges": [
+  {
+   "cat": "Hitos",
+   "tier": 0,
+   "id": "c1",
+   "name": "Más allá de la cripta",
+   "text": "Llega al acto 2.",
+   "stat": "act",
+   "goal": 2,
+   "souls": 4,
+   "char": "herrera"
+  },
+  {
+   "cat": "Hitos",
+   "tier": 0,
+   "id": "c2",
+   "name": "Hacia las profundidades",
+   "text": "Llega al acto 3.",
+   "stat": "act",
+   "goal": 3,
+   "souls": 6,
+   "unlocks": [
+    "rayo"
+   ]
+  },
+  {
+   "cat": "Hitos",
+   "tier": 1,
+   "id": "c3",
+   "name": "Tierra quemada",
+   "text": "Llega al acto 4.",
+   "stat": "act",
+   "goal": 4,
+   "souls": 8,
+   "unlocks": [
+    "ancla"
+   ]
+  },
+  {
+   "cat": "Hitos",
+   "tier": 1,
+   "id": "c4",
+   "name": "Ante el trono",
+   "text": "Llega al acto 5.",
+   "stat": "act",
+   "goal": 5,
+   "souls": 10,
+   "unlocks": [
+    "ballesta"
+   ]
+  },
+  {
+   "cat": "Hitos",
+   "tier": 1,
+   "id": "c5",
+   "name": "Primera victoria",
+   "text": "Gana una partida.",
+   "stat": "wins",
+   "goal": 1,
+   "souls": 15,
+   "unlocks": [
+    "laurel"
+   ]
+  },
+  {
+   "cat": "Hitos",
+   "tier": 2,
+   "id": "c6",
+   "name": "Costumbre",
+   "text": "Gana 5 partidas.",
+   "stat": "wins",
+   "goal": 5,
+   "souls": 15,
+   "unlocks": [
+    "reloj"
+   ]
+  },
+  {
+   "cat": "Hitos",
+   "tier": 3,
+   "id": "c7",
+   "name": "Rutina heroica",
+   "text": "Gana 15 partidas.",
+   "stat": "wins",
+   "goal": 15,
+   "souls": 25,
+   "unlocks": [
+    "doble"
+   ]
+  },
+  {
+   "cat": "Hitos",
+   "tier": 1,
+   "id": "c8",
+   "name": "Amenazado",
+   "text": "Gana con amenaza 1 o más.",
+   "stat": "threatWon",
+   "goal": 1,
+   "souls": 10,
+   "unlocks": [
+    "flecha"
+   ]
+  },
+  {
+   "cat": "Hitos",
+   "tier": 2,
+   "id": "c9",
+   "name": "Bajo presión",
+   "text": "Gana con amenaza 2 o más.",
+   "stat": "threatWon",
+   "goal": 2,
+   "souls": 12,
+   "unlocks": [
+    "grilletes"
+   ]
+  },
+  {
+   "cat": "Hitos",
+   "tier": 2,
+   "id": "c10",
+   "name": "Temerario",
+   "text": "Gana con amenaza 3 o más.",
+   "stat": "threatWon",
+   "goal": 3,
+   "souls": 15,
+   "unlocks": [
+    "chispa"
+   ]
+  },
+  {
+   "cat": "Hitos",
+   "tier": 3,
+   "id": "c11",
+   "name": "Sin miedo",
+   "text": "Gana con amenaza 4 o más.",
+   "stat": "threatWon",
+   "goal": 4,
+   "souls": 20,
+   "unlocks": [
+    "cadenas_p"
+   ]
+  },
+  {
+   "cat": "Hitos",
+   "tier": 3,
+   "id": "c12",
+   "name": "Leyenda",
+   "text": "Gana con amenaza 5.",
+   "stat": "threatWon",
+   "goal": 5,
+   "souls": 30,
+   "unlocks": [
+    "abismo"
+   ]
+  },
+  {
+   "cat": "Hitos",
+   "tier": 2,
+   "id": "c13",
+   "name": "Sin fondo",
+   "text": "Llega al Infinito 1.",
+   "stat": "bestLoop",
+   "goal": 1,
+   "souls": 15,
+   "unlocks": [
+    "plomo"
+   ]
+  },
+  {
+   "cat": "Hitos",
+   "tier": 3,
+   "id": "c14",
+   "name": "Caída libre",
+   "text": "Llega al Infinito 3.",
+   "stat": "bestLoop",
+   "goal": 3,
+   "souls": 25,
+   "unlocks": [
+    "polvora"
+   ]
+  },
+  {
+   "cat": "Hitos",
+   "tier": 3,
+   "id": "c15",
+   "name": "El abismo mira de vuelta",
+   "text": "Llega al Infinito 10.",
+   "stat": "bestLoop",
+   "goal": 10,
+   "souls": 50
+  },
+  {
+   "cat": "Hitos",
+   "tier": 2,
+   "id": "c16",
+   "name": "Versátil",
+   "text": "Gana con 3 héroes distintos.",
+   "stat": "charWins",
+   "goal": 3,
+   "souls": 20,
+   "unlocks": [
+    "estrella"
+   ]
+  },
+  {
+   "cat": "Hitos",
+   "tier": 3,
+   "id": "c17",
+   "name": "Panteón",
+   "text": "Gana con todos los héroes.",
+   "stat": "charWins",
+   "goal": 7,
+   "souls": 50
+  },
+  {
+   "cat": "Héroes",
+   "tier": 0,
+   "id": "c18",
+   "name": "Exploradora: acto 3",
+   "text": "Llega al acto 3 con Exploradora.",
+   "stat": "cact:exploradora",
+   "goal": 3,
+   "souls": 5,
+   "unlocks": [
+    "iman"
+   ]
+  },
+  {
+   "cat": "Héroes",
+   "tier": 1,
+   "id": "c19",
+   "name": "Exploradora: victoria",
+   "text": "Gana una partida con Exploradora.",
+   "stat": "cwin:exploradora",
+   "goal": 1,
+   "souls": 10,
+   "unlocks": [
+    "amuleto"
+   ]
+  },
+  {
+   "cat": "Héroes",
+   "tier": 2,
+   "id": "c20",
+   "name": "Exploradora: amenaza 3",
+   "text": "Gana con Exploradora en amenaza 3 o más.",
+   "stat": "cwt:exploradora:3",
+   "goal": 1,
+   "souls": 15,
+   "unlocks": [
+    "iniciativa"
+   ]
+  },
+  {
+   "cat": "Héroes",
+   "tier": 3,
+   "id": "c21",
+   "name": "Exploradora: amenaza 5",
+   "text": "Gana con Exploradora en amenaza 5.",
+   "stat": "cwt:exploradora:5",
+   "goal": 1,
+   "souls": 25
+  },
+  {
+   "cat": "Héroes",
+   "tier": 0,
+   "id": "c22",
+   "name": "Herrera: acto 3",
+   "text": "Llega al acto 3 con Herrera.",
+   "stat": "cact:herrera",
+   "goal": 3,
+   "souls": 5,
+   "unlocks": [
+    "cincel"
+   ]
+  },
+  {
+   "cat": "Héroes",
+   "tier": 1,
+   "id": "c23",
+   "name": "Herrera: victoria",
+   "text": "Gana una partida con Herrera.",
+   "stat": "cwin:herrera",
+   "goal": 1,
+   "souls": 10,
+   "unlocks": [
+    "templado"
+   ]
+  },
+  {
+   "cat": "Héroes",
+   "tier": 2,
+   "id": "c24",
+   "name": "Herrera: amenaza 3",
+   "text": "Gana con Herrera en amenaza 3 o más.",
+   "stat": "cwt:herrera:3",
+   "goal": 1,
+   "souls": 15
+  },
+  {
+   "cat": "Héroes",
+   "tier": 3,
+   "id": "c25",
+   "name": "Herrera: amenaza 5",
+   "text": "Gana con Herrera en amenaza 5.",
+   "stat": "cwt:herrera:5",
+   "goal": 1,
+   "souls": 25
+  },
+  {
+   "cat": "Héroes",
+   "tier": 0,
+   "id": "c26",
+   "name": "Alquimista: acto 3",
+   "text": "Llega al acto 3 con Alquimista.",
+   "stat": "cact:alquimista",
+   "goal": 3,
+   "souls": 5,
+   "unlocks": [
+    "esporas"
+   ]
+  },
+  {
+   "cat": "Héroes",
+   "tier": 1,
+   "id": "c27",
+   "name": "Alquimista: victoria",
+   "text": "Gana una partida con Alquimista.",
+   "stat": "cwin:alquimista",
+   "goal": 1,
+   "souls": 10,
+   "unlocks": [
+    "mortaja"
+   ]
+  },
+  {
+   "cat": "Héroes",
+   "tier": 2,
+   "id": "c28",
+   "name": "Alquimista: amenaza 3",
+   "text": "Gana con Alquimista en amenaza 3 o más.",
+   "stat": "cwt:alquimista:3",
+   "goal": 1,
+   "souls": 15,
+   "unlocks": [
+    "nido"
+   ]
+  },
+  {
+   "cat": "Héroes",
+   "tier": 3,
+   "id": "c29",
+   "name": "Alquimista: amenaza 5",
+   "text": "Gana con Alquimista en amenaza 5.",
+   "stat": "cwt:alquimista:5",
+   "goal": 1,
+   "souls": 25,
+   "unlocks": [
+    "matraz"
+   ]
+  },
+  {
+   "cat": "Héroes",
+   "tier": 0,
+   "id": "c30",
+   "name": "Pirómana: acto 3",
+   "text": "Llega al acto 3 con Pirómana.",
+   "stat": "cact:piromana",
+   "goal": 3,
+   "souls": 5,
+   "unlocks": [
+    "pedernal"
+   ]
+  },
+  {
+   "cat": "Héroes",
+   "tier": 1,
+   "id": "c31",
+   "name": "Pirómana: victoria",
+   "text": "Gana una partida con Pirómana.",
+   "stat": "cwin:piromana",
+   "goal": 1,
+   "souls": 10,
+   "unlocks": [
+    "fenix"
+   ]
+  },
+  {
+   "cat": "Héroes",
+   "tier": 2,
+   "id": "c32",
+   "name": "Pirómana: amenaza 3",
+   "text": "Gana con Pirómana en amenaza 3 o más.",
+   "stat": "cwt:piromana:3",
+   "goal": 1,
+   "souls": 15,
+   "unlocks": [
+    "combustion"
+   ]
+  },
+  {
+   "cat": "Héroes",
+   "tier": 3,
+   "id": "c33",
+   "name": "Pirómana: amenaza 5",
+   "text": "Gana con Pirómana en amenaza 5.",
+   "stat": "cwt:piromana:5",
+   "goal": 1,
+   "souls": 25
+  },
+  {
+   "cat": "Héroes",
+   "tier": 0,
+   "id": "c34",
+   "name": "Duelista: acto 3",
+   "text": "Llega al acto 3 con Duelista.",
+   "stat": "cact:duelista",
+   "goal": 3,
+   "souls": 5,
+   "unlocks": [
+    "hoja_gemela"
+   ]
+  },
+  {
+   "cat": "Héroes",
+   "tier": 1,
+   "id": "c35",
+   "name": "Duelista: victoria",
+   "text": "Gana una partida con Duelista.",
+   "stat": "cwin:duelista",
+   "goal": 1,
+   "souls": 10,
+   "unlocks": [
+    "filo"
+   ]
+  },
+  {
+   "cat": "Héroes",
+   "tier": 2,
+   "id": "c36",
+   "name": "Duelista: amenaza 3",
+   "text": "Gana con Duelista en amenaza 3 o más.",
+   "stat": "cwt:duelista:3",
+   "goal": 1,
+   "souls": 15,
+   "unlocks": [
+    "mira"
+   ]
+  },
+  {
+   "cat": "Héroes",
+   "tier": 3,
+   "id": "c37",
+   "name": "Duelista: amenaza 5",
+   "text": "Gana con Duelista en amenaza 5.",
+   "stat": "cwt:duelista:5",
+   "goal": 1,
+   "souls": 25
+  },
+  {
+   "cat": "Héroes",
+   "tier": 0,
+   "id": "c38",
+   "name": "Vampiresa: acto 3",
+   "text": "Llega al acto 3 con Vampiresa.",
+   "stat": "cact:vampiresa",
+   "goal": 3,
+   "souls": 5,
+   "unlocks": [
+    "caliz"
+   ]
+  },
+  {
+   "cat": "Héroes",
+   "tier": 1,
+   "id": "c39",
+   "name": "Vampiresa: victoria",
+   "text": "Gana una partida con Vampiresa.",
+   "stat": "cwin:vampiresa",
+   "goal": 1,
+   "souls": 10,
+   "unlocks": [
+    "sed"
+   ]
+  },
+  {
+   "cat": "Héroes",
+   "tier": 2,
+   "id": "c40",
+   "name": "Vampiresa: amenaza 3",
+   "text": "Gana con Vampiresa en amenaza 3 o más.",
+   "stat": "cwt:vampiresa:3",
+   "goal": 1,
+   "souls": 15,
+   "unlocks": [
+    "daga_ritual"
+   ]
+  },
+  {
+   "cat": "Héroes",
+   "tier": 3,
+   "id": "c41",
+   "name": "Vampiresa: amenaza 5",
+   "text": "Gana con Vampiresa en amenaza 5.",
+   "stat": "cwt:vampiresa:5",
+   "goal": 1,
+   "souls": 25,
+   "unlocks": [
+    "espesa"
+   ]
+  },
+  {
+   "cat": "Héroes",
+   "tier": 0,
+   "id": "c42",
+   "name": "Tahúr: acto 3",
+   "text": "Llega al acto 3 con Tahúr.",
+   "stat": "cact:tahur",
+   "goal": 3,
+   "souls": 5,
+   "unlocks": [
+    "cazador"
+   ]
+  },
+  {
+   "cat": "Héroes",
+   "tier": 1,
+   "id": "c43",
+   "name": "Tahúr: victoria",
+   "text": "Gana una partida con Tahúr.",
+   "stat": "cwin:tahur",
+   "goal": 1,
+   "souls": 10,
+   "unlocks": [
+    "balanza"
+   ]
+  },
+  {
+   "cat": "Héroes",
+   "tier": 2,
+   "id": "c44",
+   "name": "Tahúr: amenaza 3",
+   "text": "Gana con Tahúr en amenaza 3 o más.",
+   "stat": "cwt:tahur:3",
+   "goal": 1,
+   "souls": 15,
+   "unlocks": [
+    "mercader"
+   ]
+  },
+  {
+   "cat": "Héroes",
+   "tier": 3,
+   "id": "c45",
+   "name": "Tahúr: amenaza 5",
+   "text": "Gana con Tahúr en amenaza 5.",
+   "stat": "cwt:tahur:5",
+   "goal": 1,
+   "souls": 25
+  },
+  {
+   "cat": "Guardianes y élites",
+   "tier": 0,
+   "id": "c46",
+   "name": "Cae Rey liche",
+   "text": "Derrota a Rey liche.",
+   "stat": "k:liche",
+   "goal": 1,
+   "souls": 6,
+   "unlocks": [
+    "totem"
+   ]
+  },
+  {
+   "cat": "Guardianes y élites",
+   "tier": 0,
+   "id": "c47",
+   "name": "Cae Gusano rey",
+   "text": "Derrota a Gusano rey.",
+   "stat": "k:gusano",
+   "goal": 1,
+   "souls": 6,
+   "unlocks": [
+    "tijeras"
+   ]
+  },
+  {
+   "cat": "Guardianes y élites",
+   "tier": 1,
+   "id": "c48",
+   "name": "Cae Dragón del abismo",
+   "text": "Derrota a Dragón del abismo.",
+   "stat": "k:dragon",
+   "goal": 1,
+   "souls": 10,
+   "unlocks": [
+    "cuerno"
+   ]
+  },
+  {
+   "cat": "Guardianes y élites",
+   "tier": 1,
+   "id": "c49",
+   "name": "Cae Coloso de la forja",
+   "text": "Derrota a Coloso de la forja.",
+   "stat": "k:coloso",
+   "goal": 1,
+   "souls": 10,
+   "unlocks": [
+    "anfora"
+   ]
+  },
+  {
+   "cat": "Guardianes y élites",
+   "tier": 2,
+   "id": "c50",
+   "name": "Cae Rey del vacío",
+   "text": "Derrota a Rey del vacío.",
+   "stat": "k:rey_vacio",
+   "goal": 1,
+   "souls": 14,
+   "unlocks": [
+    "caliz_reyes"
+   ]
+  },
+  {
+   "cat": "Guardianes y élites",
+   "tier": 0,
+   "id": "c51",
+   "name": "Élite: Gólem",
+   "text": "Derrota a Gólem como élite.",
+   "stat": "e:golem",
+   "goal": 1,
+   "souls": 5,
+   "unlocks": [
+    "idolo"
+   ]
+  },
+  {
+   "cat": "Guardianes y élites",
+   "tier": 0,
+   "id": "c52",
+   "name": "Élite: Quimera",
+   "text": "Derrota a Quimera como élite.",
+   "stat": "e:quimera",
+   "goal": 1,
+   "souls": 5,
+   "unlocks": [
+    "antidoto"
+   ]
+  },
+  {
+   "cat": "Guardianes y élites",
+   "tier": 0,
+   "id": "c53",
+   "name": "Élite: Reina araña",
+   "text": "Derrota a Reina araña como élite.",
+   "stat": "e:reina_arana",
+   "goal": 1,
+   "souls": 5,
+   "unlocks": [
+    "aguijon"
+   ]
+  },
+  {
+   "cat": "Guardianes y élites",
+   "tier": 1,
+   "id": "c54",
+   "name": "Élite: Demonio",
+   "text": "Derrota a Demonio como élite.",
+   "stat": "e:demonio",
+   "goal": 1,
+   "souls": 9,
+   "unlocks": [
+    "berserker"
+   ]
+  },
+  {
+   "cat": "Guardianes y élites",
+   "tier": 1,
+   "id": "c55",
+   "name": "Élite: Gólem ígneo",
+   "text": "Derrota a Gólem ígneo como élite.",
+   "stat": "e:golem_fuego",
+   "goal": 1,
+   "souls": 9,
+   "unlocks": [
+    "brasas"
+   ]
+  },
+  {
+   "cat": "Guardianes y élites",
+   "tier": 1,
+   "id": "c56",
+   "name": "Élite: Gárgola",
+   "text": "Derrota a Gárgola como élite.",
+   "stat": "e:gargola",
+   "goal": 1,
+   "souls": 9,
+   "unlocks": [
+    "barril"
+   ]
+  },
+  {
+   "cat": "Guardianes y élites",
+   "tier": 2,
+   "id": "c57",
+   "name": "Élite: Abominación",
+   "text": "Derrota a Abominación como élite.",
+   "stat": "e:abominacion",
+   "goal": 1,
+   "souls": 13,
+   "unlocks": [
+    "bomba"
+   ]
+  },
+  {
+   "cat": "Guardianes y élites",
+   "tier": 2,
+   "id": "c58",
+   "name": "Élite: Caballero negro",
+   "text": "Derrota a Caballero negro como élite.",
+   "stat": "e:caballero_negro",
+   "goal": 1,
+   "souls": 13,
+   "unlocks": [
+    "mecha"
+   ]
+  },
+  {
+   "cat": "Guardianes y élites",
+   "tier": 1,
+   "id": "c59",
+   "name": "Regicida",
+   "text": "Derrota a 10 guardianes.",
+   "stat": "bosses",
+   "goal": 10,
+   "souls": 12,
+   "unlocks": [
+    "pergamino"
+   ]
+  },
+  {
+   "cat": "Guardianes y élites",
+   "tier": 2,
+   "id": "c60",
+   "name": "Matarreyes",
+   "text": "Derrota a 30 guardianes.",
+   "stat": "bosses",
+   "goal": 30,
+   "souls": 20,
+   "unlocks": [
+    "estandarte"
+   ]
+  },
+  {
+   "cat": "Guardianes y élites",
+   "tier": 1,
+   "id": "c61",
+   "name": "Matagigantes",
+   "text": "Derrota a 15 élites.",
+   "stat": "elites",
+   "goal": 15,
+   "souls": 10,
+   "unlocks": [
+    "marca"
+   ]
+  },
+  {
+   "cat": "Guardianes y élites",
+   "tier": 1,
+   "id": "c62",
+   "name": "Intocable",
+   "text": "Derrota a un élite o guardián sin recibir daño.",
+   "stat": "flawless",
+   "goal": 1,
+   "souls": 10,
+   "unlocks": [
+    "mechacorta"
+   ]
+  },
+  {
+   "cat": "Guardianes y élites",
+   "tier": 2,
+   "id": "c63",
+   "name": "Ejecución",
+   "text": "Derrota a un élite en tu primer tiro.",
+   "stat": "eliteOne",
+   "goal": 1,
+   "souls": 15
+  },
+  {
+   "cat": "Críticos",
+   "tier": 0,
+   "id": "c64",
+   "name": "Buen ojo",
+   "text": "Consigue 30 críticos en una partida.",
+   "stat": "run:crits",
+   "goal": 30,
+   "souls": 5,
+   "char": "duelista"
+  },
+  {
+   "cat": "Críticos",
+   "tier": 0,
+   "id": "c65",
+   "name": "Ojo certero",
+   "text": "Consigue 150 críticos en una partida.",
+   "stat": "run:crits",
+   "goal": 150,
+   "souls": 6,
+   "unlocks": [
+    "estoque"
+   ]
+  },
+  {
+   "cat": "Críticos",
+   "tier": 1,
+   "id": "c66",
+   "name": "Lluvia de cortes",
+   "text": "Consigue 400 críticos en una partida.",
+   "stat": "run:crits",
+   "goal": 400,
+   "souls": 10,
+   "unlocks": [
+    "cuchillas"
+   ]
+  },
+  {
+   "cat": "Críticos",
+   "tier": 2,
+   "id": "c67",
+   "name": "Mil cortes",
+   "text": "Consigue 1.000 críticos en una partida.",
+   "stat": "run:crits",
+   "goal": 1000,
+   "souls": 15,
+   "unlocks": [
+    "asesina"
+   ]
+  },
+  {
+   "cat": "Críticos",
+   "tier": 1,
+   "id": "c68",
+   "name": "Afilado",
+   "text": "Consigue 500 críticos en total.",
+   "stat": "crits",
+   "goal": 500,
+   "souls": 8,
+   "unlocks": [
+    "afilador"
+   ]
+  },
+  {
+   "cat": "Críticos",
+   "tier": 2,
+   "id": "c69",
+   "name": "Maestro de esgrima",
+   "text": "Consigue 5.000 críticos en total.",
+   "stat": "crits",
+   "goal": 5000,
+   "souls": 15,
+   "unlocks": [
+    "guadana"
+   ]
+  },
+  {
+   "cat": "Veneno",
+   "tier": 0,
+   "id": "c70",
+   "name": "Tóxico",
+   "text": "Inflige 150 de daño con veneno en una partida.",
+   "stat": "run:poison",
+   "goal": 150,
+   "souls": 5,
+   "char": "alquimista"
+  },
+  {
+   "cat": "Veneno",
+   "tier": 0,
+   "id": "c71",
+   "name": "Herbolario",
+   "text": "Inflige 600 de daño con veneno en una partida.",
+   "stat": "run:poison",
+   "goal": 600,
+   "souls": 6,
+   "unlocks": [
+    "seta"
+   ]
+  },
+  {
+   "cat": "Veneno",
+   "tier": 1,
+   "id": "c72",
+   "name": "Plaga",
+   "text": "Inflige 4.000 de daño con veneno en una partida.",
+   "stat": "run:poison",
+   "goal": 4000,
+   "souls": 10,
+   "unlocks": [
+    "catalizador"
+   ]
+  },
+  {
+   "cat": "Veneno",
+   "tier": 2,
+   "id": "c73",
+   "name": "Pestilencia",
+   "text": "Inflige 30.000 de daño con veneno en una partida.",
+   "stat": "run:poison",
+   "goal": 30000,
+   "souls": 15,
+   "unlocks": [
+    "craneo"
+   ]
+  },
+  {
+   "cat": "Veneno",
+   "tier": 1,
+   "id": "c74",
+   "name": "Destilador",
+   "text": "Inflige 3.000 de daño con veneno en total.",
+   "stat": "poison",
+   "goal": 3000,
+   "souls": 8,
+   "unlocks": [
+    "cerbatana"
+   ]
+  },
+  {
+   "cat": "Veneno",
+   "tier": 2,
+   "id": "c75",
+   "name": "Envenenador",
+   "text": "Inflige 30.000 de daño con veneno en total.",
+   "stat": "poison",
+   "goal": 30000,
+   "souls": 15,
+   "unlocks": [
+    "incensario"
+   ]
+  },
+  {
+   "cat": "Quemadura",
+   "tier": 0,
+   "id": "c76",
+   "name": "Chispazo",
+   "text": "Inflige 150 de daño con quemadura en una partida.",
+   "stat": "run:burn",
+   "goal": 150,
+   "souls": 5,
+   "char": "piromana"
+  },
+  {
+   "cat": "Quemadura",
+   "tier": 0,
+   "id": "c77",
+   "name": "Hoguera",
+   "text": "Inflige 600 de daño con quemadura en una partida.",
+   "stat": "run:burn",
+   "goal": 600,
+   "souls": 6,
+   "unlocks": [
+    "yesquero"
+   ]
+  },
+  {
+   "cat": "Quemadura",
+   "tier": 1,
+   "id": "c78",
+   "name": "Incendio",
+   "text": "Inflige 4.000 de daño con quemadura en una partida.",
+   "stat": "run:burn",
+   "goal": 4000,
+   "souls": 10,
+   "unlocks": [
+    "grimorio_igneo"
+   ]
+  },
+  {
+   "cat": "Quemadura",
+   "tier": 2,
+   "id": "c79",
+   "name": "Volcánico",
+   "text": "Inflige 30.000 de daño con quemadura en una partida.",
+   "stat": "run:burn",
+   "goal": 30000,
+   "souls": 15,
+   "unlocks": [
+    "volcan"
+   ]
+  },
+  {
+   "cat": "Quemadura",
+   "tier": 1,
+   "id": "c80",
+   "name": "Fogonero",
+   "text": "Inflige 3.000 de daño con quemadura en total.",
+   "stat": "burn",
+   "goal": 3000,
+   "souls": 8,
+   "unlocks": [
+    "brasero"
+   ]
+  },
+  {
+   "cat": "Quemadura",
+   "tier": 2,
+   "id": "c81",
+   "name": "Ceniza",
+   "text": "Inflige 30.000 de daño con quemadura en total.",
+   "stat": "burn",
+   "goal": 30000,
+   "souls": 15,
+   "unlocks": [
+    "carbon"
+   ]
+  },
+  {
+   "cat": "Vampirismo",
+   "tier": 0,
+   "id": "c82",
+   "name": "Sangre caliente",
+   "text": "Cura 60 de vida en una partida.",
+   "stat": "run:heal",
+   "goal": 60,
+   "souls": 5,
+   "char": "vampiresa"
+  },
+  {
+   "cat": "Vampirismo",
+   "tier": 0,
+   "id": "c83",
+   "name": "Sanguíneo",
+   "text": "Cura 250 de vida en una partida.",
+   "stat": "run:heal",
+   "goal": 250,
+   "souls": 6,
+   "unlocks": [
+    "sanguijuela"
+   ]
+  },
+  {
+   "cat": "Vampirismo",
+   "tier": 2,
+   "id": "c84",
+   "name": "Inmortal",
+   "text": "Cura 800 de vida en una partida.",
+   "stat": "run:heal",
+   "goal": 800,
+   "souls": 15,
+   "unlocks": [
+    "medallon"
+   ]
+  },
+  {
+   "cat": "Vampirismo",
+   "tier": 1,
+   "id": "c85",
+   "name": "Sed eterna",
+   "text": "Cura 1.500 de vida en total.",
+   "stat": "heal",
+   "goal": 1500,
+   "souls": 8,
+   "unlocks": [
+    "colmillos"
+   ]
+  },
+  {
+   "cat": "Vampirismo",
+   "tier": 2,
+   "id": "c86",
+   "name": "Corazón negro",
+   "text": "Cura 6.000 de vida en total.",
+   "stat": "heal",
+   "goal": 6000,
+   "souls": 15,
+   "unlocks": [
+    "corazon_latente"
+   ]
+  },
+  {
+   "cat": "Runas y combos",
+   "tier": 0,
+   "id": "c87",
+   "name": "Encadenado",
+   "text": "Consigue un combo de ×25.",
+   "stat": "maxCombo",
+   "goal": 25,
+   "souls": 5,
+   "unlocks": [
+    "runa"
+   ]
+  },
+  {
+   "cat": "Runas y combos",
+   "tier": 1,
+   "id": "c88",
+   "name": "Reacción en cadena",
+   "text": "Consigue un combo de ×200.",
+   "stat": "maxCombo",
+   "goal": 200,
+   "souls": 10,
+   "unlocks": [
+    "tinta"
+   ]
+  },
+  {
+   "cat": "Runas y combos",
+   "tier": 2,
+   "id": "c89",
+   "name": "Tormenta perfecta",
+   "text": "Consigue un combo de ×2.000.",
+   "stat": "maxCombo",
+   "goal": 2000,
+   "souls": 15,
+   "unlocks": [
+    "runa_mayor"
+   ]
+  },
+  {
+   "cat": "Runas y combos",
+   "tier": 3,
+   "id": "c90",
+   "name": "Cascada infinita",
+   "text": "Consigue un combo de ×10.000.",
+   "stat": "maxCombo",
+   "goal": 10000,
+   "souls": 25,
+   "unlocks": [
+    "circulo"
+   ]
+  },
+  {
+   "cat": "Runas y combos",
+   "tier": 0,
+   "id": "c91",
+   "name": "Grabador",
+   "text": "Activa runas 30 veces en una partida.",
+   "stat": "run:runes",
+   "goal": 30,
+   "souls": 5,
+   "unlocks": [
+    "runa_afilada"
+   ]
+  },
+  {
+   "cat": "Runas y combos",
+   "tier": 1,
+   "id": "c92",
+   "name": "Escriba",
+   "text": "Activa runas 100 veces en una partida.",
+   "stat": "run:runes",
+   "goal": 100,
+   "souls": 8,
+   "unlocks": [
+    "runa_toxica"
+   ]
+  },
+  {
+   "cat": "Runas y combos",
+   "tier": 1,
+   "id": "c93",
+   "name": "Runólogo",
+   "text": "Activa runas 250 veces en una partida.",
+   "stat": "run:runes",
+   "goal": 250,
+   "souls": 10,
+   "unlocks": [
+    "runa_ignea"
+   ]
+  },
+  {
+   "cat": "Runas y combos",
+   "tier": 2,
+   "id": "c94",
+   "name": "Archimago rúnico",
+   "text": "Activa runas 600 veces en una partida.",
+   "stat": "run:runes",
+   "goal": 600,
+   "souls": 15,
+   "unlocks": [
+    "runa_eco"
+   ]
+  },
+  {
+   "cat": "Runas y combos",
+   "tier": 1,
+   "id": "c95",
+   "name": "Piedra viva",
+   "text": "Activa runas 500 veces en total.",
+   "stat": "runes",
+   "goal": 500,
+   "souls": 8,
+   "unlocks": [
+    "runa_sangre"
+   ]
+  },
+  {
+   "cat": "Runas y combos",
+   "tier": 1,
+   "id": "c96",
+   "name": "Eco ancestral",
+   "text": "Activa runas 2.000 veces en total.",
+   "stat": "runes",
+   "goal": 2000,
+   "souls": 10,
+   "unlocks": [
+    "resonante"
+   ]
+  },
+  {
+   "cat": "Runas y combos",
+   "tier": 2,
+   "id": "c97",
+   "name": "Biblioteca de piedra",
+   "text": "Activa runas 8.000 veces en total.",
+   "stat": "runes",
+   "goal": 8000,
+   "souls": 15,
+   "unlocks": [
+    "angular"
+   ]
+  },
+  {
+   "cat": "Fortuna",
+   "tier": 0,
+   "id": "c98",
+   "name": "Bolsa llena",
+   "text": "Ten 150 de oro a la vez.",
+   "stat": "maxGold",
+   "goal": 150,
+   "souls": 5,
+   "char": "tahur"
+  },
+  {
+   "cat": "Fortuna",
+   "tier": 1,
+   "id": "c99",
+   "name": "Tesoro de dragón",
+   "text": "Ten 400 de oro a la vez.",
+   "stat": "maxGold",
+   "goal": 400,
+   "souls": 10,
+   "unlocks": [
+    "runa_dorada"
+   ]
+  },
+  {
+   "cat": "Defensa",
+   "tier": 0,
+   "id": "c100",
+   "name": "Aguantar",
+   "text": "Bloquea 100 de daño con armadura en una partida.",
+   "stat": "run:blocked",
+   "goal": 100,
+   "souls": 5,
+   "unlocks": [
+    "baluarte"
+   ]
+  },
+  {
+   "cat": "Defensa",
+   "tier": 1,
+   "id": "c101",
+   "name": "Fortaleza",
+   "text": "Bloquea 600 de daño con armadura en una partida.",
+   "stat": "run:blocked",
+   "goal": 600,
+   "souls": 8,
+   "unlocks": [
+    "coraza"
+   ]
+  },
+  {
+   "cat": "Defensa",
+   "tier": 2,
+   "id": "c102",
+   "name": "Inexpugnable",
+   "text": "Bloquea 2.500 de daño con armadura en una partida.",
+   "stat": "run:blocked",
+   "goal": 2500,
+   "souls": 15,
+   "unlocks": [
+    "escudo_batalla"
+   ]
+  },
+  {
+   "cat": "Defensa",
+   "tier": 1,
+   "id": "c103",
+   "name": "Muro de hierro",
+   "text": "Bloquea 1.500 de daño con armadura en total.",
+   "stat": "blocked",
+   "goal": 1500,
+   "souls": 8,
+   "unlocks": [
+    "coraza_vital"
+   ]
+  },
+  {
+   "cat": "Control",
+   "tier": 0,
+   "id": "c104",
+   "name": "Carnicero",
+   "text": "Derrota a 100 enemigos.",
+   "stat": "kills",
+   "goal": 100,
+   "souls": 4,
+   "unlocks": [
+    "maza"
+   ]
+  },
+  {
+   "cat": "Control",
+   "tier": 1,
+   "id": "c105",
+   "name": "Veterano",
+   "text": "Derrota a 600 enemigos.",
+   "stat": "kills",
+   "goal": 600,
+   "souls": 8,
+   "unlocks": [
+    "cristal_hielo"
+   ]
+  },
+  {
+   "cat": "Control",
+   "tier": 2,
+   "id": "c106",
+   "name": "Exterminador",
+   "text": "Derrota a 2.500 enemigos.",
+   "stat": "kills",
+   "goal": 2500,
+   "souls": 15
+  },
+  {
+   "cat": "Control",
+   "tier": 1,
+   "id": "c107",
+   "name": "Conmoción",
+   "text": "Aturde 5 veces en una partida.",
+   "stat": "run:stuns",
+   "goal": 5,
+   "souls": 8,
+   "unlocks": [
+    "garra"
+   ]
+  },
+  {
+   "cat": "Control",
+   "tier": 2,
+   "id": "c108",
+   "name": "Martillazo",
+   "text": "Aturde 20 veces en una partida.",
+   "stat": "run:stuns",
+   "goal": 20,
+   "souls": 12,
+   "unlocks": [
+    "martillo_guerra"
+   ]
+  },
+  {
+   "cat": "Control",
+   "tier": 2,
+   "id": "c109",
+   "name": "Cráneos huecos",
+   "text": "Aturde 60 veces en total.",
+   "stat": "stuns",
+   "goal": 60,
+   "souls": 12,
+   "unlocks": [
+    "conmocion"
+   ]
+  },
+  {
+   "cat": "Control",
+   "tier": 1,
+   "id": "c110",
+   "name": "Escarcha",
+   "text": "Congela 3 veces en una partida.",
+   "stat": "run:frozen",
+   "goal": 3,
+   "souls": 8,
+   "unlocks": [
+    "lanza_hielo"
+   ]
+  },
+  {
+   "cat": "Control",
+   "tier": 2,
+   "id": "c111",
+   "name": "Invierno",
+   "text": "Congela 10 veces en una partida.",
+   "stat": "run:frozen",
+   "goal": 10,
+   "souls": 12,
+   "unlocks": [
+    "ventisca"
+   ]
+  },
+  {
+   "cat": "Control",
+   "tier": 2,
+   "id": "c112",
+   "name": "Glaciación",
+   "text": "Congela 30 veces en total.",
+   "stat": "frozen",
+   "goal": 30,
+   "souls": 12,
+   "unlocks": [
+    "helado"
+   ]
+  },
+  {
+   "cat": "Control",
+   "tier": 1,
+   "id": "c113",
+   "name": "Punto débil",
+   "text": "Aplica 40 de vulnerable en una partida.",
+   "stat": "run:vuln",
+   "goal": 40,
+   "souls": 8,
+   "unlocks": [
+    "grito"
+   ]
+  },
+  {
+   "cat": "Control",
+   "tier": 2,
+   "id": "c114",
+   "name": "Carne expuesta",
+   "text": "Aplica 200 de vulnerable en una partida.",
+   "stat": "run:vuln",
+   "goal": 200,
+   "souls": 12,
+   "unlocks": [
+    "verdugo"
+   ]
+  },
+  {
+   "cat": "Colección",
+   "tier": 0,
+   "id": "c115",
+   "name": "Alquimista novato",
+   "text": "Fusiona piezas 3 veces.",
+   "stat": "fusions",
+   "goal": 3,
+   "souls": 5,
+   "unlocks": [
+    "resonancia"
+   ]
+  },
+  {
+   "cat": "Colección",
+   "tier": 2,
+   "id": "c116",
+   "name": "Alquimia mayor",
+   "text": "Fusiona piezas 15 veces.",
+   "stat": "fusions",
+   "goal": 15,
+   "souls": 12,
+   "unlocks": [
+    "joyero"
+   ]
+  },
+  {
+   "cat": "Colección",
+   "tier": 1,
+   "id": "c117",
+   "name": "Evolucionista",
+   "text": "Descubre 3 evoluciones.",
+   "stat": "found",
+   "goal": 3,
+   "souls": 8,
+   "unlocks": [
+    "espejo"
+   ]
+  },
+  {
+   "cat": "Colección",
+   "tier": 2,
+   "id": "c118",
+   "name": "Naturalista",
+   "text": "Descubre 8 evoluciones.",
+   "stat": "found",
+   "goal": 8,
+   "souls": 12,
+   "unlocks": [
+    "prisma"
+   ]
+  },
+  {
+   "cat": "Colección",
+   "tier": 3,
+   "id": "c119",
+   "name": "Darwin",
+   "text": "Descubre 15 evoluciones.",
+   "stat": "found",
+   "goal": 15,
+   "souls": 20,
+   "unlocks": [
+    "corona"
+   ]
+  },
+  {
+   "cat": "Colección",
+   "tier": 1,
+   "id": "c120",
+   "name": "Coleccionista",
+   "text": "Descubre 40 piezas.",
+   "stat": "seen",
+   "goal": 40,
+   "souls": 10
+  },
+  {
+   "cat": "Poder bruto",
+   "tier": 0,
+   "id": "c121",
+   "name": "Golpe serio",
+   "text": "Haz 1.000 de daño en un tiro.",
+   "stat": "maxHit",
+   "goal": 1000,
+   "souls": 5,
+   "unlocks": [
+    "halcon"
+   ]
+  },
+  {
+   "cat": "Poder bruto",
+   "tier": 1,
+   "id": "c122",
+   "name": "Golpe brutal",
+   "text": "Haz 1 M de daño en un tiro.",
+   "stat": "maxHit",
+   "goal": 1000000.0,
+   "souls": 10,
+   "unlocks": [
+    "corona_espinas"
+   ]
+  },
+  {
+   "cat": "Poder bruto",
+   "tier": 2,
+   "id": "c123",
+   "name": "Mil millones",
+   "text": "Haz 1e9 de daño en un tiro.",
+   "stat": "maxHit",
+   "goal": 1000000000.0,
+   "souls": 15
+  },
+  {
+   "cat": "Poder bruto",
+   "tier": 3,
+   "id": "c124",
+   "name": "Inabarcable",
+   "text": "Haz 1e15 de daño en un tiro.",
+   "stat": "maxHit",
+   "goal": 1000000000000000.0,
+   "souls": 25
+  },
+  {
+   "cat": "Poder bruto",
+   "tier": 3,
+   "id": "c125",
+   "name": "Más allá de los números",
+   "text": "Haz ∞ de daño en un tiro.",
+   "stat": "maxHit",
+   "goal": 1.7976931348623157e+308,
+   "souls": 50
+  },
+  {
+   "cat": "Poder bruto",
+   "tier": 1,
+   "id": "c126",
+   "name": "De un plumazo",
+   "text": "Gana 15 combates en el primer tiro.",
+   "stat": "oneTurn",
+   "goal": 15,
+   "souls": 8
+  }
+ ]
+}
