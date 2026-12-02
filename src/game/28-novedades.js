@@ -1,6 +1,9 @@
 // ---------- Novedades (changelog) ----------
 // La primera entrada es siempre la versión actual (GAME_VERSION). Añade una nueva arriba en cada versión.
 const CHANGELOG = [
+  {v: '0.70', date: '2 dic 2026', sec: [
+    ['Equilibrio', ['Regenerador ya no se cura cada turno: ahora es un movimiento más de su ciclo, que verás en sus intenciones', 'Ese turno se cura un 15% de su vida máxima, o la mitad si arde o está envenenado']],
+  ]},
   {v: '0.69', date: '2 dic 2026', sec: [
     ['Interfaz', ['Novedades en el menú principal, con los cambios de cada versión', 'Pulsa la versión del menú para abrirlas']],
     ['Tutorial', ['Las tarjetas ya no se quedan fuera de lugar si te adelantas: al ganar de un tiro o al entrar en una sala, pasa a la siguiente']],

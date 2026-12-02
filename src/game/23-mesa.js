@@ -31,7 +31,7 @@ function renderTurns() {
   CB.enemies.forEach((e, i) => {
     if (!e.alive) return;
     const mv = curMove(e);
-    const it = e.stunned || e.frozen ? (e.frozen ? 'Congelado' : 'Aturdido') : mv.t === 'atk' || mv.t === 'release' ? `${ico('sword', 14, '#ff8a8a')} ${bigN(atkVal(mv, e))}` : mv.t === 'charge' ? `${ico('hourglass', 14, '#ffd257')} …` : mv.t === 'multi' ? `${ico('sword', 14, '#ff8a8a')} ${atkVal(mv, e)}×${mv.n}` : ({def: ico('shield', 14, '#7fb2ff'), defall: ico('shield', 14, '#7fb2ff'), buf: ico('up', 14, '#ff9a3c'), heal: ico('heart', 14, '#8de05a'), weak: ico('down', 14, '#c27bff'), ppoison: ico('drop', 14, '#8de05a'), web: ico('web', 14, '#d8cfc0'), shell: ico('shield', 14, '#ffd257'), thorns: ico('spikes', 14, '#ff9a3c'), drain: ico('down', 14, '#45d6cf'), summon: ico('skull', 14, '#d8cfc0'), wound: ico('fang', 14, '#ff6b6b')})[mv.t] || '?';
+    const it = e.stunned || e.frozen ? (e.frozen ? 'Congelado' : 'Aturdido') : mv.t === 'atk' || mv.t === 'release' ? `${ico('sword', 14, '#ff8a8a')} ${bigN(atkVal(mv, e))}` : mv.t === 'charge' ? `${ico('hourglass', 14, '#ffd257')} …` : mv.t === 'multi' ? `${ico('sword', 14, '#ff8a8a')} ${atkVal(mv, e)}×${mv.n}` : ({def: ico('shield', 14, '#7fb2ff'), defall: ico('shield', 14, '#7fb2ff'), buf: ico('up', 14, '#ff9a3c'), heal: ico('heart', 14, '#8de05a'), regen: ico('heart', 14, '#8de05a'), weak: ico('down', 14, '#c27bff'), ppoison: ico('drop', 14, '#8de05a'), web: ico('web', 14, '#d8cfc0'), shell: ico('shield', 14, '#ffd257'), thorns: ico('spikes', 14, '#ff9a3c'), drain: ico('down', 14, '#45d6cf'), summon: ico('skull', 14, '#d8cfc0'), wound: ico('fang', 14, '#ff6b6b')})[mv.t] || '?';
     h += `<span class="tarr">›</span><button class="tchip ${i === CB.target ? 'tgt' : ''} ${CB.acting === i ? 'act' : ''}" data-tgt="${i}" data-tt="${esc(e.d.name)}|${esc(moveDesc(mv))}. Pulsa para apuntarle.">${enemyImg(e.d.id, 28)}<b>${esc(e.d.name)}</b><i>${it}</i></button>`;
   });
   tb.innerHTML = h;
@@ -175,7 +175,14 @@ addEventListener('keydown', e => {
   }
 });
 addEventListener('keyup', e => { keysDown[e.key] = false; if (e.key === 'f' || e.key === 'F') fastHeld = false; });
-const movesOf = e => e.ph2 && e.d.phase2 ? e.d.phase2.moves : e.d.moves;
+// Élites regeneradoras: la curación es un movimiento más de su ciclo, no una pasiva.
+const REGEN_MOVES = new WeakMap();
+const movesOf = e => {
+  const M = e.ph2 && e.d.phase2 ? e.d.phase2.moves : e.d.moves;
+  if (e.affix !== 'regenera') return M;
+  if (!REGEN_MOVES.has(M)) REGEN_MOVES.set(M, [...M.slice(0, 2), {t: 'regen', v: 15}, ...M.slice(2)]);
+  return REGEN_MOVES.get(M);
+};
 const curMove = e => { const M = movesOf(e); return M[e.turn % M.length]; };
 function intentInfo(mv, e) {
   const v = mv.t === 'atk' || mv.t === 'multi' ? atkVal(mv, e) : mv.v;
@@ -186,6 +193,7 @@ function intentInfo(mv, e) {
     defall: ['Protección', `Va a dar ${v} de armadura a todos los enemigos.`],
     buf: ['Fortalecer', `Va a ganar ${v} de fuerza: sus ataques harán ${v} más de daño.`],
     heal: ['Curación', `Va a curar ${v} de vida a todos los enemigos.`],
+    regen: ['Regenerarse', `Va a curarse un ${v}% de su vida máxima. Si arde o está envenenado, solo la mitad.`],
     weak: ['Debilitar', `Te aplicará ${v} de Debilidad: tus tiros hacen un 25% menos de daño.`],
     ppoison: ['Envenenar', `Te aplicará ${v} de veneno: pierdes vida al final de cada turno.`],
     charge: ['Cargando', 'Está acumulando fuerza para un golpe devastador. No sabrás cuánto hasta que vaya a golpear: mátalo, aturdelo, congélalo o prepara armadura.'],
@@ -200,6 +208,6 @@ function intentInfo(mv, e) {
 }
 function moveText(mv, e) {
   const v = mv.t === 'atk' || mv.t === 'multi' ? atkVal(mv, e) : mv.v;
-  return {atk: `ataca por ${v}`, multi: `ataca ${mv.n}× por ${v}`, def: `se protege ${v}`, defall: `protege a todos ${v}`, buf: `+${v} fuerza`, heal: `cura ${v} a todos`, weak: `te debilita ${v}`, ppoison: `te envenena ${v}`, web: `envuelve ${v} piezas`, charge: 'carga…', release: `golpe cargado ${v}`, wound: `herida ${v}`, shell: 'se acoraza', thorns: `espinas ${v}`, drain: 'drena', summon: 'invoca'}[mv.t];
+  return {atk: `ataca por ${v}`, multi: `ataca ${mv.n}× por ${v}`, def: `se protege ${v}`, defall: `protege a todos ${v}`, buf: `+${v} fuerza`, heal: `cura ${v} a todos`, regen: `se regenera un ${v}%`, weak: `te debilita ${v}`, ppoison: `te envenena ${v}`, web: `envuelve ${v} piezas`, charge: 'carga…', release: `golpe cargado ${v}`, wound: `herida ${v}`, shell: 'se acoraza', thorns: `espinas ${v}`, drain: 'drena', summon: 'invoca'}[mv.t];
 }
 

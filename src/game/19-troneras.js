@@ -107,7 +107,6 @@ async function endShot() {
     CB.acting = CB.enemies.indexOf(e); renderTurns();
     if (e.affix === 'blindado') { e.armor += 6; float(e.x, e.y - 66, '+6 armadura', '#7fb2ff', 22); }
     if (e.affix === 'furioso') { e.str += 1; float(e.x, e.y - 66, '+1 fuerza', '#c27bff', 22); }
-    if (e.affix === 'regenera') { if (e.burn > 0 || e.poison > 0) float(e.x, e.y - 66, 'Sin regenerar', '#ff9a3c', 20); else { const h = Math.round(e.max * .03); e.hp = Math.min(e.max, e.hp + h); float(e.x, e.y - 66, `+${bigN(h)}`, '#8de05a', 22); } }
     e.shell = false; e.thorns = 0;
     if (e.ctlRes) e.ctlRes--;
     if (e.stunned || e.frozen) {
@@ -135,6 +134,7 @@ async function endShot() {
     } else if (mv.t === 'def') { e.armor += mv.v; float(e.x, e.y - 66, `+${mv.v} armadura`, '#7fb2ff', 24); sfx.armor(); }
     else if (mv.t === 'defall') { for (const o of CB.enemies) if (o.alive) { o.armor += mv.v; float(o.x, o.y - 66, `+${mv.v} armadura`, '#7fb2ff', 22); } sfx.armor(); }
     else if (mv.t === 'buf') { e.str += mv.v; float(e.x, e.y - 66, `+${mv.v} fuerza`, '#c27bff', 24); sfx.buff(); }
+    else if (mv.t === 'regen') { const half = e.burn > 0 || e.poison > 0, h = Math.round(e.max * mv.v / 100 * (half ? .5 : 1)); e.hp = Math.min(e.max, e.hp + h); float(e.x, e.y - 66, `+${bigN(h)}${half ? ' (a medias)' : ''}`, '#8de05a', 22); sfx.heal(); }
     else if (mv.t === 'heal') { for (const o of CB.enemies) if (o.alive) { o.hp = Math.min(o.max, o.hp + mv.v); float(o.x, o.y - 66, `+${mv.v}`, '#8de05a', 22); } sfx.heal(); }
     else if (mv.t === 'weak') { if (has('antidoto')) float(PX, PY - 90, 'inmune', '#8de05a', 26); else { G.P.weak += mv.v; float(PX, PY - 90, `Debilidad ${mv.v}`, '#c27bff', 28); } sfx.debuff(); }
     else if (mv.t === 'ppoison') { if (has('antidoto')) float(PX, PY - 90, 'inmune', '#8de05a', 26); else { const pv = Math.max(1, Math.round(mv.v * C.enemyDmgMul)); G.P.poison += pv; float(PX, PY - 90, `+${pv} veneno`, '#8de05a', 28); } sfx.poison(); }

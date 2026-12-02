@@ -494,7 +494,7 @@
   },
   "regenera": {
    "name": "Regenerador",
-   "text": "Recupera un 3% de vida cada turno, salvo si arde o está envenenado."
+   "text": "Añade a su ciclo un turno de regeneración: se cura un 15% de su vida máxima (la mitad si arde o está envenenado)."
   }
  },
  "threats": [
