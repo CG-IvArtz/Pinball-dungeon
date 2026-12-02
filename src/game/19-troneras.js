@@ -237,13 +237,26 @@ function openReward(base, interest, extra) {
     finishNode();
   };
   const hyCls = c => IT[c.id].rarity === 'legendary' ? ' hype-leg' : '';
-  modal(`<div class="frame"><h2>Victoria</h2>
+  // Cambiar: nuevas opciones. Bloquear: esa pieza no vuelve a salir en la partida y se sustituye por otra.
+  const fresh = (n, avoid) => { let ids = []; for (let k = 0; k < 6 && ids.length < n; k++) ids = [...new Set([...ids, ...rollItems(n + 2, boost).filter(id => !avoid.includes(id))])].slice(0, n); return ids.map(id => mk(id, Math.random() < lvl2Chance(IT[id].rarity, kind) ? 2 : 1)); };
+  let banMode = false;
+  const render = () => modal(`<div class="frame"><h2>Victoria</h2>
     <p class="fd" style="font-size:28px;color:var(--gold)">+${base} oro${interest ? ` · +${interest} interés` : ''}${extra ? ` · +${extra}` : ''}</p>
-    ${relic ? `<div class="cards" style="max-width:260px;margin:12px auto 0">${relicCard(relic, 'disabled data-static')}</div>` : ''}
-    <div class="cards">${choices.map((c, i) => itemCard(c, `data-m="pick" data-i="${i}"`, '', i).replace('class="card frame"', 'class="card frame' + hyCls(c) + '"')).join('')}</div>
-    <button class="btn" data-m="skip" style="margin-top:14px">Saltar · +5 oro</button></div>`, {
-    pick(i) { addBag(choices[i]); sfx.pickup(); coachEvent('pick'); after(); }, skip() { G.P.gold += 5; coachEvent('pick'); after(); },
+    ${banMode ? '<p class="dim" style="color:#ff8a8a">Elige la pieza que no quieres volver a ver en esta partida.</p>' : ''}
+    <div class="cards${banMode ? ' banmode' : ''}">${choices.map((c, i) => itemCard(c, `data-m="pick" data-i="${i}"`, '', i).replace('class="card frame"', 'class="card frame' + hyCls(c) + '"')).join('')}</div>
+    <div class="row" style="margin-top:14px;justify-content:center;gap:10px">
+      <button class="btn" data-m="reroll" ${G.rerolls > 0 && !banMode ? '' : 'disabled'} data-tt="Cambiar opciones|Saca tres piezas nuevas. Consigue más en el campamento.">Cambiar · ${G.rerolls}</button>
+      ${G.locks > 0 || banMode ? `<button class="btn${banMode ? ' red' : ''}" data-m="ban" data-tt="Bloquear|Elige una pieza: no volverá a salir en esta partida y se cambia por otra.">${banMode ? 'Cancelar' : `Bloquear · ${G.locks}`}</button>` : ''}
+      <button class="btn" data-m="skip" ${banMode ? 'disabled' : ''}>Saltar · +5 oro</button></div></div>`, {
+    pick(i) {
+      if (banMode) { const id = choices[i].id; G.ban.push(id); G.locks--; banMode = false; const nw = fresh(1, choices.map(c => c.id)); if (nw[0]) choices[i] = nw[0]; else choices.splice(i, 1); toast(`${IT[id].name} bloqueada en esta partida`); saveRun(); return render(); }
+      addBag(choices[i]); sfx.pickup(); coachEvent('pick'); after();
+    },
+    skip() { G.P.gold += 5; coachEvent('pick'); after(); },
+    reroll() { if (G.rerolls <= 0) return; G.rerolls--; choices.splice(0, choices.length, ...fresh(3, [])); sfx.ui(); saveRun(); render(); },
+    ban() { banMode = !banMode; render(); },
   });
+  render();
   { const r = choices.map(c => IT[c.id].rarity); if (r.includes('legendary')) stt('legSeen', 1); else if (r.includes('epic')) stt('epicSeen', 1); }
   coachEvent('reward');
 }

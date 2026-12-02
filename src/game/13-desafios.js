@@ -53,9 +53,10 @@ const KEEP_LINES = {
   vida: 'Un corazón más duro aguanta más golpes.', oro: 'Empezar con oro abre puertas… y tiendas.', tronera: 'La tronera central, bruñida, multiplica mejor.',
   mochila: 'Más sitio para guardar lo que encuentres.', eleccion: 'Elige con qué empiezas. Una herencia no se rechaza.', reliquia: 'Un amuleto de la familia. Algo te protegerá.',
   hueco: 'Un engarce más para llevar otra reliquia.', forja: 'Mi yunque trabaja dos veces por visita.', almas: 'Saca más almas de cada descenso.',
-  regateo: 'Te enseño a regatear. A mí no, a los demás.', rebusca: 'El primer vistazo a la trastienda, gratis.', manantial: 'El agua del pozo, más pura. Cura más.'};
+  regateo: 'Te enseño a regatear. A mí no, a los demás.', rebusca: 'El primer vistazo a la trastienda, gratis.', manantial: 'El agua del pozo, más pura. Cura más.', dados: '¿No te gusta lo que sale? Vuelve a tirar.', veto: 'Lo que no quieras ver, que no vuelva.'};
 const CAMP_EFF = {vida: l => `+${3 * l} vida máxima`, oro: l => `+${10 * l} oro al empezar`, tronera: l => `Tronera central +${fmt(.5 * l)}`, mochila: l => `+${5 * l} huecos de mochila`,
-  almas: l => `+${15 * l}% almas al acabar`, regateo: l => `Tienda −${6 * l}%`, manantial: l => `El pozo cura +${10 * l}%`};
+  almas: l => `+${15 * l}% almas al acabar`, regateo: l => `Tienda −${6 * l}%`, manantial: l => `El pozo cura +${10 * l}%`,
+  dados: l => `${1 + 3 * l} cambios de recompensa por partida`, veto: l => `${l} bloqueo${l > 1 ? 's' : ''} de recompensa por partida`};
 const campEff = (c, l) => l <= 0 ? 'Sin comprar' : CAMP_EFF[c.id] ? CAMP_EFF[c.id](l) : c.text;
 let keeperLine = '';
 function drawSoulKeeper(g, w, h) {

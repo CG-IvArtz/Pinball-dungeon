@@ -1,6 +1,11 @@
 // ---------- Novedades (changelog) ----------
 // La primera entrada es siempre la versión actual (GAME_VERSION). Añade una nueva arriba en cada versión.
 const CHANGELOG = [
+  {v: '0.78', date: '2 dic 2026', sec: [
+    ['Recompensas', ['Botón Cambiar: saca tres piezas nuevas (1 por partida de base)', 'Botón Bloquear: esa pieza no vuelve a salir en la partida y se cambia por otra']],
+    ['Campamento', ['Dados trucados: +3 cambios por nivel (hasta 10)', 'Sello de veto: +1 bloqueo por nivel (hasta 5)']],
+    ['Interfaz', ['La barra de vida de los enemigos muestra vida/máximo, y la armadura va a continuación de la vida en vez de taparla']],
+  ]},
   {v: '0.77', date: '2 dic 2026', sec: [
     ['Interfaz', ['Descripciones de piezas unificadas: siempre en el mismo orden (daño, crítico, multiplicador, armadura, vida, estados, oro, efectos de mesa y usos)', 'Los límites «una vez por tiro» van juntos en la última línea, y no aparecen en piezas de combate ni agotables', 'Usos siempre como «N usos por tiro» o «N usos por combate»']],
   ]},

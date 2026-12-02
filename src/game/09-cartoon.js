@@ -122,7 +122,8 @@ function toonBar(g, cx, y, w, frac, col, armorFrac = 0, preview = 0) {
   g.beginPath(); g.roundRect(cx - w / 2 - 3, y - 3, w + 6, 20, 9); g.fillStyle = INK; g.fill();
   g.beginPath(); g.roundRect(cx - w / 2, y, w, 14, 7); g.fillStyle = '#3a1a28'; g.fill();
   if (frac > 0) { g.beginPath(); g.roundRect(cx - w / 2, y, Math.max(10, w * frac), 14, 7); const gr = g.createLinearGradient(0, y, 0, y + 14); gr.addColorStop(0, mixC(col, '#ffffff', .25)); gr.addColorStop(1, col); g.fillStyle = gr; g.fill(); g.fillStyle = '#ffffff40'; g.fillRect(cx - w / 2 + 5, y + 2, Math.max(0, w * frac - 10), 3); }
-  if (armorFrac > 0) { g.beginPath(); g.roundRect(cx - w / 2, y, Math.max(10, w * Math.min(1, armorFrac)), 14, 7); g.fillStyle = '#7fb2ffcc'; g.fill(); }
+  // La armadura va a continuación de la vida (no encima), recortada al ancho de la barra.
+  if (armorFrac > 0) { g.save(); g.beginPath(); g.roundRect(cx - w / 2, y, w, 14, 7); g.clip(); const x0 = cx - w / 2 + w * Math.max(0, frac), aw = Math.max(4, w * armorFrac); g.fillStyle = '#7fb2ffd9'; g.fillRect(x0, y, aw, 14); g.fillStyle = '#ffffff50'; g.fillRect(x0, y + 2, aw, 3); g.restore(); }
   if (preview > 0 && frac > 0) { const a = .6 + Math.sin(time * 10) * .3; g.save(); g.beginPath(); g.roundRect(cx - w / 2, y, Math.max(10, w * frac), 14, 7); g.clip(); g.fillStyle = `rgba(255,240,210,${a})`; g.fillRect(cx - w / 2 + w * frac - w * preview, y, w * preview, 14); g.restore(); }
 }
 // Héroe cartoon (cabeza grande, capucha/sombrero según el héroe). Origen en el centro, s ≈ media altura.

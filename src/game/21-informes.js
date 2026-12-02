@@ -1,7 +1,7 @@
 // ---------- Datos de partidas (para balancear) ----------
 // Versión del juego: se sube en cada publicación y viaja con cada informe de partida.
-const GAME_VERSION = '0.77';
-const GAME_BUILD = '2026-12-02 · descripciones unificadas';
+const GAME_VERSION = '0.78';
+const GAME_BUILD = '2026-12-02 · cambiar y bloquear recompensas; barra de vida con máximo y armadura apilada';
 document.getElementById('tVer').innerHTML = `<span>Versión</span><b>${GAME_VERSION}</b>`;
 let lastReport = null;
 function reportText() {

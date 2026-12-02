@@ -839,6 +839,32 @@
    ],
    "branch": "Supervivencia",
    "icon": "potion"
+  },
+  {
+   "id": "dados",
+   "name": "Dados trucados",
+   "text": "+3 cambios de recompensa por partida",
+   "costs": [
+    14,
+    30,
+    55
+   ],
+   "branch": "Fortuna",
+   "icon": "balls"
+  },
+  {
+   "id": "veto",
+   "name": "Sello de veto",
+   "text": "+1 bloqueo de recompensa por partida",
+   "costs": [
+    12,
+    22,
+    36,
+    54,
+    80
+   ],
+   "branch": "Fortuna",
+   "icon": "lock"
   }
  ],
  "items": [

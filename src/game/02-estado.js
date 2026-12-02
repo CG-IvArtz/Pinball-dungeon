@@ -16,6 +16,7 @@ function newRun(charId, tut) {
     slots: [2, 1, 1.5, 1, 2], customs: {}, board: Array.from({length: ROWS}, () => Array(COLS).fill(null)), bag: [],
     stats: {kills: 0, maxHit: 0, maxCombo: 0, fights: 0}};
   G.P.max += (u.vida || 0) * 3; G.P.hp = G.P.max;
+  G.rerolls = 1 + 3 * (u.dados || 0); G.locks = u.veto || 0; G.ban = [];
   G.P.gold += (u.oro || 0) * 10;
   G.slots[2] += (u.tronera || 0) * .5;
   const spots = [[3, 1], [2, 2], [4, 2]];
@@ -36,6 +37,7 @@ function continueRun() {
   G.P.relics = G.P.relics.filter(id => RL[id]);
   if ((G.P.rbag || []).length) { G.P.gold += 15 * G.P.rbag.length; } delete G.P.rbag; // partidas antiguas: el relicario se vende
   delete G.gems; // partidas antiguas: ya no hay gemas
+  if (G.rerolls == null) { G.rerolls = 1 + 3 * (META.upg.dados || 0); G.locks = META.upg.veto || 0; } G.ban = G.ban || [];
   for (const [id, def] of Object.entries(G.customs || {})) registerCustom(id, def);
   while (G.board.length < ROWS) G.board.push(Array(COLS).fill(null));
   if (G.board.length > ROWS) { for (const row of G.board.slice(ROWS)) for (const c of row) if (c) G.bag.push(c); G.board.length = ROWS; }

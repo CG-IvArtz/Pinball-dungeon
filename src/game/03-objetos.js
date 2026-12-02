@@ -136,7 +136,7 @@ function owned() { const o = []; for (const row of G.board) for (const c of row)
 const CHAL_OF = {}; for (const c of DATA.challenges) { for (const u of c.unlocks || []) CHAL_OF[u] = c.id; if (c.char) CHAL_OF['char:' + c.char] = c.id; }
 const unlocked = i => !CHAL_OF[i.id] || (META.claimed || []).includes(CHAL_OF[i.id]) || (i.pack && META.packs.includes(i.pack));
 const chalOf = id => DATA.challenges.find(c => c.id === CHAL_OF[id]);
-const pool = rar => DATA.items.filter(i => i.rarity === rar && unlocked(i));
+const pool = rar => DATA.items.filter(i => i.rarity === rar && unlocked(i) && !(G && G.ban && G.ban.includes(i.id)));
 function rollItems(n, boost = 0) {
   const f = (G ? G.act * 8 + (G.row || 0) : 0) + boost;
   // Las rarezas altas crecen con el progreso: al principio una épica es una sorpresa rara (~1%), no algo habitual.
