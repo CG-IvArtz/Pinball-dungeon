@@ -1,10 +1,12 @@
 // ---------- Novedades (changelog) ----------
 // La primera entrada es siempre la versión actual (GAME_VERSION). Añade una nueva arriba en cada versión.
 const CHANGELOG = [
+  {v: '0.83', date: '2 dic 2026', sec: [
+    ['Interfaz', ['La armadura se muestra como un escudo con su número al principio de la barra de vida, y la barra se bordea de azul mientras dure (enemigos, jefes y tu héroe)']],
+  ]},
   {v: '0.82', date: '2 dic 2026', sec: [
     ['Estados', ['Vulnerable: el enemigo recibe un 50% más de daño mientras dure; cada carga es un turno más (antes cada carga sumaba un 10%)', 'Fuerza → Fortalecido: sus ataques hacen un 50% más mientras dure; cada carga es un turno más', 'Ojo del verdugo: el vulnerable hace un 75% en vez de un 50%', 'Élite Furiosa: siempre fortalecida']],
     ['Infinito', ['El daño enemigo crece más rápido en el infinito (×1,5 por nivel) y cada golpe suma un 3% de tu vida máxima por nivel', 'La armadura de las piezas crece más despacio en el infinito']],
-    ['Interfaz', ['La armadura de los enemigos es una barra fina debajo de la vida']],
   ]},
   {v: '0.81', date: '2 dic 2026', sec: [
     ['Mesa', ['En las cadenas gigantes el daño crece de forma continua durante el tiro, sin saltos al final']],

@@ -118,12 +118,18 @@ function toonBoardFrame(g, x0, y0, x1, y1) {
   g.restore();
 }
 // Barra de vida redondeada
-function toonBar(g, cx, y, w, frac, col, armorFrac = 0, preview = 0) {
+// Armadura (estilo Slay the Spire): escudo con el número en el extremo izquierdo y contorno azul en la barra.
+function shieldBadge(g, x, y, s, val) {
+  g.save(); g.translate(x, y); g.beginPath(); g.moveTo(0, -s); g.lineTo(s * .95, -s * .68); g.lineTo(s * .95, s * .08); g.quadraticCurveTo(s * .9, s * .78, 0, s * 1.12); g.quadraticCurveTo(-s * .9, s * .78, -s * .95, s * .08); g.lineTo(-s * .95, -s * .68); g.closePath();
+  g.fillStyle = '#7fb2ff'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = INK; g.stroke(); g.fillStyle = '#ffffff55'; g.fillRect(-s * .6, -s * .62, s * .5, s * .22);
+  const t = bigN(val), fs = Math.round(s * (t.length <= 2 ? 1.05 : t.length <= 3 ? .85 : t.length <= 5 ? .74 : .62));
+  g.font = `${fs}px ${FD}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#0c2a52'; g.fillText(t, 0, s * .12); g.restore();
+}
+function toonBar(g, cx, y, w, frac, col, armor = 0, preview = 0) {
   g.beginPath(); g.roundRect(cx - w / 2 - 3, y - 3, w + 6, 20, 9); g.fillStyle = INK; g.fill();
   g.beginPath(); g.roundRect(cx - w / 2, y, w, 14, 7); g.fillStyle = '#3a1a28'; g.fill();
   if (frac > 0) { g.beginPath(); g.roundRect(cx - w / 2, y, Math.max(10, w * frac), 14, 7); const gr = g.createLinearGradient(0, y, 0, y + 14); gr.addColorStop(0, mixC(col, '#ffffff', .25)); gr.addColorStop(1, col); g.fillStyle = gr; g.fill(); g.fillStyle = '#ffffff40'; g.fillRect(cx - w / 2 + 5, y + 2, Math.max(0, w * frac - 10), 3); }
-  // La armadura va en una barra fina debajo de la de vida.
-  if (armorFrac > 0) { const aw = Math.max(8, w * Math.min(1, armorFrac)); g.beginPath(); g.roundRect(cx - w / 2 - 1, y + 17, aw + 2, 7, 3.5); g.fillStyle = INK; g.fill(); g.beginPath(); g.roundRect(cx - w / 2, y + 18, aw, 5, 2.5); g.fillStyle = '#7fb2ff'; g.fill(); }
+  if (armor > 0) { g.beginPath(); g.roundRect(cx - w / 2 - 1.5, y - 1.5, w + 3, 17, 8.5); g.strokeStyle = '#7fb2ff'; g.lineWidth = 2.5; g.stroke(); shieldBadge(g, cx - w / 2 - 4, y + 7, bigN(armor).length > 3 ? 14.5 : 12, armor); }
   if (preview > 0 && frac > 0) { const a = .6 + Math.sin(time * 10) * .3; g.save(); g.beginPath(); g.roundRect(cx - w / 2, y, Math.max(10, w * frac), 14, 7); g.clip(); g.fillStyle = `rgba(255,240,210,${a})`; g.fillRect(cx - w / 2 + w * frac - w * preview, y, w * preview, 14); g.restore(); }
 }
 // Héroe cartoon (cabeza grande, capucha/sombrero según el héroe). Origen en el centro, s ≈ media altura.

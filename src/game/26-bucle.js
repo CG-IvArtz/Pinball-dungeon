@@ -161,7 +161,7 @@ function draw() {
     if (e.d.boss) drawBossBar(g, e, hit);
     else {
       const bw = 92, by = GROUND + 16;
-      toonBar(g, e.x, by, bw, e.hp / e.max, '#e0404f', e.armor / e.max, hit > 0 ? Math.min(e.hp, Math.max(0, hit - e.armor)) / e.max : 0);
+      toonBar(g, e.x, by, bw, e.hp / e.max, '#e0404f', e.armor, hit > 0 ? Math.min(e.hp, Math.max(0, hit - e.armor)) / e.max : 0);
       { const t = `${bigN(e.hp)}/${bigN(e.max)}`; txt(t, e.x, by + 7, '#fff', t.length > 9 ? 14 : t.length > 7 ? 16 : 18); }
     }
     const mv = curMove(e);
@@ -174,7 +174,7 @@ function draw() {
     txt(val, e.x + 12, iy, ic[1], 24);
     }
     const st = statusList(e);
-    st.forEach(([sv, c, k], j) => { const sx = e.x - (st.length - 1) * 19 + j * 38; g.save(); g.translate(sx - 9, GROUND + 52); g.fillStyle = c; drawIcon(g, k, 6.5); g.restore(); txt(sv, sx + 7, GROUND + 52, c, 20); });
+    st.forEach(([sv, c, k], j) => { const sx = e.x - (st.length - 1) * 19 + j * 38; g.save(); g.translate(sx - 9, GROUND + 44); g.fillStyle = c; drawIcon(g, k, 6.5); g.restore(); txt(sv, sx + 7, GROUND + 44, c, 20); });
     if (fighting && e === t0 && CB.enemies.filter(x => x.alive).length > 1) {
       g.strokeStyle = '#45d6cf'; g.lineWidth = 2.5; g.setLineDash([6, 5]); g.lineDashOffset = -time * 20;
       g.beginPath(); g.ellipse(e.x, GROUND - 2, 50 * e.s, 10, 0, 0, 7); g.stroke(); g.setLineDash([]);
@@ -271,17 +271,16 @@ function drawBossBar(g, e, hit) {
   txt(e.d.name.toUpperCase(), SW / 2, y - 12, '#ffc94a', 26);
   g.beginPath(); g.roundRect(x0, y, w, h, 10); g.fillStyle = '#2a0c18'; g.fill(); ol(g, 3);
   if (e.hp > 0) { g.save(); g.beginPath(); g.roundRect(x0, y, w, h, 10); g.clip(); const gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, '#ff7a84'); gr.addColorStop(1, '#c02838'); g.fillStyle = gr; g.fillRect(x0, y, w * e.hp / e.max, h); g.fillStyle = '#ffffff44'; g.fillRect(x0 + 6, y + 3, Math.max(0, w * e.hp / e.max - 12), 4);
-    if (e.armor) { g.fillStyle = '#7fb2ffcc'; g.fillRect(x0, y, Math.min(w, w * e.armor / e.max), h); }
     if (hit > 0) { const eff = Math.max(0, hit - e.armor), ww = w * Math.min(e.hp, eff) / e.max, a = .6 + Math.sin(time * 10) * .3; g.fillStyle = `rgba(255,240,210,${a})`; g.fillRect(x0 + w * e.hp / e.max - ww, y, ww, h); }
     for (let k = 1; k < 10; k++) { g.fillStyle = '#1f102640'; g.fillRect(x0 + w * k / 10, y, 2, h); }
     g.restore(); }
   txt(`${bigN(e.hp)} / ${bigN(e.max)}`, SW / 2, y + h / 2, '#fff', 22);
+  if (e.armor > 0) { g.beginPath(); g.roundRect(x0 - 2, y - 2, w + 4, h + 4, 12); g.strokeStyle = '#7fb2ff'; g.lineWidth = 3; g.stroke(); shieldBadge(g, x0 - 14, y + h / 2 - 2, 16, e.armor); }
 }
 const spriteTop = d => enArt(d.id) ? EN_ART[d.id].h - 54 + (EN_ART[d.id].fly ? 14 : 0) : (d.extras || []).some(x => ['horns', 'crown', 'cap'].includes(x)) || d.body === 'hood' ? 72 : (d.extras || []).includes('dragonwings') ? 58 : 52;
 const intentY = e => enArt(e.d.id) && e.artS ? Math.max(e.d.boss ? 84 : 20, GROUND - (EN_ART[e.d.id].h + (EN_ART[e.d.id].fly ? 18 : 0)) * e.artS - 26) + Math.sin(time * 3 + e.x) * 2 : Math.max(e.d.boss ? 84 : 20, e.y - spriteTop(e.d) * e.s - 26) + Math.sin(time * 3 + e.x) * 2;
 function statusList(e) {
   const st = [];
-  if (e.armor) st.push([bigN(e.armor), '#7fb2ff', 'shield']);
   if (e.burn) st.push([bigN(e.burn), '#ff9a3c', 'flame']);
   if (e.poison) st.push([bigN(e.poison), '#8de05a', 'drop']);
   if (e.str > 0) st.push([`${e.str}`, '#c27bff', 'up']);
@@ -309,10 +308,9 @@ function drawPlayer(g) {
   } else toonHero(g, ch, 60, time, true);
   g.restore();
   const bw = 100, by = GROUND + 16, P = G.P;
-  toonBar(g, PX, by, bw, Math.max(0, P.hp) / P.max, '#e0404f', P.armor / P.max);
+  toonBar(g, PX, by, bw, Math.max(0, P.hp) / P.max, '#e0404f', P.armor);
   txt(`${Math.max(0, P.hp)}/${P.max}`, PX, by + 7, '#fff', 20);
   const st = [];
-  if (P.armor) st.push([bigN(P.armor), '#7fb2ff', 'shield']);
   if (P.weak) st.push([`${P.weak}`, '#c27bff', 'down']);
   if (P.wound) st.push([`${P.wound}`, '#e0484f', 'fang']);
   if (P.poison) st.push([bigN(P.poison), '#8de05a', 'drop']);

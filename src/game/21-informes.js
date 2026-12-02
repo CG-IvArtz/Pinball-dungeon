@@ -1,7 +1,7 @@
 // ---------- Datos de partidas (para balancear) ----------
 // Versión del juego: se sube en cada publicación y viaja con cada informe de partida.
-const GAME_VERSION = '0.82';
-const GAME_BUILD = '2026-12-02 · vulnerable y fortalecido como estados de duración; daño del infinito; armadura bajo la vida';
+const GAME_VERSION = '0.83';
+const GAME_BUILD = '2026-12-02 · armadura como escudo con número en la barra de vida';
 document.getElementById('tVer').innerHTML = `<span>Versión</span><b>${GAME_VERSION}</b>`;
 let lastReport = null;
 function reportText() {
