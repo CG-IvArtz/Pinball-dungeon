@@ -188,9 +188,10 @@ function draw() {
     const bx = F ? F.x : sh.dmg + sh.aoe, bm = F ? F.m : sh.mult;
     txt(`${bigN(bx)} × ${bm >= 1000 ? bigN(bm) : fmt(bm)}`, SW / 2, 452, '#a8968a', 26);
     txt(lethal ? `${bigN(tot)}  ¡LETAL!` : bigN(tot), SW / 2, 484, lethal ? '#ffd257' : '#fff', 38);
-  } else txt(CB.mode === 'prep' ? (CB.started ? 'Reorganiza y vuelve a tirar' : 'Prepara tu mesa') : 'Apunta y lanza', SW / 2, 470, '#a8968a', 26);
+  } else if (CB.mode !== 'won') txt(CB.mode === 'prep' ? (CB.started ? 'Reorganiza y vuelve a tirar' : 'Prepara tu mesa') : 'Apunta y lanza', SW / 2, 470, '#a8968a', 26);
   // Mesa (derecha)
   if (!artNow()) { toonWall(g, SW, -20, W - SW + 20, H + 40, th, 99); g.fillStyle = '#0005'; g.fillRect(SW, -20, W - SW + 20, H + 40); }
+  if (document.body.classList.contains('stagedim')) { g.save(); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(6,2,8,.72)'; g.fillRect(-40, -40, W + 80, H + 80); g.restore(); }
   if (bart('frame') && bart('bg')) {
     g.drawImage(bart('bg'), WL - 4, CEIL - 4, WR - WL + 8, SLOT_Y + TRON_H - CEIL + 8);
     g.fillStyle = '#0000002a'; g.fillRect(WL, SLOT_Y - 4, WR - WL, TRON_H + 4);

@@ -52,9 +52,11 @@ function stageMode(on) {
   const m = $('#modal'), host = on ? $('#cvwrap') : document.body;
   if (m.parentElement !== host) host.appendChild(m);
   m.classList.toggle('stage', on);
+  document.body.classList.toggle('stagedim', on);
 }
 function modal(html, handlers) {
-  stageMode(false); // las ventanas tras ganar oscurecen toda la pantalla, no solo el escenario
+  // Tras ganar, la ventana va en el escenario y se oscurece todo salvo mesa, mochila, controles y barra superior.
+  stageMode(scene === 'sCombat' && !!CB && CB.mode === 'won' && !(handlers && handlers.__pause) && !/class="frame gbook"/.test(html));
   $('#mbox').innerHTML = html; MH = handlers; $('#modal').hidden = false; hideTT();
 }
 function closeModal() { if (coachTip && coachTip !== 'elite' && coachTip !== 'boss') coachHide(); { const cp = document.getElementById('cardpop'); if (cp) cp.hidden = true; } $('#modal').hidden = true; $('#mbox').innerHTML = ''; MH = {}; stageMode(false); }

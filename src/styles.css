@@ -505,7 +505,18 @@ html.mob .nw-body{max-height:calc(var(--vh) * .55)}
 .upd{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:95;border:0;border-radius:99px;padding:10px 18px;background:var(--gold);color:#2a1606;font:inherit;font-size:15px;box-shadow:0 6px 18px #000a;cursor:pointer}
 .cards.banmode .card{box-shadow:inset 0 0 0 3px #ff6b6b88}.cards.banmode .card:hover{box-shadow:inset 0 0 0 3px #ff6b6b;filter:saturate(.6)}
 
-.modal.stage{background:rgba(12,5,16,.72)}
+.modal.stage{background:none}
+#stageDim{display:none;position:fixed;inset:0;z-index:-1;background:rgba(6,2,8,.72);pointer-events:none}
+body.stagedim #stageDim{display:block}
+body.stagedim #turnBar{visibility:hidden}
+.modal.stage .mbox>.frame.rw{padding:10px 12px}
+.modal.stage .rw-head h2{font-size:28px}
+.modal.stage .rwb-body{max-width:100%;gap:10px}
+.modal.stage .rwb-tk{min-height:54px}
+.modal.stage .rwb-tk b{font-size:19px}
+.modal.stage .rwb-ic{width:52px;height:52px;left:-26px}
+.modal.stage .rwb-list{padding-left:22px}
+.modal.stage .rwb-act{width:54px}
 .mbox>.frame.rw{display:block;width:min(760px,100%);background:none!important;box-shadow:none!important;padding:14px 16px;margin:auto}
 .rw-head{text-align:center}.rw-head h2{font-size:42px;color:#fff;text-shadow:0 3px 0 #0009}
 .rw-gold{display:inline-block;margin-top:8px;padding:4px 16px;border-radius:99px;background:#2a1606d9;box-shadow:inset 0 0 0 2px var(--gold);color:var(--gold);font:20px var(--fd)}

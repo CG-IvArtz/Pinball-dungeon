@@ -1,6 +1,9 @@
 // ---------- Novedades (changelog) ----------
 // La primera entrada es siempre la versión actual (GAME_VERSION). Añade una nueva arriba en cada versión.
 const CHANGELOG = [
+  {v: '0.87', date: '2 dic 2026', sec: [
+    ['Interfaz', ['La ventana de recompensas aparece en el escenario y oscurece todo salvo la mesa, la mochila, los controles y la barra superior']],
+  ]},
   {v: '0.86', date: '2 dic 2026', sec: [
     ['Interfaz', ['Ventana de recompensas rediseñada al estilo Megabonk: filas con franja de rareza, etiqueta «Nueva» para piezas que nunca has visto y acciones redondas con contador', 'La descripción de cada pieza aparece al pasar el ratón']],
   ]},
