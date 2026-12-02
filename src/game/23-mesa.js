@@ -89,7 +89,7 @@ function canvasTT(e, x, y) {
   const it = CB.enemies.find(en => en.alive && Math.abs(x - en.x) < 36 && Math.abs(y - intentY(en)) < 17);
   const stE = CB.enemies.find(en => en.alive && Math.abs(y - (GROUND + 44)) < 14 && Math.abs(x - en.x) < 60);
   if (it) { const mv = curMove(it), [t, d] = intentInfo(mv, it); showTT(`<b>${t}</b><span class="dim">${d}</span>`, e.clientX, e.clientY); return; }
-  if (stE && (stE.armor || stE.burn || stE.poison || stE.str)) { showTT(`<b>Estados</b><ul>${stE.armor ? `<li>Armadura ${stE.armor}: bloquea daño de tu próximo tiro.</li>` : ''}${stE.burn ? `<li>Quemadura ${stE.burn}: al final del turno hace su valor y se reduce a la mitad.</li>` : ''}${stE.poison ? `<li>Veneno ${stE.poison}: al final del turno hace su valor y baja 1.</li>` : ''}${stE.str ? `<li>Fuerza +${stE.str}: sus ataques hacen más daño.</li>` : ''}</ul>`, e.clientX, e.clientY); return; }
+  if (stE && (stE.armor || stE.burn || stE.poison || stE.str || stE.vuln)) { showTT(`<b>Estados</b><ul>${stE.armor ? `<li>Armadura ${stE.armor}: bloquea daño de tu próximo tiro.</li>` : ''}${stE.burn ? `<li>Quemadura ${stE.burn}: al final del turno hace su valor y se reduce a la mitad.</li>` : ''}${stE.poison ? `<li>Veneno ${stE.poison}: al final del turno hace su valor y baja 1.</li>` : ''}${stE.str ? `<li>Fortalecido (${stE.str} turno${stE.str > 1 ? 's' : ''}): sus ataques hacen un 50% más de daño.</li>` : ''}${stE.vuln ? `<li>Vulnerable (${stE.vuln} turno${stE.vuln > 1 ? 's' : ''}): recibe un ${Math.round(vulnF() * 100)}% más de daño.</li>` : ''}</ul>`, e.clientX, e.clientY); return; }
   if (Math.abs(x - PX) < 60 && y > PY - 70 && y < GROUND + 60 && x < SW) { showTT(`<b>${esc(CH[G.char].name)}</b><span class="dim">${Math.max(0, G.P.hp)}/${G.P.max} vida · ${esc(CH[G.char].passive)}</span><ul>${G.P.armor ? `<li>Armadura ${G.P.armor}: bloquea daño este turno.</li>` : ''}${G.P.weak ? `<li>Debilidad ${G.P.weak}: tu próximo tiro hace −25%.</li>` : ''}${G.P.poison ? `<li>Veneno ${G.P.poison}: pierdes vida al final de cada turno.</li>` : ''}</ul>`, e.clientX, e.clientY); return; }
   if (cl && CB.mode !== 'shot') {
     showTT(itemTT(cl, sameMerge(hand, cl) ? `<div class="fus">Soltar aquí: sube a nivel ${cl.lvl + 1}</div>` : ''), e.clientX, e.clientY);
@@ -191,7 +191,7 @@ function intentInfo(mv, e) {
     multi: ['Ataque múltiple', `Va a atacar ${mv.n} veces por ${v} de daño.`],
     def: ['Defensa', `Va a ganar ${v} de armadura, que bloquea daño de tu próximo tiro.`],
     defall: ['Protección', `Va a dar ${v} de armadura a todos los enemigos.`],
-    buf: ['Fortalecer', `Va a ganar ${v} de fuerza: sus ataques harán ${v} más de daño.`],
+    buf: ['Fortalecer', `Se fortalece ${v} turno${v > 1 ? 's' : ''}: mientras dure, sus ataques hacen un 50% más de daño.`],
     heal: ['Curación', `Va a curar ${v} de vida a todos los enemigos.`],
     regen: ['Regenerarse', `Va a curarse un ${v}% de su vida máxima. Si arde o está envenenado, solo la mitad.`],
     weak: ['Debilitar', `Te aplicará ${v} de Debilidad: tus tiros hacen un 25% menos de daño.`],
@@ -200,7 +200,7 @@ function intentInfo(mv, e) {
     release: ['Golpe cargado', `Va a descargar un golpe de ${v} de daño.`],
     wound: ['Herida', `Te herirá: durante ${v} turnos tu curación se reduce a la mitad.`],
     web: ['Telarañas', `Envolverá ${v} piezas de tu mesa: no se activarán en tu próximo tiro.`],
-    shell: ['Caparazón', `Se esconde en su caparazón: tu próximo tiro no le hace daño, y gana ${v} de fuerza. El veneno y la quemadura sí le afectan.`],
+    shell: ['Caparazón', `Se esconde en su caparazón: tu próximo tiro no le hace daño, y se fortalece ${v} turnos (+50% de daño). El veneno y la quemadura sí le afectan.`],
     thorns: ['Espinas', `Se cubre de espinas: en tu próximo tiro recibes ${v} de daño por cada 10 golpes (como mucho, un 35% de tu vida máxima).`],
     drain: ['Drenar', 'Te drenará: tu próximo tiro empieza con el multiplicador a la mitad.'],
     summon: ['Invocar', `Invocará ${EN[mv.id] ? EN[mv.id].name.toLowerCase() : 'aliado'}s hasta tener ${mv.n || 1} a su lado.`],
@@ -208,6 +208,6 @@ function intentInfo(mv, e) {
 }
 function moveText(mv, e) {
   const v = mv.t === 'atk' || mv.t === 'multi' ? atkVal(mv, e) : mv.v;
-  return {atk: `ataca por ${v}`, multi: `ataca ${mv.n}× por ${v}`, def: `se protege ${v}`, defall: `protege a todos ${v}`, buf: `+${v} fuerza`, heal: `cura ${v} a todos`, regen: `se regenera un ${v}%`, weak: `te debilita ${v}`, ppoison: `te envenena ${v}`, web: `envuelve ${v} piezas`, charge: 'carga…', release: `golpe cargado ${v}`, wound: `herida ${v}`, shell: 'se acoraza', thorns: `espinas ${v}`, drain: 'drena', summon: 'invoca'}[mv.t];
+  return {atk: `ataca por ${v}`, multi: `ataca ${mv.n}× por ${v}`, def: `se protege ${v}`, defall: `protege a todos ${v}`, buf: `se fortalece ${v}`, heal: `cura ${v} a todos`, regen: `se regenera un ${v}%`, weak: `te debilita ${v}`, ppoison: `te envenena ${v}`, web: `envuelve ${v} piezas`, charge: 'carga…', release: `golpe cargado ${v}`, wound: `herida ${v}`, shell: 'se acoraza', thorns: `espinas ${v}`, drain: 'drena', summon: 'invoca'}[mv.t];
 }
 

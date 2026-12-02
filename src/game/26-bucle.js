@@ -174,7 +174,7 @@ function draw() {
     txt(val, e.x + 12, iy, ic[1], 24);
     }
     const st = statusList(e);
-    st.forEach(([sv, c, k], j) => { const sx = e.x - (st.length - 1) * 19 + j * 38; g.save(); g.translate(sx - 9, GROUND + 44); g.fillStyle = c; drawIcon(g, k, 6.5); g.restore(); txt(sv, sx + 7, GROUND + 44, c, 20); });
+    st.forEach(([sv, c, k], j) => { const sx = e.x - (st.length - 1) * 19 + j * 38; g.save(); g.translate(sx - 9, GROUND + 52); g.fillStyle = c; drawIcon(g, k, 6.5); g.restore(); txt(sv, sx + 7, GROUND + 52, c, 20); });
     if (fighting && e === t0 && CB.enemies.filter(x => x.alive).length > 1) {
       g.strokeStyle = '#45d6cf'; g.lineWidth = 2.5; g.setLineDash([6, 5]); g.lineDashOffset = -time * 20;
       g.beginPath(); g.ellipse(e.x, GROUND - 2, 50 * e.s, 10, 0, 0, 7); g.stroke(); g.setLineDash([]);
@@ -284,7 +284,7 @@ function statusList(e) {
   if (e.armor) st.push([bigN(e.armor), '#7fb2ff', 'shield']);
   if (e.burn) st.push([bigN(e.burn), '#ff9a3c', 'flame']);
   if (e.poison) st.push([bigN(e.poison), '#8de05a', 'drop']);
-  if (e.str) st.push([`+${e.str}`, '#c27bff', 'up']);
+  if (e.str > 0) st.push([`${e.str}`, '#c27bff', 'up']);
   if (e.stunM) st.push([`${e.stunM}/${ctlThr(e, 'stun')}`, '#ffd257', 'hammer']);
   if (e.frost) st.push([`${e.frost}/${ctlThr(e, 'frost')}`, '#7fc8ff', 'gem']);
   if (e.ctlRes) st.push(['', '#a8968a', 'shield']);

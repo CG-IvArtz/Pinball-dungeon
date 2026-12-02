@@ -12,7 +12,7 @@
   "mapRows": 8,
   "hpMul": 1.4,
   "hpGrowth": 1.18,
-  "endlessDmg": 1.3,
+  "endlessDmg": 1.5,
   "offsetGrid": true,
   "speedDelay": 4,
   "speedK": 0.15,
@@ -490,7 +490,7 @@
   },
   "furioso": {
    "name": "Furioso",
-   "text": "Gana 1 de fuerza cada turno."
+   "text": "Siempre está fortalecido: sus ataques hacen un 50% más de daño."
   },
   "regenera": {
    "name": "Regenerador",
@@ -604,7 +604,7 @@
   "vulnerable": {
    "n": "Vulnerable",
    "c": "#ff7a7a",
-   "t": "Cada acumulación hace que el enemigo reciba un 10% más de daño. Baja 1 por turno."
+   "t": "El enemigo vulnerable recibe un 50% más de daño. Cada carga es un turno más; baja 1 al acabar cada tiro."
   },
   "debilitar": {
    "n": "Debilitar",
@@ -3827,7 +3827,7 @@
    "rar": "r",
    "pack": "control",
    "up": true,
-   "text": "Cada acumulación de vulnerable da +15% de daño en vez de +10%."
+   "text": "El vulnerable hace un 75% más de daño en vez de un 50%."
   },
   {
    "id": "conmocion",

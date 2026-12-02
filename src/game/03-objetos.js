@@ -75,7 +75,7 @@ function describe(cl) {
   if (d.frostAll) once1.push('escarcha');
   if (d.frostAll) P(6, `+${stat(cl, 'frostAll')} escarcha a todos`);
   if (d.dmgFromFrost) P(1, `Daño igual a ${stat(cl, 'dmgFromFrost')}× la escarcha del objetivo`);
-  if (d.vuln) P(6, `+${stat(cl, 'vuln')} vulnerable`);
+  if (d.vuln) P(6, `Vulnerable ${stat(cl, 'vuln')} turno${stat(cl, 'vuln') > 1 ? 's' : ''}`);
   if (d.eweak) P(6, `Debilita al objetivo ${stat(cl, 'eweak')} turno${stat(cl, 'eweak') > 1 ? 's' : ''}`);
   if (d.dmgVsCtrl) P(1, `+${stat(cl, 'dmgVsCtrl')} daño contra enemigos aturdidos o congelados`);
   if (d.arc) P(1, `+${stat(cl, 'arc')} daño a todos`);

@@ -114,7 +114,7 @@ async function endShot() {
     if (!e.alive) continue;
     CB.acting = CB.enemies.indexOf(e); renderTurns();
     if (e.affix === 'blindado') { e.armor += 6; float(e.x, e.y - 66, '+6 armadura', '#7fb2ff', 22); }
-    if (e.affix === 'furioso') { e.str += 1; float(e.x, e.y - 66, '+1 fuerza', '#c27bff', 22); }
+    if (e.affix === 'furioso' && !(e.str > 0)) { e.str = 1; e.strNew = true; float(e.x, e.y - 66, 'Fortalecido', '#c27bff', 22); }
     e.shell = false; e.thorns = 0;
     if (e.ctlRes) e.ctlRes--;
     if (e.stunned || e.frozen) {
@@ -141,7 +141,7 @@ async function endShot() {
       }
     } else if (mv.t === 'def') { e.armor += mv.v; float(e.x, e.y - 66, `+${mv.v} armadura`, '#7fb2ff', 24); sfx.armor(); }
     else if (mv.t === 'defall') { for (const o of CB.enemies) if (o.alive) { o.armor += mv.v; float(o.x, o.y - 66, `+${mv.v} armadura`, '#7fb2ff', 22); } sfx.armor(); }
-    else if (mv.t === 'buf') { e.str += mv.v; float(e.x, e.y - 66, `+${mv.v} fuerza`, '#c27bff', 24); sfx.buff(); }
+    else if (mv.t === 'buf') { e.str = (e.str || 0) + mv.v; e.strNew = true; float(e.x, e.y - 66, `Fortalecido ${mv.v} turno${mv.v > 1 ? 's' : ''}`, '#c27bff', 24); sfx.buff(); }
     else if (mv.t === 'regen') { const half = e.burn > 0 || e.poison > 0, h = Math.round(e.max * mv.v / 100 * (half ? .5 : 1)); e.hp = Math.min(e.max, e.hp + h); float(e.x, e.y - 66, `+${bigN(h)}${half ? ' (a medias)' : ''}`, '#8de05a', 22); sfx.heal(); }
     else if (mv.t === 'heal') { for (const o of CB.enemies) if (o.alive) { o.hp = Math.min(o.max, o.hp + mv.v); float(o.x, o.y - 66, `+${mv.v}`, '#8de05a', 22); } sfx.heal(); }
     else if (mv.t === 'weak') { if (has('antidoto')) float(PX, PY - 90, 'inmune', '#8de05a', 26); else { G.P.weak += mv.v; float(PX, PY - 90, `Debilidad ${mv.v}`, '#c27bff', 28); } sfx.debuff(); }
@@ -152,11 +152,11 @@ async function endShot() {
       sfx.web();
     }
     else if (mv.t === 'wound') { G.P.wound = Math.max(G.P.wound || 0, mv.v); float(PX, PY - 90, `Herida ${mv.v}`, '#e0484f', 28); sfx.debuff(); }
-    else if (mv.t === 'shell') { e.shell = true; e.str += mv.v; float(e.x, e.y - 66, `caparazón · +${mv.v} fuerza`, '#ffd257', 24); sfx.armor(); }
+    else if (mv.t === 'shell') { e.shell = true; e.str = (e.str || 0) + mv.v; e.strNew = true; float(e.x, e.y - 66, `caparazón · fortalecido ${mv.v}`, '#ffd257', 24); sfx.armor(); }
     else if (mv.t === 'thorns') { e.thorns = mv.v; float(e.x, e.y - 66, `espinas ${mv.v}`, '#ff9a3c', 24); sfx.thorns(); }
     else if (mv.t === 'drain') { CB.drain = true; float(PX, PY - 90, 'multiplicador drenado', '#c27bff', 26); sfx.debuff(); }
     else if (mv.t === 'summon') { const k = Math.min((mv.n || 1) - CB.enemies.filter(o => o.alive && o.d.id === mv.id).length, 5 - CB.enemies.filter(o => o.alive).length); if (k > 0) { const tgE = CB.enemies[CB.target]; CB.enemies = CB.enemies.filter(o => o.alive || o === e); for (let j = 0; j < k; j++) { const ne = mkEnemy(mv.id, 0, 3); ne.minion = true; ne.hp = ne.max = Math.round(ne.max * .6); CB.enemies.push(ne); seeEn(mv.id); } { const ti = CB.enemies.indexOf(tgE); CB.target = ti >= 0 && tgE.alive ? ti : CB.enemies.indexOf(e); } layoutEnemies(); float(e.x, e.y - 66, 'invoca', '#c27bff', 24); renderTurns(); } sfx.summon(); }
-    e.turn++; if (e.eweak) e.eweak--; hud();
+    e.turn++; if (e.eweak) e.eweak--; if (e.str > 0 && !e.strNew) e.str--; e.strNew = false; hud();
     await sleep(440);
     if (G.P.hp <= 0) break;
   }
@@ -170,18 +170,20 @@ async function endShot() {
 // Furia: los combates largos tienen reloj. Guardianes desde el turno 15, el resto desde el 25: +10% de daño por turno, acumulativo.
 const furyT = () => CB && CB.kind === 'boss' ? 15 : 25;
 const furyF = () => CB && CB.turn > furyT() ? Math.pow(1.1, CB.turn - furyT()) : 1;
-const atkVal = (mv, e) => Math.max(1, Math.round((mv.v * e.dmgMul * actDmgF() + e.str + (T() >= 2 ? 1 : 0)) * C.enemyDmgMul * (e.eweak ? .75 : 1) * furyF())) + (has('doblefilo') ? 1 : 0);
+// Fuerza: mientras dure, sus ataques hacen un 50% más. En el infinito, además, cada nivel suma un 3% de tu vida máxima a cada golpe.
+const endlessL = () => G && G.act >= C.acts ? G.act - C.acts + 1 : 0;
+const atkVal = (mv, e) => Math.max(1, Math.round(((mv.v * e.dmgMul * actDmgF() + (T() >= 2 ? 1 : 0)) * C.enemyDmgMul + G.P.max * .03 * endlessL()) * (e.str > 0 ? 1.5 : 1) * (e.eweak ? .75 : 1) * furyF())) + (has('doblefilo') ? 1 : 0);
 const addShake = v => { if (OPT.shake) shake = Math.max(shake, v); };
 function dealTo(e, v, useArmor, col = '#fff') {
   if (v !== v) v = 0;
   if (useArmor && e.shell && v > 0) { float(e.x, e.y - 40, 'caparazón', '#ffd257', 24); sfx.clank(); return 0; }
-  if (e.vuln) v = Math.round(v * (1 + vulnF() * e.vuln));
+  if (e.vuln > 0) v = Math.round(v * (1 + vulnF()));
   if (e.frozen && v > 0) v = Math.round(v * 1.25);
   if (has('grilletes') && (e.stunned || e.frozen)) { const x = Math.round(v * RV('grilletes', .5)); v += x; rs('grilletes', x); }
   if (useArmor && e.armor > 0) { const a = Math.min(e.armor, v); v -= a; e.armor -= a; if (a) float(e.x - 34, e.y - 40, `${a} bloq.`, '#7fb2ff', 22); }
   const dealt = Math.min(e.hp, v); e.hp -= dealt; if (CB) { CB.dmgAll = Math.min(Number.MAX_VALUE, (CB.dmgAll || 0) + dealt); if (!useArmor) CB.dmgDot = Math.min(Number.MAX_VALUE, (CB.dmgDot || 0) + dealt); } e.hurt = 1; e.kx = (Math.random() < .5 ? -1 : 1) * Math.min(14, 4 + dealt / 6);
   if (dealt) { float(e.x + ri(-16, 16), e.y - 24, '-' + bigN(dealt), col, Math.min(56, 32 + Math.log10(dealt + 1) * 6)); burst(e.x, e.y, col === '#fff' ? '#e0484f' : col, 10 + Math.min(dealt, 30)); }
-  if (e.d.phase2 && !e.ph2 && e.hp > 0 && e.hp <= e.max * e.d.phase2.at) { e.ph2 = true; e.turn = 0; e.str += e.d.phase2.str || 0; big = {txt: '¡' + e.d.name + ' se enfurece!', life: 1.6}; whiteFlash = .4; addShake(14); float(e.x, e.y - 100, e.d.phase2.text, '#ff9a3c', 22); }
+  if (e.d.phase2 && !e.ph2 && e.hp > 0 && e.hp <= e.max * e.d.phase2.at) { e.ph2 = true; e.turn = 0; if (e.d.phase2.str) { e.str = (e.str || 0) + e.d.phase2.str; e.strNew = true; } big = {txt: '¡' + e.d.name + ' se enfurece!', life: 1.6}; whiteFlash = .4; addShake(14); float(e.x, e.y - 100, e.d.phase2.text, '#ff9a3c', 22); }
   if (e.hp <= 0 && e.alive && CB) {
     const others = CB.enemies.filter(o => o.alive && o !== e && o.hp > 0);
     if (has('mortaja') && e.poison > 0 && others.length) { const o = rnd(others); o.poison += e.poison; rs('mortaja', e.poison); relicPing('mortaja'); float(o.x, o.y - 70, `+${e.poison} veneno`, '#8de05a', 22); }

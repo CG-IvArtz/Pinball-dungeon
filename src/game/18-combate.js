@@ -109,7 +109,7 @@ function launch() {
   coachEvent('launch');
 }
 // La armadura de piezas crece con el daño enemigo del acto, para que defender siga valiendo la pena.
-const defScale = () => G ? Math.min(actDmgF(), 1e300) : 1;
+const defScale = () => !G ? 1 : endlessL() ? Math.min(C.actDmg[C.acts - 1] * Math.pow(C.endlessDmg, endlessL() * .5), 1e300) : Math.min(actDmgF(), 1e300);
 const FEM = new Set(['rata', 'arana', 'sombra', 'quimera', 'reina_arana', 'tortuga', 'tortuga_lava', 'salamandra', 'gargola', 'abominacion']);
 function clog(txt, col, kind) { if (!G) return; G.clog = G.clog || []; G.clog.push({c: G.cnum || 0, t: CB ? CB.turn : 0, s: txt, col: col || '', k: kind || ''}); if (G.clog.length > 900) G.clog.splice(0, G.clog.length - 900); }
 function openLog() {
@@ -155,7 +155,7 @@ function addFrost(e, v) {
   if (e.frost >= need && !e.frozen && !e.stunCD) { e.frozen = true; e.frost = 0; stt('frozen', 1); float(e.x, e.y - 90, '¡congelado!', '#bfe8ff', 26); }
   return v;
 }
-const vulnF = () => has('verdugo') ? RV('verdugo', .15) : .1;
+const vulnF = () => .5 + (has('verdugo') ? RV('verdugo', .25) : 0); // vulnerable: +50% de daño mientras dure
 function addPoison(e, v, spread = true) { if (!e) return 0; if (has('jeringa')) rs('jeringa', RVi('jeringa', 1)); v += (has('jeringa') ? RVi('jeringa', 1) : 0) + (isChar('alquimista') ? 1 : 0); e.poison += v; if (spread && has('nido') && CB && e === tgt()) { const h = Math.floor(v * RV('nido', .5)); if (h) for (const o of CB.enemies) if (o.alive && o !== e) { o.poison += h; rs('nido', h); } } return v; }
 // Cola de activaciones diferidas: montículo ordenado por tiempo (antes se recorría entera cada fotograma).
 const QCAP = 50000;
@@ -241,7 +241,7 @@ function trigger(cell, c, r, set, depth) {
   if (d.stun && e) { const v = ctlAdd(e, 'stun', Math.round(stat(cell, 'stun') / 3.4) + (has('conmocion') ? RVi('conmocion', 3) : 0), cell); if (v) fl(`+${v} aturdimiento`, '#ffd257'); }
   if (d.frost && e) { const v = ctlAdd(e, 'frost', stat(cell, 'frost'), cell); if (v) fl(`+${v} escarcha`, '#7fc8ff'); }
   if (d.frostAll) { const v = stat(cell, 'frostAll'); let n = 0; for (const o of CB.enemies) if (o.alive) n += ctlAdd(o, 'frost', v, cell); if (n) fl(`+${v} escarcha a todos`, '#7fc8ff'); }
-  if (d.vuln && e) { const v = stat(cell, 'vuln'); e.vuln = (e.vuln || 0) + v; stt('vuln', v); fl(`+${v} vulnerable`, '#ff7a7a'); }
+  if (d.vuln && e) { const v = stat(cell, 'vuln'); e.vuln = (e.vuln || 0) + v; stt('vuln', v); fl(`vulnerable +${v}`, '#ff7a7a'); }
   if (d.eweak && e) { const v = stat(cell, 'eweak'); e.eweak = Math.max(e.eweak || 0, v); fl('debilitado', '#c27bff'); }
   if (d.maxhp) { const v = stat(cell, 'maxhp'); G.P.max += v; G.P.hp += v; fl(`+${v} vida máx.`, '#ff8fa8'); }
   if (d.slotUp) { CB.slotB = CB.slotB || G.slots.map(() => 0); const k = ri(0, G.slots.length - 1), v = stat(cell, 'slotUp'); CB.slotB[k] = Math.round((CB.slotB[k] + v) * 100) / 100; slotFlash[k] = 1; fl(`tronera +${fmt(v)}`, '#45d6cf'); }

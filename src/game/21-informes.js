@@ -1,7 +1,7 @@
 // ---------- Datos de partidas (para balancear) ----------
 // Versión del juego: se sube en cada publicación y viaja con cada informe de partida.
-const GAME_VERSION = '0.81';
-const GAME_BUILD = '2026-12-02 · cadenas gigantes: el excedente suma al momento y sin avisos';
+const GAME_VERSION = '0.82';
+const GAME_BUILD = '2026-12-02 · vulnerable y fortalecido como estados de duración; daño del infinito; armadura bajo la vida';
 document.getElementById('tVer').innerHTML = `<span>Versión</span><b>${GAME_VERSION}</b>`;
 let lastReport = null;
 function reportText() {
