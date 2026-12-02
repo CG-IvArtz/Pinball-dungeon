@@ -49,7 +49,7 @@ function renderSide() {
     const cl = G.bag[i];
     h += cl ? `<button class="bi" data-i="${i}" ${prep ? '' : 'disabled'} aria-label="${esc(IT[cl.id].name)}">${itemImg(cl.id, cl.lvl, 40)}</button>` : '<span class="bi empty"></span>';
   }
-  $('#bag').innerHTML = h;
+  $('#bag').innerHTML = h; $('#bag').style.setProperty('--bagn', Math.min(12, Math.max(cap, G.bag.length)));
   $('#bag').classList.toggle('drop', !!hand && prep);
   $('#bagCnt').textContent = `${G.bag.length}/${cap}`;
   $('#bRot').disabled = !prep; $('#bSell').disabled = !prep || !hand;
@@ -81,7 +81,9 @@ $('#bSell').addEventListener('click', () => { if (!hand) return; G.P.gold += sel
 $('#bFight').addEventListener('click', () => { audio(); if (CB && CB.mode === 'aim') toEdit(); else beginFight(); });
 function toEdit() { if (!CB || CB.mode !== 'aim') return; CB.mode = 'prep'; sfx.ui(); renderSide(); }
 
-const pos = e => { const rc = cv.getBoundingClientRect(); return [(e.clientX - rc.left) * W / rc.width, (e.clientY - rc.top) * H / rc.height]; };
+// Coordenadas lógicas según la zona bajo el puntero (escenario o mesa); posB siempre en las de la mesa (arrastrar piezas).
+const pos = e => { const rc = cv.getBoundingClientRect(), px = e.clientX - rc.left, py = e.clientY - rc.top; return px >= LAY.split ? fromScrB(px, py) : fromScrS(px, py); };
+const posB = e => { const rc = cv.getBoundingClientRect(); return fromScrB(e.clientX - rc.left, e.clientY - rc.top); };
 function enemyAt(x, y) { if (!CB) return -1; let best = -1, bd = 1e9; CB.enemies.forEach((e, i) => { if (!e.alive) return; const d = Math.hypot(x - e.x, y - e.y); if (d < 64 * e.s && d < bd) { bd = d; best = i; } }); return best; }
 function canvasTT(e, x, y) {
   if (!CB || drag) return hideTT();
@@ -111,11 +113,11 @@ cv.addEventListener('pointermove', e => {
 window.addEventListener('pointermove', e => {
   if (!drag) return;
   if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 6) drag.moved = true;
-  const [x, y] = pos(e); aimPt = {x, y}; hover = cellAt(x, y);
+  const [x, y] = posB(e); aimPt = {x, y}; hover = cellAt(x, y);
 });
 window.addEventListener('pointerup', e => {
   if (drag && hand && CB && CB.mode === 'prep' && drag.moved) {
-    const [x, y] = pos(e), at = cellAt(x, y), el = document.elementFromPoint(e.clientX, e.clientY), overBag = !!(el && el.closest('#bag'));
+    const [x, y] = posB(e), at = cellAt(x, y), el = document.elementFromPoint(e.clientX, e.clientY), overBag = !!(el && el.closest('#bag'));
     const slot = el && el.closest('#bag .bi:not(.empty)'), tgtBag = slot ? G.bag[+slot.dataset.i] : null;
     if (tgtBag && sameMerge(hand, tgtBag)) { const i = G.bag.indexOf(tgtBag); G.bag[i] = mk(tgtBag.id, tgtBag.lvl + 1); hand = null; jingle(); coachEvent('fused'); renderSide(); drag = null; return; }
     if (at) { if (!placeAt(...at)) returnHand(drag.from); }

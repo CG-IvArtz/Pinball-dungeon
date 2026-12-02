@@ -49,7 +49,7 @@ function openRelicOne(i) {
 let MH = {};
 // Tras ganar un combate, las ventanas se muestran dentro del escenario para seguir viendo la mesa y la mochila.
 function stageMode(on) {
-  const m = $('#modal'), host = on ? $('#cvwrap') : document.body;
+  const m = $('#modal'), host = on ? (LAY.desk ? $('#sceneSlot') : $('#cvwrap')) : document.body;
   if (m.parentElement !== host) host.appendChild(m);
   m.classList.toggle('stage', on);
   document.body.classList.toggle('stagedim', on);

@@ -1,13 +1,51 @@
 // ---------- Combate ----------
 const cv = $('#cv'), ctx = cv.getContext('2d');
 let CS = 1;
+// Disposición: en PC el canvas ocupa toda la pantalla y el escenario y la mesa tienen cada uno su escala (LAY, en px CSS del canvas).
+// En móvil, una sola escala como siempre.
+const LAY = {desk: false, ks: 1, sx: 0, sy: 0, kb: 1, bx: 0, by: 0, split: SW, vx0: 0, vx1: SW, vy0: 0, vy1: H};
+const bbox = () => [WL - 24, CEIL - 24, WR + 24, SLOT_Y + TRON_H + 24]; // caja lógica de la mesa con su marco
+const isMob = () => document.documentElement.classList.contains('mob');
+function layoutCombat() {
+  const cw = $('#sCombat .cwrap'); if (!cw) return;
+  const desk = !isMob(); document.documentElement.classList.toggle('desk', desk);
+  if (!desk) return;
+  document.documentElement.style.setProperty('--hudh', ($('#hud') ? $('#hud').offsetHeight : 0) + 'px');
+  const BBOX = bbox(), ch = cw.clientHeight, st = $('#sCombat .cstrip'), bw0 = BBOX[2] - BBOX[0], bh0 = BBOX[3] - BBOX[1];
+  for (let k = 0; k < 3; k++) { // la altura de la tira depende del ancho de la columna: dos pasadas bastan
+    const hs = st ? st.offsetHeight : 0, kb = Math.max(.6, (ch - hs - 34) / bh0);
+    const bw = Math.round(Math.max(420, Math.min(kb * bw0, innerWidth * .46))) + 28;
+    if (cw.style.getPropertyValue('--bw') === bw + 'px') break;
+    cw.style.setProperty('--bw', bw + 'px');
+  }
+}
+function computeLay() {
+  const r = cv.getBoundingClientRect(); if (!r.width) return;
+  const desk = !isMob() && $('#sceneSlot') && $('#sceneSlot').offsetWidth > 0;
+  LAY.desk = desk;
+  if (!desk) { const k = r.width / W; Object.assign(LAY, {ks: k, sx: 0, sy: 0, kb: k, bx: 0, by: 0, split: SW * k, vx0: 0, vx1: SW, vy0: 0, vy1: H}); return; }
+  const BBOX = bbox(), sr = $('#sceneSlot').getBoundingClientRect(), br = $('#boardSlot').getBoundingClientRect();
+  const kb = Math.min(br.width / (BBOX[2] - BBOX[0]), br.height / (BBOX[3] - BBOX[1]));
+  const bx = br.left - r.left + (br.width - (BBOX[2] - BBOX[0]) * kb) / 2 - BBOX[0] * kb, by = br.top - r.top - BBOX[1] * kb;
+  // escenario: cabe entero (0..SW × 0..H), centrado en horizontal y apoyado abajo para que el suelo quede bajo
+  const ks = Math.min(sr.width / SW, sr.height / H);
+  const sx = sr.left - r.left + (sr.width - SW * ks) / 2, sy = sr.bottom - r.top - H * ks;
+  document.documentElement.style.setProperty('--stl', Math.max(0, sx + (PX + 70) * ks - (sr.left - r.left)) + 'px');
+  document.documentElement.style.setProperty('--uiz', Math.max(.85, Math.min(1.7, ks / 1.45)).toFixed(3));
+  Object.assign(LAY, {ks, sx, sy, kb, bx, by, split: bx + (SW + 8) * kb, vx0: -sx / ks, vx1: (r.width - sx) / ks, vy0: -sy / ks, vy1: (r.height - sy) / ks});
+}
 function fitCanvas() {
   const r = cv.getBoundingClientRect(); if (!r.width) return;
   const w = Math.round(r.width * DPR), h = Math.round(r.height * DPR);
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-  CS = w / W;
+  CS = w / W; computeLay();
 }
-new ResizeObserver(fitCanvas).observe($('#cvwrap'));
+new ResizeObserver(() => { layoutCombat(); fitCanvas(); }).observe($('#cvwrap'));
+addEventListener('resize', () => { layoutCombat(); fitCanvas(); });
+// lógico <-> pantalla (px CSS relativos al canvas)
+const toScr = (x, y) => x >= SW ? [LAY.bx + x * LAY.kb, LAY.by + y * LAY.kb] : [LAY.sx + x * LAY.ks, LAY.sy + y * LAY.ks];
+const fromScrB = (px, py) => [(px - LAY.bx) / LAY.kb, (py - LAY.by) / LAY.kb];
+const fromScrS = (px, py) => [(px - LAY.sx) / LAY.ks, (py - LAY.sy) / LAY.ks];
 const pins = [];
 const offX = r => C.offsetGrid ? (r % 2 === 0 ? HW / 2 : 0) : 0;
 const center = (c, r) => C.offsetGrid ? [HX + HW * (c + .5) + offX(r), HY + HS * r] : [GX + CELL * (c + .5), GY + CELL * (r + .5)];

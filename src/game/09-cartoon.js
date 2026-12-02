@@ -81,12 +81,12 @@ let cbgKey = '', cbgT = [];
 function syncCombatBg() {
   const el = $('#cbg'), a = artNow();
   if (!a) { if (!el.hidden) { el.hidden = true; document.body.classList.remove('artbg'); cbgKey = ''; } return; }
-  const r = $('#cv').getBoundingClientRect(), k = r.width / W, vw = innerWidth, vh = innerHeight;
-  const ax = r.left + (SW / 2 + 30) * k, ay = r.top + (GROUND - 34) * k; // el arranque del suelo queda por encima de los pies: sombras enteras sobre las losas
+  const r = $('#cv').getBoundingClientRect(), k = LAY.ks, vw = innerWidth, vh = innerHeight;
+  const ax = r.left + LAY.sx + (SW / 2 + 30) * k, ay = r.top + LAY.sy + (GROUND - 34) * k; // el arranque del suelo queda por encima de los pies: sombras enteras sobre las losas
   // cubre arriba y a los lados; por debajo, el suelo se prolonga con su color
   const sc = Math.max(.35 * k, ax / a.ax, (vw - ax) / (a.w - a.ax), ay / a.hy);
   const ox = ax - a.ax * sc, oy = ay - a.hy * sc, key = [a.full, sc.toFixed(3), ox | 0, oy | 0].join();
-  cbgT = a.torches.map(([x, y]) => [(ox + x * sc - r.left) / k, (oy + y * sc - r.top) / k, sc / k]);
+  cbgT = a.torches.map(([x, y]) => [(ox + x * sc - r.left - LAY.sx) / k, (oy + y * sc - r.top - LAY.sy) / k, sc / k]);
   if (key === cbgKey) return; cbgKey = key;
   el.hidden = false; document.body.classList.add('artbg');
   el.style.backgroundImage = `linear-gradient(180deg, transparent ${oy + a.h * sc - 80}px, ${a.floor} ${oy + a.h * sc}px), url(${a.full})`; el.style.backgroundColor = a.floor; el.style.backgroundSize = `100% 100%, ${a.w * sc}px ${a.h * sc}px`; el.style.backgroundPosition = `0 0, ${ox}px ${oy}px`;
@@ -99,11 +99,12 @@ function toonScene(g, th, boss, t) {
     g.restore();
     return;
   }
-  toonWall(g, -20, -20, SW + 40, GROUND + 22, th);
-  const vg = g.createRadialGradient(SW / 2, GROUND * .55, 60, SW / 2, GROUND * .55, SW * .8); vg.addColorStop(0, '#0000'); vg.addColorStop(1, '#0007'); g.fillStyle = vg; g.fillRect(-20, -20, SW + 40, GROUND + 22);
+  const X0 = Math.min(-20, LAY.vx0 - 4), X1 = Math.max(SW + 20, LAY.vx1 + 4), Y0 = Math.min(-20, LAY.vy0 - 4), Y1 = Math.max(H + 20, LAY.vy1 + 4);
+  toonWall(g, X0, Y0, X1 - X0, GROUND + 22 - Y0, th);
+  const vg = g.createRadialGradient(SW / 2, GROUND * .55, 60, SW / 2, GROUND * .55, SW * .8); vg.addColorStop(0, '#0000'); vg.addColorStop(1, '#0007'); g.fillStyle = vg; g.fillRect(X0, Y0, X1 - X0, GROUND + 22 - Y0);
   toonBanner(g, SW / 2 + 30, -4, 92, 150, boss ? '#a02838' : (th.banner || '#7a3a5a'), boss ? 'skull' : 'bat');
   toonTorch(g, 44, 150, th.torch, t); toonTorch(g, SW - 40, 150, th.torch, t);
-  toonFloor(g, -20, GROUND, SW + 40, H - GROUND + 20, th);
+  toonFloor(g, X0, GROUND, X1 - X0, Y1 - GROUND, th);
   toonBarrel(g, 6, GROUND + 6, 1); toonSkull(g, 40, GROUND + 4, .9);
   toonTuft(g, 64, GROUND + 4, .9, th.grass || '#5a8a4a'); toonTuft(g, SW - 18, GROUND + 6, 1.1, th.grass || '#5a8a4a'); toonTuft(g, SW / 2 - 40, GROUND + 3, .7, th.grass || '#5a8a4a');
 }

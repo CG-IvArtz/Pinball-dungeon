@@ -145,10 +145,13 @@ function drawMonster(g, e, show, t) {
 }
 function draw() {
   const g = ctx, th = DATA.acts[AI()].theme;
-  g.setTransform(CS, 0, 0, CS, 0, 0);
-  g.clearRect(0, 0, W, H);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.clearRect(0, 0, cv.width, cv.height);
   g.save();
-  if (shake) g.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake);
+  const shx = shake ? (Math.random() - .5) * shake * LAY.ks : 0, shy = shake ? (Math.random() - .5) * shake * LAY.ks : 0;
+  const toS = () => g.setTransform(DPR * LAY.ks, 0, 0, DPR * LAY.ks, DPR * (LAY.sx + shx), DPR * (LAY.sy + shy));
+  const toB = () => g.setTransform(DPR * LAY.kb, 0, 0, DPR * LAY.kb, DPR * (LAY.bx + shx), DPR * (LAY.by + shy));
+  toS();
   // Escenario (izquierda)
   let gr; toonScene(g, th, CB.kind === 'boss', time);
   for (const m of motes) { const x = m.x * SW / W; g.fillStyle = `rgba(255,240,220,${.04 + m.a * .06})`; g.fillRect(x, m.y * H / 740, 2, 2); }
@@ -190,8 +193,9 @@ function draw() {
     txt(lethal ? `${bigN(tot)}  ¡LETAL!` : bigN(tot), SW / 2, 484, lethal ? '#ffd257' : '#fff', 38);
   } else if (CB.mode !== 'won') txt(CB.mode === 'prep' ? (CB.started ? 'Reorganiza y vuelve a tirar' : 'Prepara tu mesa') : 'Apunta y lanza', SW / 2, 470, '#a8968a', 26);
   // Mesa (derecha)
-  if (!artNow()) { toonWall(g, SW, -20, W - SW + 20, H + 40, th, 99); g.fillStyle = '#0005'; g.fillRect(SW, -20, W - SW + 20, H + 40); }
-  if (document.body.classList.contains('stagedim')) { g.save(); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(6,2,8,.72)'; g.fillRect(-40, -40, W + 80, H + 80); g.restore(); }
+  if (document.body.classList.contains('stagedim')) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(6,2,8,.72)'; g.fillRect(0, 0, cv.width, cv.height); g.restore(); }
+  toB();
+  if (!artNow() && !LAY.desk) { toonWall(g, SW, -20, W - SW + 20, H + 40, th, 99); g.fillStyle = '#0005'; g.fillRect(SW, -20, W - SW + 20, H + 40); }
   if (bart('frame') && bart('bg')) {
     g.drawImage(bart('bg'), WL - 4, CEIL - 4, WR - WL + 8, SLOT_Y + TRON_H - CEIL + 8);
     g.fillStyle = '#0000002a'; g.fillRect(WL, SLOT_Y - 4, WR - WL, TRON_H + 4);
@@ -201,7 +205,7 @@ function draw() {
     gr = g.createLinearGradient(0, CEIL, 0, SLOT_Y + TRON_H); gr.addColorStop(0, th.board[0]); gr.addColorStop(1, th.board[1]);
     g.fillStyle = gr; g.fillRect(WL, CEIL, WR - WL, SLOT_Y + TRON_H - CEIL);
   }
-  if (!artNow()) { g.fillStyle = INK; g.fillRect(SW, -20, 5, H + 40); }
+  if (!artNow() && !LAY.desk) { g.fillStyle = INK; g.fillRect(SW, -20, 5, H + 40); }
   if (CB.mode === 'prep') {
     g.strokeStyle = '#ffffff12'; g.lineWidth = 1;
     if (C.offsetGrid) { for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const [x, y] = center(c, r); hexPath(g, x, y, HR); g.stroke(); } }
@@ -246,8 +250,14 @@ function draw() {
     b.trail.forEach(([x, y], i) => { g.fillStyle = `rgba(69,214,207,${i / 22})`; g.beginPath(); g.arc(x, y, BR * i / 10, 0, 7); g.fill(); });
     g.drawImage(glowSprite('#45d6cf'), b.x - BR * 3, b.y - BR * 3, BR * 6, BR * 6); g.fillStyle = '#fffbea'; g.beginPath(); g.arc(b.x, b.y, BR, 0, 7); g.fill();
   }
-  for (const p of parts) { g.globalAlpha = Math.min(1, p.life * 2); g.fillStyle = p.col; g.fillRect(p.x - p.sz / 2, p.y - p.sz / 2, p.sz, p.sz); }
-  g.globalAlpha = 1;
+  // efectos: cada uno con la escala de su zona (mesa a la derecha de SW, escenario a la izquierda)
+  for (const zb of [true, false]) {
+    if (!zb) toS();
+    for (const p of parts) { if ((p.x >= SW) !== zb) continue; g.globalAlpha = Math.min(1, p.life * 2); g.fillStyle = p.col; g.fillRect(p.x - p.sz / 2, p.y - p.sz / 2, p.sz, p.sz); }
+    g.globalAlpha = 1;
+    for (const f of floats) { if ((f.x >= SW) !== zb) continue; g.globalAlpha = Math.min(1, f.life * 2); txt(f.txt, f.x, f.y, f.col, Math.round(f.size * f.s)); }
+    g.globalAlpha = 1;
+  }
   for (const s of strikes) {
     const p = Math.min(1, s.t / s.dur), e = p * p, x = s.x0 + (s.x1 - s.x0) * e, y = s.y0 + (s.y1 - s.y0) * e - Math.sin(p * Math.PI) * 70;
     g.shadowColor = s.col; g.shadowBlur = 24; g.fillStyle = s.col; g.beginPath(); g.arc(x, y, s.sz * (1 - p * .3), 0, 7); g.fill(); g.shadowBlur = 0;
@@ -255,14 +265,12 @@ function draw() {
     g.globalAlpha = 1;
   }
   for (const s of slashes) { g.strokeStyle = `rgba(255,90,90,${s.life * 3})`; g.lineWidth = 5; g.beginPath(); g.moveTo(s.x - 30, s.y - 20); g.lineTo(s.x + 30, s.y + 20); g.stroke(); }
-  for (const f of floats) { g.globalAlpha = Math.min(1, f.life * 2); txt(f.txt, f.x, f.y, f.col, Math.round(f.size * f.s)); }
-  g.globalAlpha = 1;
   if (big) { const a = Math.min(1, big.life * 2), sc = 1 + Math.max(0, big.life - 1.2) * 2; g.globalAlpha = a; g.save(); g.translate(SW / 2, 70); g.scale(sc, sc); txt(big.txt, 0, 0, '#ffd257', 60); g.restore(); g.globalAlpha = 1; }
   g.restore();
-  const vg = g.createRadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, W * .62); vg.addColorStop(0, '#0000'); vg.addColorStop(1, '#0006');
-  if (!artNow()) { g.fillStyle = vg; g.fillRect(0, 0, W, H); }
-  if (redFlash) { g.fillStyle = `rgba(200,20,40,${redFlash * .5})`; g.fillRect(0, 0, W, H); }
-  if (whiteFlash) { g.fillStyle = `rgba(255,255,255,${whiteFlash * .5})`; g.fillRect(0, 0, W, H); }
+  g.setTransform(1, 0, 0, 1, 0, 0); const cw = cv.width, chh = cv.height;
+  if (!artNow()) { const vg = g.createRadialGradient(cw / 2, chh / 2, chh * .45, cw / 2, chh / 2, Math.max(cw, chh) * .62); vg.addColorStop(0, '#0000'); vg.addColorStop(1, '#0006'); g.fillStyle = vg; g.fillRect(0, 0, cw, chh); }
+  if (redFlash) { g.fillStyle = `rgba(200,20,40,${redFlash * .5})`; g.fillRect(0, 0, cw, chh); }
+  if (whiteFlash) { g.fillStyle = `rgba(255,255,255,${whiteFlash * .5})`; g.fillRect(0, 0, cw, chh); }
 }
 function drawBossBar(g, e, hit) {
   const x0 = 40, x1 = SW - 40, w = x1 - x0, y = 40, h = 22;

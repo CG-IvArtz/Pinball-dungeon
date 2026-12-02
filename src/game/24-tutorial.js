@@ -30,7 +30,7 @@ const TIPS = {
 };
 
 let coachStep = null, coachTip = null;
-function canvasRect(x, y, w, h) { const r = cv.getBoundingClientRect(), s = r.width / W; return {left: r.left + x * s, top: r.top + y * s, width: w * s, height: h * s}; }
+function canvasRect(x, y, w, h) { const r = cv.getBoundingClientRect(), s = x >= SW ? LAY.kb : LAY.ks, [px, py] = toScr(x, y); return {left: r.left + px, top: r.top + py, width: w * s, height: h * s}; }
 const tutOn = () => G && G.tut >= 0 && G.tut < TUT.length;
 
 function coachEvent(ev, arg) {

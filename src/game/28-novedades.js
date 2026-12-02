@@ -1,6 +1,9 @@
 // ---------- Novedades (changelog) ----------
 // La primera entrada es siempre la versión actual (GAME_VERSION). Añade una nueva arriba en cada versión.
 const CHANGELOG = [
+  {v: '0.88', date: '2 dic 2026', sec: [
+    ['Interfaz', ['Combate rediseñado para pantalla completa: el escenario ocupa todo el lado izquierdo con el suelo más abajo, la mesa va a la derecha a toda altura con la mochila y los controles debajo', 'La ventana de recompensas escala con la pantalla y ya no tapa a tu personaje']],
+  ]},
   {v: '0.87', date: '2 dic 2026', sec: [
     ['Interfaz', ['La ventana de recompensas aparece en el escenario y oscurece todo salvo la mesa, la mochila, los controles y la barra superior']],
   ]},
