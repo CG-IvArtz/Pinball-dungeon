@@ -1,7 +1,7 @@
 // ---------- Datos de partidas (para balancear) ----------
 // Versión del juego: se sube en cada publicación y viaja con cada informe de partida.
-const GAME_VERSION = '0.85';
-const GAME_BUILD = '2026-12-02 · ventanas tras el combate a pantalla completa';
+const GAME_VERSION = '0.86';
+const GAME_BUILD = '2026-12-02 · recompensas estilo billete (Megabonk)';
 document.getElementById('tVer').innerHTML = `<span>Versión</span><b>${GAME_VERSION}</b>`;
 let lastReport = null;
 function reportText() {

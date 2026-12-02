@@ -214,6 +214,7 @@ function openReward(base, interest, extra) {
   const kind = CB.kind, boost = kind === 'elite' ? 4 : kind === 'boss' ? 8 : 0;
   let ids = rollItems(3, boost);
   if (G.tut >= 0 && G.stats.fights === 1) ids[0] = 'escudo';
+  const NEW = new Set(ids.filter(id => !META.seen.includes(id))); // nunca vistas en ninguna partida
   const choices = ids.map(id => mk(id, Math.random() < lvl2Chance(IT[id].rarity, kind) ? 2 : 1));
   const relic = null;
   const after = () => {
@@ -240,29 +241,36 @@ function openReward(base, interest, extra) {
   };
   const hyCls = c => IT[c.id].rarity === 'legendary' ? ' hype-leg' : '';
   // Cambiar: nuevas opciones. Bloquear: esa pieza no vuelve a salir en la partida y se sustituye por otra.
-  const fresh = (n, avoid) => { let ids = []; for (let k = 0; k < 6 && ids.length < n; k++) ids = [...new Set([...ids, ...rollItems(n + 2, boost).filter(id => !avoid.includes(id))])].slice(0, n); return ids.map(id => mk(id, Math.random() < lvl2Chance(IT[id].rarity, kind) ? 2 : 1)); };
+  const fresh = (n, avoid) => { let ids = []; for (let k = 0; k < 6 && ids.length < n; k++) ids = [...new Set([...ids, ...rollItems(n + 2, boost).filter(id => !avoid.includes(id))])].slice(0, n); ids.forEach(id => { if (!META.seen.includes(id)) NEW.add(id); }); return ids.map(id => mk(id, Math.random() < lvl2Chance(IT[id].rarity, kind) ? 2 : 1)); };
   let banMode = false;
   const RAR = {common: 'Común', rare: 'Rara', epic: 'Épica', legendary: 'Legendaria', evo: 'Evolución', starter: 'Inicial', curse: 'Maldita'};
-  const card = (c, i) => { const d = IT[c.id]; return `<button class="rw-card${hyCls(c)}" style="--rc:${RCOL[d.rarity]}" data-m="pick" data-i="${i}"><span class="rw-rar">${RAR[d.rarity] || ''}${c.lvl > 1 ? ` · nivel ${c.lvl}` : ''}</span>${itemImg(c.id, c.lvl, 64)}<b>${esc(d.name)}</b><ul>${describe(c).map(x => `<li>${rich(x)}</li>`).join('')}</ul></button>`; };
-  const RR = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 21v-5h-5"/></svg>';
-  const LK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-  const render = () => modal(`<div class="frame rw">
-    <div class="rw-head"><h2>Victoria</h2><span class="rw-gold">+${base} oro${interest ? ` · +${interest} interés` : ''}${extra ? ` · +${extra}` : ''}</span></div>
+  const RR = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 21v-5h-5"/></svg>';
+  const LK = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  const SK = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h12"/><path d="M12 6l6 6-6 6"/></svg>';
+  // Diseño «billetes»: filas anchas con franja de rareza, icono que sobresale y acciones redondas a la derecha (estilo Megabonk).
+  const tk = (c, i) => { const d = IT[c.id]; return `<button class="rwb-tk${hyCls(c)}" style="--rc:${RCOL[d.rarity]}" data-m="pick" data-i="${i}"><span class="rwb-ic">${itemImg(c.id, c.lvl, 60)}</span><span class="rwb-tx"><b>${esc(d.name)}</b><small>${RAR[d.rarity] || ''}${c.lvl > 1 ? ` · nivel ${c.lvl}` : ''}</small></span>${NEW.has(c.id) ? '<span class="rwb-new">Nueva</span>' : ''}</button>`; };
+  const act = (m, icon, label, n, on, tt, extra = '') => `<button class="rwb-act${extra}" data-m="${m}" ${on ? '' : 'disabled'} title="${tt}">${icon}${n != null ? `<i>${n}</i>` : ''}<span>${label}</span></button>`;
+  const render = () => { modal(`<div class="frame rw">
+    <div class="rw-head"><h2>¡Victoria!</h2><span class="rw-gold">+${base} oro${interest ? ` · +${interest} interés` : ''}${extra ? ` · +${extra}` : ''}</span></div>
     <p class="rw-hint${banMode ? ' ban' : ''}">${banMode ? 'Elige la pieza que no quieres volver a ver en esta partida' : 'Elige una pieza para tu mochila'}</p>
-    <div class="rw-cards${banMode ? ' banmode' : ''}">${choices.map(card).join('')}</div>
-    <div class="rw-bar">
-      <button class="btn rw-act" data-m="reroll" ${G.rerolls > 0 && !banMode ? '' : 'disabled'} title="${G.rerolls > 0 ? 'Saca tres piezas nuevas' : 'Sin cambios: consigue más en el campamento'}">${RR}Cambiar<i>${G.rerolls}</i></button>
-      <button class="btn rw-act${banMode ? ' red' : ''}" data-m="ban" ${G.locks > 0 || banMode ? '' : 'disabled'} title="${G.locks > 0 ? 'Esa pieza no volverá a salir en la partida' : 'Sin bloqueos: consigue más en el campamento'}">${LK}${banMode ? 'Cancelar' : `Bloquear<i>${G.locks}</i>`}</button>
-      <button class="btn rw-skip" data-m="skip" ${banMode ? 'disabled' : ''}>Saltar · +5 oro</button>
-    </div></div>`, {
+    <div class="rwb-body"><div class="rwb-list${banMode ? ' banmode' : ''}">${choices.map(tk).join('')}</div>
+    <div class="rwb-acts">
+      ${act('reroll', RR, 'Cambiar', G.rerolls, G.rerolls > 0 && !banMode, G.rerolls > 0 ? 'Saca tres piezas nuevas' : 'Sin cambios: consigue más en el campamento')}
+      ${act('ban', LK, banMode ? 'Cancelar' : 'Bloquear', banMode ? null : G.locks, G.locks > 0 || banMode, G.locks > 0 ? 'Esa pieza no volverá a salir en la partida' : 'Sin bloqueos: consigue más en el campamento', banMode ? ' on' : '')}
+      ${act('skip', SK, 'Saltar', null, !banMode, 'Saltar · +5 oro')}
+    </div></div></div>`, {
     pick(i) {
+      hideTT();
       if (banMode) { const id = choices[i].id; G.ban.push(id); G.locks--; banMode = false; const nw = fresh(1, choices.map(c => c.id)); if (nw[0]) choices[i] = nw[0]; else choices.splice(i, 1); toast(`${IT[id].name} bloqueada en esta partida`); saveRun(); return render(); }
       addBag(choices[i]); sfx.pickup(); coachEvent('pick'); after();
     },
     skip() { G.P.gold += 5; coachEvent('pick'); after(); },
     reroll() { if (G.rerolls <= 0) return; G.rerolls--; choices.splice(0, choices.length, ...fresh(3, [])); sfx.ui(); saveRun(); render(); },
-    ban() { banMode = !banMode; render(); },
+    ban() { banMode = !banMode; hideTT(); render(); },
   });
+  // La descripción completa solo al pasar el ratón
+  document.querySelectorAll('#mbox .rwb-tk').forEach(el => { const c = choices[+el.dataset.i]; if (!c) return; const sh = e => showTT(itemTT(c), e.clientX, e.clientY); el.onpointerenter = sh; el.onpointermove = sh; el.onpointerleave = hideTT; });
+  };
   render();
   { const r = choices.map(c => IT[c.id].rarity); if (r.includes('legendary')) stt('legSeen', 1); else if (r.includes('epic')) stt('epicSeen', 1); }
   coachEvent('reward');
