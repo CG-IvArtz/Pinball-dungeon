@@ -30,6 +30,7 @@ function update(dt) {
   }
   for (const p of parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 320 * dt; p.vx *= .98; p.life -= dt; }
   parts = parts.filter(p => p.life > 0);
+  floatBudget = 4;
   for (const f of floats) { f.y -= 34 * dt; f.life -= dt * .8; f.s = Math.max(1, f.s - dt * 5); }
   floats = floats.filter(f => f.life > 0);
   for (const b of beams) b.life -= dt; beams = beams.filter(b => b.life > 0);
@@ -56,6 +57,20 @@ const EN_ART = {rata: {h: 104}, murcielago: {h: 100, fly: 1}, limo: {h: 98}, esq
   espectro: {h: 126, fly: 1}, vigia: {h: 88, fly: 1}, heraldo: {h: 140}, abominacion: {h: 122}, caballero_negro: {h: 142}, rey_vacio: {h: 204},
   erizo: {h: 86}, tortuga: {h: 92}, reina_arana: {h: 122}, sanguijuela_e: {h: 112}, tortuga_lava: {h: 98}, espinoso: {h: 162}};
 for (const id in EN_ART) { const im = new Image(); im.onload = () => { for (const k in imgCache) if (k.includes(id) || k.startsWith('boss')) delete imgCache[k]; }; im.src = `assets/en/${id}.webp`; EN_ART[id].img = im; }
+// Variantes horneadas de cada sprite: destello al recibir golpe y halo naranja de élite con afijo.
+function artVariant(a, kind) {
+  const key = '_' + kind; if (a[key]) return a[key];
+  const im = a.img, pad = kind === 'glow' ? 24 : 0, c = document.createElement('canvas');
+  c.width = im.naturalWidth + pad * 2; c.height = im.naturalHeight + pad * 2; const x = c.getContext('2d');
+  if (kind === 'glow') { x.shadowColor = '#ff9a3c'; x.shadowBlur = 22; x.drawImage(im, pad, pad); x.shadowBlur = 0; }
+  else { x.drawImage(im, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(255,248,235,.72)'; x.fillRect(0, 0, c.width, c.height); }
+  a[key] = {c, pad}; return a[key];
+}
+function drawArt(g, a, e, x, y, w, h) {
+  const v = e.hurt > .5 ? artVariant(a, 'hurt') : e.affix ? artVariant(a, 'glow') : null;
+  if (!v) return g.drawImage(a.img, x, y, w, h);
+  const k = w / a.img.naturalWidth, p = v.pad * k; g.drawImage(v.c, x - p, y - p, w + p * 2, h + p * 2);
+}
 const enArt = id => { const a = EN_ART[id]; return a && a.img.complete && a.img.naturalWidth ? a : null; };
 // Escala de un sprite pintado en combate: cabe en su hueco y no depende del número de enemigos salvo para no solaparse
 function artScale(e) {
@@ -72,10 +87,8 @@ function drawMonster(g, e, show, t) {
       g.save(); if (!e.alive) g.globalAlpha = 1 - e.dead; else if (!show) g.globalAlpha = .55;
       g.fillStyle = a.fly ? '#0005' : '#0008'; g.beginPath(); g.ellipse(x, gy, w * sA * (a.fly ? .3 : .38) * k, 7 * sA * k, 0, 0, 7); g.fill();
       g.translate(x, gy + fy * sA); g.scale(sA * k * br, sA * k / br);
-      if (e.affix) { g.shadowColor = '#ff9a3c'; g.shadowBlur = 20; }
-      if (e.hurt > .5) g.filter = 'brightness(2.4) saturate(.3)';
-      g.drawImage(a.img, -w / 2, -a.h, w, a.h);
-      g.filter = 'none'; g.restore(); return;
+      drawArt(g, a, e, -w / 2, -a.h, w, a.h);
+      g.restore(); return;
     } }
   g.save();
   g.translate(e.x + (e.kx || 0) - Math.sin(Math.min(1, e.lunge) * Math.PI) * 40, e.y + Math.sin(t * 2 + e.x) * 3);
@@ -88,9 +101,8 @@ function drawMonster(g, e, show, t) {
   const art = enArt(d.id);
   if (art) {
     const h = art.h, w = h * art.img.naturalWidth / art.img.naturalHeight, fy = art.fly ? -14 + Math.sin(t * 5 + e.x) * 5 : 0;
-    if (e.hurt > .5) g.filter = 'brightness(2.4) saturate(.3)';
-    g.drawImage(art.img, -w / 2, 54 - h + fy, w, h);
-    g.filter = 'none'; g.shadowBlur = 0; g.restore(); return;
+    g.shadowBlur = 0; drawArt(g, art, e, -w / 2, 54 - h + fy, w, h);
+    g.restore(); return;
   }
   if (ex.includes('dragonwings')) { for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(sx * 28, -10); g.lineTo(sx * 92, -48 + Math.sin(t * 3) * 6); g.quadraticCurveTo(sx * 90, -10, sx * 78, 10); g.quadraticCurveTo(sx * 68, 0, sx * 58, 0); g.closePath(); g.fillStyle = '#7a2a34'; g.fill(); ol(g, 4); } }
   if (ex.includes('batwings')) { for (const sx of [-1, 1]) { const fw = Math.sin(t * 9) * 12; g.beginPath(); g.moveTo(sx * 30, -12); g.quadraticCurveTo(sx * 60, -36 + fw, sx * 92, -30 + fw); g.quadraticCurveTo(sx * 86, -8, sx * 88, 10); g.quadraticCurveTo(sx * 76, 0, sx * 70, 12); g.quadraticCurveTo(sx * 58, 0, sx * 50, 12); g.quadraticCurveTo(sx * 40, 4, sx * 30, 10); g.closePath(); g.fillStyle = '#4a2e6a'; g.fill(); ol(g, 4); g.strokeStyle = '#2a1640'; g.lineWidth = 2; g.beginPath(); g.moveTo(sx * 32, -8); g.lineTo(sx * 70, 10); g.moveTo(sx * 34, -10); g.lineTo(sx * 88, -26 + fw); g.stroke(); } }
@@ -229,7 +241,7 @@ function draw() {
   }
   for (const b of CB.balls) {
     b.trail.forEach(([x, y], i) => { g.fillStyle = `rgba(69,214,207,${i / 22})`; g.beginPath(); g.arc(x, y, BR * i / 10, 0, 7); g.fill(); });
-    g.shadowColor = '#45d6cf'; g.shadowBlur = 16; g.fillStyle = '#fffbea'; g.beginPath(); g.arc(b.x, b.y, BR, 0, 7); g.fill(); g.shadowBlur = 0;
+    g.drawImage(glowSprite('#45d6cf'), b.x - BR * 3, b.y - BR * 3, BR * 6, BR * 6); g.fillStyle = '#fffbea'; g.beginPath(); g.arc(b.x, b.y, BR, 0, 7); g.fill();
   }
   for (const p of parts) { g.globalAlpha = Math.min(1, p.life * 2); g.fillStyle = p.col; g.fillRect(p.x - p.sz / 2, p.y - p.sz / 2, p.sz, p.sz); }
   g.globalAlpha = 1;

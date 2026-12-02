@@ -77,8 +77,8 @@ function drawItem(g, cl, x, y, s = 1) {
   if (cl.disabled) g.globalAlpha *= .28;
   if (cl.webNow && cl.disabled) { g.save(); g.globalAlpha = .9; g.strokeStyle = '#d8d8e0'; g.lineWidth = 1.2; for (let k = 0; k < 4; k++) { const a = k * Math.PI / 4; g.beginPath(); g.moveTo(Math.cos(a) * IR * 1.2, Math.sin(a) * IR * 1.2); g.lineTo(-Math.cos(a) * IR * 1.2, -Math.sin(a) * IR * 1.2); g.stroke(); } g.beginPath(); g.arc(0, 0, IR * .6, 0, 7); g.stroke(); g.restore(); }
   g.fillStyle = '#0009'; g.beginPath(); g.ellipse(2, 4, r, r * .92, 0, 0, 7); g.fill();
-  if (cl.flash > 0) { g.shadowColor = d.color; g.shadowBlur = 24 * cl.flash; }
-  else if (d.rarity === 'evo') { g.shadowColor = '#ffb347'; g.shadowBlur = 8 + Math.sin(time * 4) * 4; }
+  if (cl.flash > 0) { const a0 = g.globalAlpha; g.globalAlpha = a0 * Math.min(1, cl.flash); const R = r * (1.5 + cl.flash * .6); g.drawImage(glowSprite(d.color), -R, -R, R * 2, R * 2); g.globalAlpha = a0; }
+  else if (d.rarity === 'evo') { const a0 = g.globalAlpha; g.globalAlpha = a0 * (.55 + Math.sin(time * 4) * .2); const R = r * 1.55; g.drawImage(glowSprite('#ffb347'), -R, -R, R * 2, R * 2); g.globalAlpha = a0; }
   const gr = g.createRadialGradient(-r * .35, -r * .4, r * .1, 0, 0, r);
   gr.addColorStop(0, '#ffffff55'); gr.addColorStop(.38, d.color); gr.addColorStop(1, '#0e070c');
   g.fillStyle = gr; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.shadowBlur = 0; g.beginPath(); g.arc(0, 0, r + 1.8, 0, 7); g.lineWidth = 3; g.strokeStyle = INK; g.stroke(); g.beginPath(); g.arc(0, 0, r, 0, 7);
@@ -98,6 +98,14 @@ function drawItem(g, cl, x, y, s = 1) {
 }
 // Imágenes nítidas: se generan a la resolución real de pantalla
 const imgCache = {};
+// Halos precalculados: shadowBlur es carísimo cuando muchas piezas brillan a la vez.
+const GLOW = {};
+function glowSprite(col) {
+  if (GLOW[col]) return GLOW[col];
+  const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
+  const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, hexA(col, .9)); gr.addColorStop(.45, hexA(col, .45)); gr.addColorStop(1, hexA(col, 0));
+  x.fillStyle = gr; x.fillRect(0, 0, 64, 64); return GLOW[col] = c;
+}
 function canvasURL(key, px, fn) {
   const k = key + '@' + px + 'x' + DPR; if (imgCache[k]) return imgCache[k];
   const c = document.createElement('canvas'); c.width = c.height = Math.round(px * DPR);

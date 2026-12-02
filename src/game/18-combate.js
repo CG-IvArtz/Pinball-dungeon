@@ -13,6 +13,7 @@ const offX = r => C.offsetGrid ? (r % 2 === 0 ? HW / 2 : 0) : 0;
 const center = (c, r) => C.offsetGrid ? [HX + HW * (c + .5) + offX(r), HY + HS * r] : [GX + CELL * (c + .5), GY + CELL * (r + .5)];
 if (C.offsetGrid) { for (let r = 0; r < ROWS; r++) for (let i = 0; i <= COLS; i++) pins.push([HX + i * HW + offX(r), HY + HS * r - HR / 2]); }
 else for (let i = 0; i <= COLS; i++) for (let j = 1; j <= ROWS; j++) pins.push([GX + i * CELL, GY + j * CELL]);
+const PIN_ROWS = Array.from({length: ROWS}, (_, r) => C.offsetGrid ? pins.slice(r * (COLS + 1), (r + 1) * (COLS + 1)) : []);
 const hexPath = (g, x, y, rr) => { g.beginPath(); for (let k = 0; k < 6; k++) { const a = Math.PI / 6 + k * Math.PI / 3; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.closePath(); };
 const cellAt = (x, y) => {
   if (C.offsetGrid) { let best = null, bd = HR * HR; for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const [cx, cy] = center(c, r), d2 = (x - cx) ** 2 + (y - cy) ** 2; if (d2 < bd) { bd = d2; best = [c, r]; } } return best; }
@@ -279,8 +280,11 @@ function stepBall(b, h) {
   if (b.x < WL + BR) { b.x = WL + BR; b.vx = Math.abs(b.vx) * .85; }
   if (b.x > WR - BR) { b.x = WR - BR; b.vx = -Math.abs(b.vx) * .85; }
   if (b.y < CEIL + BR) { b.y = CEIL + BR; b.vy = Math.abs(b.vy) * .8; }
-  for (const [px, py] of pins) if (collide(b, px, py, PINR, .62, 0) && Math.random() < .25) sfx.peg();
-  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+  // Solo se comprueban las filas cercanas a la bola (los pivotes y piezas de una fila comparten altura).
+  const rr = C.offsetGrid ? Math.round((b.y - HY) / HS) : -1, r0 = C.offsetGrid ? Math.max(0, rr - 1) : 0, r1 = C.offsetGrid ? Math.min(ROWS - 1, rr + 1) : ROWS - 1;
+  if (C.offsetGrid) { for (let r = r0; r <= r1; r++) for (const [px, py] of PIN_ROWS[r]) if (collide(b, px, py, PINR, .62, 0) && Math.random() < .25) sfx.peg(); }
+  else for (const [px, py] of pins) if (collide(b, px, py, PINR, .62, 0) && Math.random() < .25) sfx.peg();
+  for (let r = r0; r <= r1; r++) for (let c = 0; c < COLS; c++) {
     const cl = G.board[r][c];
     if (!cl || cl.disabled) continue;
     const [cx, cy] = center(c, r), d = IT[cl.id];

@@ -18,7 +18,7 @@
   "speedK": 0.15,
   "speedPow": 1.6,
   "speedMax": 16,
-  "maxParticles": 1500,
+  "maxParticles": 700,
   "maxFloats": 140,
   "actHp": [
    1,
