@@ -76,19 +76,21 @@ function drawItem(g, cl, x, y, s = 1) {
   const sq = cl.sq || 0; g.scale(1 + sq * .22, 1 - sq * .18);
   if (cl.disabled) g.globalAlpha *= .28;
   if (cl.webNow && cl.disabled) { g.save(); g.globalAlpha = .9; g.strokeStyle = '#d8d8e0'; g.lineWidth = 1.2; for (let k = 0; k < 4; k++) { const a = k * Math.PI / 4; g.beginPath(); g.moveTo(Math.cos(a) * IR * 1.2, Math.sin(a) * IR * 1.2); g.lineTo(-Math.cos(a) * IR * 1.2, -Math.sin(a) * IR * 1.2); g.stroke(); } g.beginPath(); g.arc(0, 0, IR * .6, 0, 7); g.stroke(); g.restore(); }
-  g.fillStyle = '#0009'; g.beginPath(); g.ellipse(2, 4, r, r * .92, 0, 0, 7); g.fill();
+  // Piezas de un uso por combate: cuerpo hexagonal en vez de circular.
+  const hexB = !!d.perCombat, body = (rr, ox = 0, oy = 0) => { g.beginPath(); if (!hexB) return g.arc(ox, oy, rr, 0, 7); const R = rr * 1.1; for (let k = 0; k < 6; k++) { const a = Math.PI / 6 + k * Math.PI / 3; g.lineTo(ox + Math.cos(a) * R, oy + Math.sin(a) * R); } g.closePath(); };
+  g.fillStyle = '#0009'; if (hexB) { body(r, 2, 4); g.fill(); } else { g.beginPath(); g.ellipse(2, 4, r, r * .92, 0, 0, 7); g.fill(); }
   if (cl.flash > 0) { const a0 = g.globalAlpha; g.globalAlpha = a0 * Math.min(1, cl.flash); const R = r * (1.5 + cl.flash * .6); g.drawImage(glowSprite(d.color), -R, -R, R * 2, R * 2); g.globalAlpha = a0; }
   else if (d.rarity === 'evo') { const a0 = g.globalAlpha; g.globalAlpha = a0 * (.55 + Math.sin(time * 4) * .2); const R = r * 1.55; g.drawImage(glowSprite('#ffb347'), -R, -R, R * 2, R * 2); g.globalAlpha = a0; }
   const gr = g.createRadialGradient(-r * .35, -r * .4, r * .1, 0, 0, r);
   gr.addColorStop(0, '#ffffff55'); gr.addColorStop(.38, d.color); gr.addColorStop(1, '#0e070c');
-  g.fillStyle = gr; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.shadowBlur = 0; g.beginPath(); g.arc(0, 0, r + 1.8, 0, 7); g.lineWidth = 3; g.strokeStyle = INK; g.stroke(); g.beginPath(); g.arc(0, 0, r, 0, 7);
+  g.fillStyle = gr; body(r); g.fill(); g.shadowBlur = 0; body(r + 1.8); g.lineWidth = 3; g.strokeStyle = INK; g.stroke(); body(r);
   if (cl.flash > 0) { g.fillStyle = `rgba(255,255,255,${Math.min(.4, cl.flash * .45)})`; g.fill(); }
   g.lineWidth = d.rarity === 'evo' ? 3.5 : 2.5; g.strokeStyle = RCOL[d.rarity]; g.stroke();
   g.strokeStyle = '#ffffff35'; g.lineWidth = 1.5; g.beginPath(); g.arc(0, 0, r - 3.5, Math.PI * 1.1, Math.PI * 1.6); g.stroke();
   if (d.icon2) { g.save(); g.translate(-r * .3, -r * .12); drawIcon(g, d.icon, r * .38); g.restore(); g.save(); g.translate(r * .3, r * .14); drawIcon(g, d.icon2, r * .38); g.restore(); }
   else drawIcon(g, d.icon, r * .56);
-  if (d.once) {
-    const n = usesOf(cl), left = n - (cl.used || 0);
+  if (d.once || d.perCombat) { // rombos de usos: por tiro (agotables) o por combate (hexagonales)
+    const n = d.once ? usesOf(cl) : pcUsesOf(cl), left = n - (d.once ? (cl.used || 0) : (cl.pcUsed || 0));
     for (let k = 0; k < n; k++) { const sx = (k - (n - 1) / 2) * 8; g.save(); g.translate(sx, -r + 2); g.rotate(Math.PI / 4); g.fillStyle = k < left ? '#ff9a3c' : '#3a2018'; g.strokeStyle = '#1a0a05'; g.lineWidth = 1.2; g.fillRect(-3, -3, 6, 6); g.strokeRect(-3, -3, 6, 6); g.restore(); }
   }
   g.fillStyle = '#45d6cf';

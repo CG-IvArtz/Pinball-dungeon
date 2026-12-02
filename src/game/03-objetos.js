@@ -40,6 +40,9 @@ function describe(cl) {
   if (d.burn) L.push(`+${stat(cl, 'burn')} quemadura`);
   if (d.burnMul) L.push(`Multiplica ×${fmt(stat(cl, 'burnMul'))} la quemadura del objetivo (una vez por tiro)`);
   if (d.poison) L.push(`+${stat(cl, 'poison')} veneno`);
+  if (d.endDmgPct) L.push(`Al final del tiro: +${fmt(stat(cl, 'endDmgPct'))}% de daño`);
+  if (d.endBurnPct) L.push(`y quemadura a todos igual al ${fmt(stat(cl, 'endBurnPct'))}% del daño del tiro`);
+  if (d.endPoisonPct) L.push(`y veneno a todos igual al ${fmt(stat(cl, 'endPoisonPct'))}% del daño del tiro`);
   if (d.poisonAll) L.push(`+${stat(cl, 'poisonAll')} veneno a todos`);
   if (d.poisonMul) L.push(`Multiplica ×${fmt(stat(cl, 'poisonMul'))} el veneno del objetivo (una vez por tiro)`);
   if (d.poisonSpread) L.push(`Contagia el ${Math.round(stat(cl, 'poisonSpread') * 100)}% del veneno del objetivo a los demás`);
@@ -59,7 +62,7 @@ function describe(cl) {
   if (d.imbueHeal) L.push(`Imbuye: las piezas que activa te curan ${stat(cl, 'imbueHeal')}`);
   if (d.imbueCrit) L.push(`Imbuye: las piezas que activa tienen +${stat(cl, 'imbueCrit')}% de crítico`);
   if (d.imbueGold) L.push(`Imbuye: las piezas que activa dan +${stat(cl, 'imbueGold')} oro (una vez por tiro cada una)`);
-  if (d.perCombat) L.push('Una vez por combate');
+  if (d.perCombat) L.push(cl.lvl > 1 ? `${pcUsesOf(cl)} usos por combate` : 'Una vez por combate');
   if (d.stun) L.push(`+${Math.round(stat(cl, 'stun') / 3.4)} aturdimiento al objetivo (una vez por tiro)`);
   if (d.frost) L.push(`+${stat(cl, 'frost')} escarcha (una vez por tiro)`);
   if (d.frostAll) L.push(`+${stat(cl, 'frostAll')} escarcha a todos (una vez por tiro)`);
@@ -81,6 +84,7 @@ function describe(cl) {
   return L;
 }
 const kwHtml = () => '';
+const pcUsesOf = cl => cl.lvl; // piezas de combate: tantos usos por combate como su nivel
 const usesOf = cl => cl.lvl + (has('mechacorta') ? RLV('mechacorta') : 0);
 const stars = l => '★'.repeat(l) + '☆'.repeat(3 - l);
 const shopMul = () => (1 - .06 * (META.upg.regateo || 0)) * (T() >= 3 ? 1.25 : 1) * (has('mercader') ? 1 - RV('mercader', .2) : 1) * (isChar('tahur') ? .85 : 1);
@@ -88,7 +92,7 @@ const basePrice = cl => IT[cl.id].price || PRICE[IT[cl.id].rarity];
 const price = cl => Math.round(basePrice(cl) * (1 + .8 * (cl.lvl - 1)) * shopMul());
 const sellPrice = cl => Math.max(1, Math.floor(basePrice(cl) * (1 + .6 * (cl.lvl - 1)) / 2));
 const recipeOf = (a, b) => { for (const [x, y, out] of DATA.recipes) if ((a.id === x && b.id === y) || (a.id === y && b.id === x)) return out; return null; };
-const NUMK = ['dmg', 'crit', 'grow', 'perItem', 'perStone', 'mult', 'armor', 'heal', 'gold', 'burn', 'burnMul', 'poison', 'poisonAll', 'dmgFromArmor', 'dmgFromPoison', 'dmgPerGold', 'arc', 'kick', 'critX', 'critMultAdd', 'critShot', 'dmgPerCrit', 'poisonSpread', 'poisonMul', 'multFromPoison', 'burnAll', 'dmgFromBurn', 'multFromBurn', 'leech', 'dmgPerHp', 'selfDmg', 'multPerHeal', 'chainDmg', 'maxhp', 'slotUp', 'dmgPerRune', 'imbueBurn', 'imbuePoison', 'imbueHeal', 'imbueCrit', 'imbueGold', 'stun', 'frost', 'frostAll', 'dmgFromFrost', 'vuln', 'eweak', 'dmgVsCtrl', 'armorPerHits', 'armorPctHp', 'armorPerNb'];
+const NUMK = ['endDmgPct', 'endBurnPct', 'endPoisonPct', 'dmg', 'crit', 'grow', 'perItem', 'perStone', 'mult', 'armor', 'heal', 'gold', 'burn', 'burnMul', 'poison', 'poisonAll', 'dmgFromArmor', 'dmgFromPoison', 'dmgPerGold', 'arc', 'kick', 'critX', 'critMultAdd', 'critShot', 'dmgPerCrit', 'poisonSpread', 'poisonMul', 'multFromPoison', 'burnAll', 'dmgFromBurn', 'multFromBurn', 'leech', 'dmgPerHp', 'selfDmg', 'multPerHeal', 'chainDmg', 'maxhp', 'slotUp', 'dmgPerRune', 'imbueBurn', 'imbuePoison', 'imbueHeal', 'imbueCrit', 'imbueGold', 'stun', 'frost', 'frostAll', 'dmgFromFrost', 'vuln', 'eweak', 'dmgVsCtrl', 'armorPerHits', 'armorPctHp', 'armorPerNb'];
 const mixCol = (a, b) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), x = p(a), y = p(b); return '#' + x.map((v, i) => Math.round((v + y[i]) / 2).toString(16).padStart(2, '0')).join(''); };
 // Resultado de fusionar dos piezas en un altar: evolución si es receta, si no una amalgama
 const sameMerge = (a, b) => !!a && !!b && a !== b && a.id === b.id && a.lvl === b.lvl && a.lvl < 3 && IT[a.id].rarity !== 'curse';

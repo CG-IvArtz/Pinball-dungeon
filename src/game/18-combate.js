@@ -28,7 +28,7 @@ const clampAim = () => { aimAng = Math.max(.12, Math.min(Math.PI - .12, aimAng))
 // Vida extra en el infinito: ×10 por acto infinito y cada vez más (como Balatro tras la apuesta 8).
 const endlessHp = () => { const L = G.act - C.acts + 1; return L > 0 ? Math.pow(10, L + C.endlessHpK * L * L) : 1; };
 function startCombat(door) {
-  eachCell(cl => { cl.spent = false; cl.disabled = false; });
+  eachCell(cl => { cl.spent = false; cl.disabled = false; cl.pcUsed = 0; });
   const t = T(), rowMul = 1 + .09 * (G.row || 0), n = door.enc.length;
   CB = {kind: door.type, curse: door.curse || null, mode: 'prep', target: 0, balls: [], queue: [], shot: null, shotT: 0, sealed: -1, turn: 0,
     enemies: door.enc.map((id, i) => mkEnemy(id, i, n, door))};
@@ -175,7 +175,11 @@ const busyShot = () => CB && CB.queue.length > 1500;
 function trigger(cell, c, r, set, depth) {
   const d = IT[cell.id], [x, y] = center(c, r), sh = CB.shot, e = tgt(), kw = d.kw || [];
   set.add(cell.uid); cell.flash = 1; cell.sq = 1;
-  if (d.perCombat) { if (cell.spent) return; cell.spent = true; cell.disabled = true; }
+  if (d.perCombat) { if (cell.spent) return; cell.pcUsed = (cell.pcUsed || 0) + 1; if (cell.pcUsed >= pcUsesOf(cell)) { cell.spent = true; cell.disabled = true; } }
+  if (d.endDmgPct) { // se carga ahora y actúa al final del tiro
+    sh.endPct = (sh.endPct || 0) + stat(cell, 'endDmgPct'); sh.endBurn = (sh.endBurn || 0) + stat(cell, 'endBurnPct'); sh.endPoison = (sh.endPoison || 0) + stat(cell, 'endPoisonPct');
+    float(x, y - 26, '¡Cargado!', d.endBurnPct ? '#ff9a3c' : '#8de05a', 26); burst(x, y, d.color, 24);
+  }
   const imb = cell.imb; cell.imb = null;
   const isRune = (d.kw || []).includes('runa'); if (isRune) { CB.shot.runes = (CB.shot.runes || 0) + 1; stt('runes', 1); if (has('circulo') && CB.shot.runes % 5 === 0) { CB.shot.mult += RV('circulo', .5); rs('circulo', RV('circulo', .5)); relicPing('circulo'); } }
   if (d.rarity === 'curse') { float(x, y - 22, 'atrapada', '#9a9aa0', 20); return; }

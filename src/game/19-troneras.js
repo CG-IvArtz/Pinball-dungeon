@@ -52,7 +52,8 @@ const weakMul = () => G.P.weak > 0 && !has('antidoto') ? .75 : 1;
 const finalMul = () => weakMul() * (has('abismo') ? 1 + RV('abismo', 1) : 1) * (has('doblefilo') ? 1 + RV('doblefilo', .5) : 1) * (has('reloj') && CB.turn % 3 === 0 ? 1 + RV('reloj', 1) : 1);
 // Producto que no se rompe con infinitos: ∞ × 0 cuenta como ∞ si hay algo de daño.
 const infMul = (a, b) => (!isFinite(a) && b > 0) || (!isFinite(b) && a > 0) ? Infinity : (a * b) || 0;
-const projected = () => CB.shot ? {main: Math.round(infMul(CB.shot.dmg, CB.shot.mult * finalMul())), aoe: Math.round(infMul(CB.shot.aoe, CB.shot.mult * finalMul() * (has('polvora') ? 1 + RV('polvora', .5) : 1)))} : {main: 0, aoe: 0};
+const endMul = () => 1 + ((CB.shot && CB.shot.endPct) || 0) / 100;
+const projected = () => CB.shot ? {main: Math.round(infMul(CB.shot.dmg, CB.shot.mult * finalMul() * endMul())), aoe: Math.round(infMul(CB.shot.aoe, CB.shot.mult * finalMul() * endMul() * (has('polvora') ? 1 + RV('polvora', .5) : 1)))} : {main: 0, aoe: 0};
 const isInf = () => { if (!CB || !CB.shot) return false; const p = projected(); return !isFinite(p.main) || !isFinite(p.aoe); };
 async function endShot() {
   CB.mode = 'resolve';
@@ -80,6 +81,12 @@ async function endShot() {
   if (sh.pierce || has('flecha')) { let rem = main; const order = [t0, ...CB.enemies.filter(e => e.alive && e !== t0)].filter(Boolean); for (const e of order) { if (rem <= 0) break; rem = dealTo(e, rem, true); } }
   else if (t0 && main) dealTo(t0, main, true);
   if (total) { addShake(Math.min(24, 4 + Math.log2(total + 1) * 2)); sfx.impact(total); }
+  // Barril de pólvora / Ánfora de peste: estado a todos según el daño del tiro
+  for (const [k, col, nm] of [['endBurn', '#ff9a3c', 'quemadura'], ['endPoison', '#8de05a', 'veneno']]) {
+    if (!sh[k] || !total) continue; const v = Math.min(Number.MAX_VALUE, Math.round(Math.min(total, Number.MAX_VALUE) * sh[k] / 100));
+    for (const e of CB.enemies) if (e.alive) { if (k === 'endBurn') e.burn += v; else e.poison += v; float(e.x, e.y - 90, `+${bigN(v)} ${nm}`, col, 28); }
+    stt(k === 'endBurn' ? 'burn' : 'poison', 0);
+  }
   { const frac = CB.enemies.reduce((a, o) => a + Math.max(0, ((hp0.get(o) ?? o.hp) - Math.max(0, o.hp))) / Math.max(1, o.max), 0);
     const lp = (sh.leech || 0) * 2 + (has('sed') ? RV('sed', 6) : 0) + (isChar('vampiresa') ? 8 : 0);
     if (lp && frac > 0) { const h = Math.max(1, Math.round(G.P.max * lp / 100 * frac)); if (has('sed')) rs('sed', Math.round(G.P.max * RV('sed', 6) / 100 * frac)); float(PX, PY - 110, `+${bigN(healP(h))} vida`, '#e0484f', 26); }

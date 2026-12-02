@@ -589,7 +589,7 @@
   "unico": {
    "n": "Única",
    "c": "#f2c14e",
-   "t": "Solo se activa una vez por combate."
+   "t": "Pieza hexagonal: se activa tantas veces por combate como su nivel (1, 2 o 3)."
   },
   "aturdir": {
    "n": "Aturdir",
@@ -1264,15 +1264,14 @@
    "pack": "explosivos",
    "kw": [
     "area",
-    "quemadura"
+    "quemadura",
+    "unico"
    ],
    "color": "#6a3a1a",
    "icon": "barrel",
-   "dmg": 6,
-   "aoe": true,
-   "burn": 2,
-   "grow": 3,
-   "kick": 160
+   "perCombat": true,
+   "endDmgPct": 5,
+   "endBurnPct": 10
   },
   {
    "id": "mecha",
@@ -2086,8 +2085,9 @@
    "color": "#3a5a2a",
    "icon": "flask",
    "perCombat": true,
-   "poisonAll": 6,
-   "pack": "unicas"
+   "pack": "unicas",
+   "endDmgPct": 5,
+   "endPoisonPct": 10
   },
   {
    "id": "caliz_reyes",

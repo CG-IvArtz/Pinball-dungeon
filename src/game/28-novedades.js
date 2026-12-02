@@ -1,6 +1,9 @@
 // ---------- Novedades (changelog) ----------
 // La primera entrada es siempre la versión actual (GAME_VERSION). Añade una nueva arriba en cada versión.
 const CHANGELOG = [
+  {v: '0.75', date: '2 dic 2026', sec: [
+    ['Piezas', ['Las piezas de un uso por combate ahora son hexagonales y muestran sus usos con rombos', 'Tienen tantos usos por combate como su nivel (1, 2 o 3)', 'Barril de pólvora: al final del tiro suma un 5% de daño y quema a todos un 10% del daño del tiro', 'Ánfora de peste: igual, pero con veneno']],
+  ]},
   {v: '0.74', date: '2 dic 2026', sec: [
     ['Piezas', ['Barril de pólvora rehecho: ya no se agota, daña a todos, quema, crece con cada golpe en el tiro y despide la bola con fuerza', 'El Barril infernal también crece con cada golpe']],
     ['Interfaz', ['La ficha de un enemigo muestra solo su nombre, su vida y su pasiva; los movimientos están en el Grimorio', 'Las pistas se cierran solas al salir de la sala', 'Fuera la pista del pozo']],
