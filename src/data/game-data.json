@@ -1264,15 +1264,15 @@
    "pack": "explosivos",
    "kw": [
     "area",
-    "quemadura",
-    "agotable"
+    "quemadura"
    ],
    "color": "#6a3a1a",
    "icon": "barrel",
-   "dmg": 12,
+   "dmg": 6,
    "aoe": true,
-   "burn": 5,
-   "once": true
+   "burn": 2,
+   "grow": 3,
+   "kick": 160
   },
   {
    "id": "mecha",
@@ -1405,7 +1405,8 @@
    "links": [
     1,
     3
-   ]
+   ],
+   "grow": 4
   },
   {
    "id": "alabarda",

@@ -1,7 +1,7 @@
 // ---------- Datos de partidas (para balancear) ----------
 // Versión del juego: se sube en cada publicación y viaja con cada informe de partida.
-const GAME_VERSION = '0.73';
-const GAME_BUILD = '2026-12-02 · reanudar combates, venta de reliquias individual, sin teclas en botones';
+const GAME_VERSION = '0.74';
+const GAME_BUILD = '2026-12-02 · barril rehecho, ficha de enemigo simplificada, pistas que se cierran, sin filtro al recibir daño';
 document.getElementById('tVer').innerHTML = `<span>Versión</span><b>${GAME_VERSION}</b>`;
 let lastReport = null;
 function reportText() {

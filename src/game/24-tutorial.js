@@ -23,7 +23,6 @@ const TIPS = {
   shop: ['La tienda', 'Compra piezas, reliquias y servicios.'],
   forge: ['La forja', 'Un trabajo por visita: subir de nivel una pieza, pulir una reliquia o grabar una tronera para que multiplique más.'],
   altar: ['El altar', 'Une dos piezas distintas en una nueva. Algunas parejas evolucionan en algo especial; el Grimorio guarda las pistas.'],
-  well: ['El pozo', 'Cura ahora o gana vida máxima para el resto de la partida.'],
   event: ['Evento', 'Cada evento es una apuesta distinta. Lee bien las opciones: algunas cuestan vida.'],
   elite: ['Élite', 'Más duro que un combate normal, pero suelta una reliquia.'],
   boss: ['Guardián', 'El jefe del acto. Mira sus intenciones: algunos cambian de fase a media vida.'],

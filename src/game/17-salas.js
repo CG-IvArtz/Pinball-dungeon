@@ -99,12 +99,11 @@ function openAltar() {
 }
 function openWell() {
   setSong('well');
-  setTimeout(() => tip('well'), 350);
   const heal = Math.round(G.P.max * ((T() >= 4 ? .25 : .35) + .1 * (META.upg.manantial || 0))), mh = [4, 6, 9, 13, 18][AI()] + (G.act >= C.acts ? 6 * (G.act - C.acts + 1) : 0);
   modal(`<div class="frame" style="max-width:560px;margin:auto"><h2>Pozo de vida</h2><p class="dim">El agua brilla en la oscuridad.</p>
     <div class="cards">
       <button class="card frame" data-m="rest">${kk(0)}${iconImg('heart', 72, '#301414', '#e0484f')}<b>Descansar</b><ul><li>Te curas ${heal} de vida</li></ul></button>
-      <button class="card frame" data-m="bless">${kk(1)}${iconImg('drop', 72, '#14202e', '#ff8fa8')}<b>Beber</b><ul><li>+${mh} vida máxima</li><li>Y te curas esos ${mh}</li></ul></button>
+      <button class="card frame" data-m="bless">${kk(1)}${iconImg('drop', 72, '#14202e', '#ff8fa8')}<b>Beber</b><ul><li>+${mh} vida máxima</li></ul></button>
     </div></div>`, {
     rest() { G.P.hp = Math.min(G.P.max, G.P.hp + heal); sfx.heal(); finishNode(); },
     bless() { G.P.max += mh; G.P.hp = Math.min(G.P.max, G.P.hp + mh); sfx.heal(); finishNode(); },

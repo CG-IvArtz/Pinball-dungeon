@@ -297,12 +297,18 @@ function statusList(e) {
   return st;
 }
 let plHurt = 0;
+const HURT_CV = Object.assign(document.createElement('canvas'), {width: 240, height: 260});
 function drawPlayer(g) {
   const ch = CH[G.char], bob = Math.sin(time * 2) * 2;
   g.fillStyle = '#0008'; g.beginPath(); g.ellipse(PX, GROUND - 2, 46, 9, 0, 0, 7); g.fill();
   g.save(); g.translate(PX + (plHurt > 0 ? (Math.random() - .5) * 8 : 0), PY + 6 + bob);
-  if (plHurt > .5) g.filter = 'brightness(1.6) sepia(1) hue-rotate(-40deg) saturate(4)';
-  toonHero(g, ch, 60, time, true); g.filter = 'none'; g.restore();
+  if (plHurt > .5) { // destello rojo sin filtros CSS (son muy lentos sin aceleración gráfica)
+    const oc = HURT_CV, x = oc.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, 240, 260);
+    x.translate(120, 140); toonHero(x, ch, 60, time, true); x.setTransform(1, 0, 0, 1, 0, 0);
+    x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(255,70,50,.55)'; x.fillRect(0, 0, 240, 260);
+    g.drawImage(oc, -120, -140);
+  } else toonHero(g, ch, 60, time, true);
+  g.restore();
   const bw = 100, by = GROUND + 16, P = G.P;
   toonBar(g, PX, by, bw, Math.max(0, P.hp) / P.max, '#e0404f', P.armor / P.max);
   txt(`${Math.max(0, P.hp)}/${P.max}`, PX, by + 7, '#fff', 20);

@@ -96,7 +96,8 @@ function canvasTT(e, x, y) {
     showTT(itemTT(cl, sameMerge(hand, cl) ? `<div class="fus">Soltar aquí: sube a nivel ${cl.lvl + 1}</div>` : ''), e.clientX, e.clientY);
   } else if (ei >= 0) {
     const en = CB.enemies[ei], mv = curMove(en);
-    showTT(`<b>${esc(en.d.name)}</b><span class="dim">${bigN(en.hp)}/${bigN(en.max)} vida</span>${en.affix ? `<br><span style="color:#ff9a3c">${DATA.affixes[en.affix].name}: ${DATA.affixes[en.affix].text}</span>` : ''}<ul>${movesOf(en).map((m, k) => `<li style="${k === en.turn % movesOf(en).length ? 'color:var(--bone)' : ''}">${intentInfo(m, en)[0]}</li>`).join('')}${en.d.phase2 && !en.ph2 ? `<br><span style="color:#ff9a3c">Al bajar del ${Math.round(en.d.phase2.at * 100)}% de vida: ${esc(en.d.phase2.text)}</span>` : ''}</ul>`, e.clientX, e.clientY);
+    const pas = en.affix && en.affix !== 'regenera' ? `<br><span style="color:#ff9a3c">${DATA.affixes[en.affix].name}: ${DATA.affixes[en.affix].text}</span>` : '';
+    showTT(`<b>${esc(en.d.name)}</b><span class="dim">${bigN(en.hp)}/${bigN(en.max)} vida</span>${pas}${en.d.phase2 && !en.ph2 ? `<br><span style="color:#ff9a3c">Al bajar del ${Math.round(en.d.phase2.at * 100)}% de vida: ${esc(en.d.phase2.text)}</span>` : ''}`, e.clientX, e.clientY);
   } else if (y > SLOT_Y && y < SLOT_Y + TRON_H && x > WL && x < WR) {
     const sw = (WR - WL) / G.slots.length, i = Math.max(0, Math.min(4, Math.floor((x - WL) / sw)));
     showTT(`<b>Tronera ×${fmt(G.slots[i])}</b><span class="dim">${i === CB.sealed ? 'Sellada este turno: no multiplica.' : `Cada bola que cae aquí suma +${fmt(G.slots[i] - 1)} al multiplicador.`}</span>`, e.clientX, e.clientY);
