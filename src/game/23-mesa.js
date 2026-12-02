@@ -56,7 +56,7 @@ function renderSide() {
   $('#bSell').textContent = hand ? `Vender · ${sellPrice(hand)}` : 'Vender';
   $('#bFight').disabled = !prep && CB.mode !== 'aim';
   $('#bFight').classList.toggle('go', prep);
-  $('#bFight').innerHTML = prep ? (CB.started ? 'Volver a tirar <kbd>Espacio</kbd>' : 'Combatir <kbd>Espacio</kbd>') : CB.mode === 'aim' ? 'Reorganizar mesa <kbd>E</kbd>' : '…';
+  $('#bFight').innerHTML = prep ? (CB.started ? 'Volver a tirar' : 'Combatir') : CB.mode === 'aim' ? 'Reorganizar mesa' : '…';
   const ch = CH[G.char];
 
 }

@@ -28,19 +28,24 @@ function hud() {
     const id = P.relics[i];
     h += id ? `<button class="rslot full" style="box-shadow:inset 0 0 0 2px ${RRC[RL[id].rar]}" data-rel="${i}" data-rid="${id}" data-tt="${esc(RL[id].name)}|${esc(RL[id].text)}">${iconImg(RL[id].icon, 34, null, null)}${badge(id) ? `<i class="rbadge">${badge(id)}</i>` : ''}</button>` : '<span class="rslot"></span>';
   }
-  h += `<button class="rslot" data-relbag="1" data-tt="Reliquias|Mira o vende tus reliquias." style="font:20px var(--fd);color:var(--bone)">⋯</button>`;
   $('#hRel').innerHTML = h;
 }
 $('#hRel').addEventListener('click', e => {
-  const b = e.target.closest('[data-rel],[data-relbag]'); if (!b || !G) return;
-  if (!$('#modal').hidden) return;
-  return openRelicario();
-  const i = +b.dataset.rel, id = G.P.relics[i];
-  modal(`<div class="frame" style="max-width:420px;margin:auto">${iconImg(RL[id].icon, 72)}<h2 style="margin-top:8px">${RL[id].name}</h2><p class="dim">${RL[id].text}</p>${kwHtml(RL[id].kw)}
-    <div class="row" style="margin-top:16px"><button class="btn red" data-m="sell">Vender · 15 oro</button><button class="btn go" data-m="close">Cerrar</button></div></div>`, {
-    sell() { loseRelic(i); G.P.gold += 15; closeModal(); hud(); }, close: closeModal,
-  });
+  const b = e.target.closest('[data-rel]'); if (!b || !G || !$('#modal').hidden) return;
+  openRelicOne(+b.dataset.rel);
 });
+// Ficha de una reliquia, con su botón de vender.
+function openRelicOne(i) {
+  const id = G.P.relics[i]; if (!id || !RL[id]) return;
+  const r = RL[id], lock = !canSwapRelics();
+  modal(`<div class="frame" style="max-width:420px;margin:auto;text-align:center"><div style="display:flex;justify-content:center">${iconImg(r.icon, 72, '#1a1018', RRC[r.rar])}</div><h2 style="margin-top:8px">${esc(r.name)}</h2>
+    ${r.up ? `<p class="dim" style="margin:0">Nivel ${RLV(id)}/3</p>` : ''}<p>${rich(r.text)}</p>${lock ? '<p class="dim">No puedes vender reliquias durante un combate.</p>' : ''}
+    <div class="row" style="margin-top:16px;justify-content:center"><button class="btn red" data-m="sell" ${lock ? 'disabled' : ''}>Vender · 15 oro</button><button class="btn go" data-m="close">Cerrar</button></div></div>`, {
+    close: closeModal,
+    sell() { loseRelic(i); G.P.gold += 15; sfx.coin && sfx.coin(); hud(); closeModal(); toast(`${r.name} vendida por 15 oro`); },
+  });
+}
+
 let MH = {};
 // Tras ganar un combate, las ventanas se muestran dentro del escenario para seguir viendo la mesa y la mochila.
 function stageMode(on) {
@@ -104,7 +109,7 @@ function itemTT(cl, extra = '') {
   const d = IT[cl.id];
   return `<b style="color:${RCOL[d.rarity]}">${esc(d.name)}</b>${d.full ? `<span class="dim">${esc(d.full)}</span>` : ''}<ul>${describe(cl).map(x => `<li>${rich(x)}</li>`).join('')}</ul>${kwHtml(d.kw)}${extra}`;
 }
-const kk = i => i != null && i < 9 ? `<kbd class="key">${i + 1}</kbd>` : '';
+const kk = () => ''; // sin teclas en los botones: los atajos se consultan en Ajustes → Controles
 // Popup lateral con la descripción de las tarjetas del recuadro de combate (allí la tarjeta solo enseña icono y nombre).
 const CPOP = document.createElement('div'); CPOP.id = 'cardpop'; CPOP.hidden = true; document.body.appendChild(CPOP);
 function cardPopShow(card) {

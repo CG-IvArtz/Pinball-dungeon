@@ -63,6 +63,7 @@ function startCombat2() {
   setSong((door.type === 'boss' ? 'boss' : 'fight') + AI());
   coachEvent('prep');
   if (door.type === 'elite' || door.type === 'boss') setTimeout(() => tip(door.type), 400);
+  snapCombat(); saveRun();
 }
 function beginFight() {
   if (!CB || CB.mode !== 'prep') return;
@@ -83,6 +84,7 @@ function startAim() {
   CB.sealed = CB.curse === 'sello' ? ri(0, G.slots.length - 1) : -1;
   if (!CB.enemies[CB.target] || !CB.enemies[CB.target].alive) { const m = CB.enemies.findIndex(e => e.alive && !e.minion); CB.target = m >= 0 ? m : CB.enemies.findIndex(e => e.alive); } // nunca salta solo a un invocado si queda alguien que no lo es
   CB.shot = null; renderSide(); hud();
+  snapCombat(); saveRun();
 }
 const tgt = () => { const e = CB.enemies[CB.target]; return e && e.alive ? e : CB.enemies.find(x => x.alive && !x.minion) || CB.enemies.find(x => x.alive); };
 function cycleTarget(dir = 1) {
@@ -319,3 +321,24 @@ function stepBall(b, h) {
 }
 
 
+// ---------- Guardar y reanudar un combate a medias ----------
+// Se guarda una foto del combate al empezar y al inicio de cada turno (y al salir en la preparación),
+// con la vida/estado del jugador de ese momento: si sales a mitad de tiro, vuelves al inicio de ese turno.
+function snapCombat() {
+  if (!G || !CB || CB.mode === 'won') return;
+  try {
+    const {balls, queue, shot, enemies, _door, ...rest} = CB;
+    G.cb = JSON.parse(JSON.stringify({rest, door: _door, mode: CB.mode === 'prep' ? 'prep' : 'aim', enemies: enemies.map(e => ({...e, d: e.d.id, hurt: 0, lunge: 0, kx: 0})), P: G.P}));
+  } catch (e) { delete G.cb; }
+}
+function resumeCombat() {
+  const S = G.cb; if (!S || !S.enemies || !S.enemies.every(e => EN[e.d])) { delete G.cb; return false; }
+  G.P = S.P || G.P;
+  CB = Object.assign({balls: [], queue: [], shot: null, shotT: 0}, S.rest, {mode: S.mode, _door: S.door, enemies: S.enemies.map(e => ({...e, d: EN[e.d]}))});
+  layoutEnemies(); hand = null; drag = null;
+  eachCell(cl => { cl.disabled = !!cl.spent || (S.mode === 'aim' && !!cl.webNow); cl.used = 0; cl.hits = 0; cl.flash = 0; cl.cd = 0; });
+  show('sCombat'); hud(); renderSide();
+  setSong((S.door.type === 'boss' ? 'boss' : 'fight') + AI());
+  toast('Combate reanudado');
+  return true;
+}

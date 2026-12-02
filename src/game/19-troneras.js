@@ -183,7 +183,7 @@ function dealTo(e, v, useArmor, col = '#fff') {
   return v - dealt;
 }
 async function winCombat() {
-  CB.mode = 'won'; G.stats.fights++; checkChallenges(); clog(`Victoria en ${CB.turn} ${CB.turn === 1 ? 'turno' : 'turnos'}`, '#8de05a', 'end');
+  CB.mode = 'won'; delete G.cb; G.stats.fights++; checkChallenges(); clog(`Victoria en ${CB.turn} ${CB.turn === 1 ? 'turno' : 'turnos'}`, '#8de05a', 'end');
   if ((CB.kind === 'elite' || CB.kind === 'boss') && !CB.taken) stt('flawless', 1);
   if (CB.turn <= 1) { stt('oneTurn', 1); if (CB.kind === 'elite') stt('eliteOne', 1); }
   G.log = G.log || []; G.log.push({dt: CB.dmgAll || 0, dot: CB.dmgDot || 0, d: CB.best || 0, c: CB.bestCombo || 0, ehp: CB.enemies.reduce((a, x) => Math.min(Number.MAX_VALUE, a + x.max), 0), e: CB.enemies.map(x => x.d.id).join('+'), k: CB.kind, a: G.act + 1, r: G.row || 0, tu: CB.turn, hp: G.P.hp, mh: G.P.max});

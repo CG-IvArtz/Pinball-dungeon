@@ -265,7 +265,7 @@ function openPause() {
     <button class="btn go" data-m="close">Continuar</button><button class="btn" data-m="opts">Ajustes</button><button class="btn" data-m="ctrl">Controles</button><button class="btn" data-m="grim">Grimorio</button>
     <button class="btn" data-m="quit">Guardar y salir</button><button class="btn red" data-m="give">Abandonar</button></div></div>`, {
     __pause: true, close: popModal, opts: () => openOpts(back), ctrl: () => openControls(back), grim: () => openGrim(),
-    quit() { MSTACK = []; closeModal(); goTitle(); }, give() { MSTACK = []; closeModal(); endRun(false); },
+    quit() { MSTACK = []; closeModal(); if (CB && (CB.mode === 'prep' || CB.mode === 'aim')) { if (hand) toBag(); snapCombat(); } saveRun(); goTitle(); }, give() { MSTACK = []; closeModal(); endRun(false); },
   });
 }
 $('#bPause').addEventListener('click', () => { audio(); openPause(); });

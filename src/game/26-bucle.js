@@ -33,7 +33,7 @@ function update(dt) {
   }
   for (const p of parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 320 * dt; p.vx *= .98; p.life -= dt; }
   parts = parts.filter(p => p.life > 0);
-  floatBudget = 4;
+  floatBudget = 6;
   for (const f of floats) { f.y -= 34 * dt; f.life -= dt * .8; f.s = Math.max(1, f.s - dt * 5); }
   floats = floats.filter(f => f.life > 0);
   for (const b of beams) b.life -= dt; beams = beams.filter(b => b.life > 0);

@@ -65,7 +65,7 @@ function reachable() {
   return m.nodes[G.pos].next;
 }
 function goMap() {
-  closeModal(); CB = null; G.row = G.pos ? G.map.nodes[G.pos].r + 1 : 0;
+  closeModal(); CB = null; delete G.cb; G.row = G.pos ? G.map.nodes[G.pos].r + 1 : 0;
   saveRun(); show('sMap'); hud(); lastRelKey = ''; hud();
   setSong('map' + AI());
   const A = DATA.acts[AI()];

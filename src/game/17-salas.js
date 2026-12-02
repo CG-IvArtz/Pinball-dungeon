@@ -134,7 +134,7 @@ function openEvent() {
   setTimeout(() => tip('event'), 350);
   const ev = rnd(DATA.events);
   modal(`<div class="frame" style="max-width:560px;margin:auto">${iconImg('q', 64, '#24142e', '#c27bff')}<h2>${ev.title}</h2><p class="dim">${ev.text}</p>
-    <div class="list" style="margin-top:16px">${ev.options.map((o, i) => `<button class="btn" data-m="opt" data-i="${i}" ${o.need && G.P.gold < o.need ? 'disabled' : ''}><kbd>${i + 1}</kbd> ${o.label}</button>`).join('')}</div></div>`, {
+    <div class="list" style="margin-top:16px">${ev.options.map((o, i) => `<button class="btn" data-m="opt" data-i="${i}" ${o.need && G.P.gold < o.need ? 'disabled' : ''}>${o.label}</button>`).join('')}</div></div>`, {
     opt(i) { applyFx(ev.options[i].fx); },
   });
 }

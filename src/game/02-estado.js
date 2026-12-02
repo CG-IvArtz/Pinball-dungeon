@@ -41,6 +41,8 @@ function continueRun() {
   if (G.board.length > ROWS) { for (const row of G.board.slice(ROWS)) for (const c of row) if (c) G.bag.push(c); G.board.length = ROWS; }
   for (const row of G.board) for (const c of row) if (c) mx = Math.max(mx, c.uid);
   for (const c of G.bag) mx = Math.max(mx, c.uid);
-  uidN = mx + 1; goMap();
+  uidN = mx + 1;
+  if (G.cb && G.node && resumeCombat()) return;
+  goMap();
 }
 
