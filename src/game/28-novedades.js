@@ -1,6 +1,9 @@
 // ---------- Novedades (changelog) ----------
 // La primera entrada es siempre la versión actual (GAME_VERSION). Añade una nueva arriba en cada versión.
 const CHANGELOG = [
+  {v: '0.85', date: '2 dic 2026', sec: [
+    ['Interfaz', ['Las ventanas tras ganar un combate oscurecen toda la pantalla y quedan centradas']],
+  ]},
   {v: '0.84', date: '2 dic 2026', sec: [
     ['Interfaz', ['Nueva ventana de recompensas: el combate se ve oscurecido detrás, las cartas muestran rareza y efectos, y Cambiar y Bloquear siempre están (bloqueados si no te quedan)', 'Fuera los avisos de «nivel 2» al fusionar', 'Fuera el retrato de la barra superior', 'Nuevos iconos de Registro y Menú']],
     ['Piezas', ['Miasma ahora es agotable: tantos usos por tiro como su nivel']],
