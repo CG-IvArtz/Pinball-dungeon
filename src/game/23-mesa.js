@@ -11,7 +11,7 @@ function placeAt(c, r) {
   if (cur && IT[cur.id].rarity === 'curse') return false;
   if (sameMerge(hand, cur)) {
     const n = mk(cur.id, cur.lvl + 1, cur.rot); G.board[r][c] = n; hand = null; n.flash = 1; n.sq = 1;
-    burst(...center(c, r), '#ffd257', 46); jingle(); whiteFlash = .2; toast(`${IT[n.id].name} nivel ${n.lvl}`); coachEvent('fused');
+    burst(...center(c, r), '#ffd257', 46); jingle(); whiteFlash = .2; coachEvent('fused');
     renderSide(); return true;
   }
   const placed = hand; G.board[r][c] = hand; hand = cur || null; if (placed) placed.sq = 1; sfx.place();
@@ -68,7 +68,7 @@ $('#bag').addEventListener('pointerdown', e => {
   e.preventDefault(); hideTT();
   const i = +b.dataset.i, cl = G.bag[i];
   if (hand) {
-    if (sameMerge(hand, cl)) { G.bag[i] = mk(cl.id, cl.lvl + 1); hand = null; jingle(); toast(`${IT[cl.id].name} nivel ${cl.lvl + 1}`); coachEvent('fused'); renderSide(); return; }
+    if (sameMerge(hand, cl)) { G.bag[i] = mk(cl.id, cl.lvl + 1); hand = null; jingle(); coachEvent('fused'); renderSide(); return; }
     G.bag[i] = hand; hand = cl; renderSide(); return;
   }
   G.bag.splice(i, 1); hand = cl; drag = {sx: e.clientX, sy: e.clientY, moved: false, from: 'bag'};
@@ -117,7 +117,7 @@ window.addEventListener('pointerup', e => {
   if (drag && hand && CB && CB.mode === 'prep' && drag.moved) {
     const [x, y] = pos(e), at = cellAt(x, y), el = document.elementFromPoint(e.clientX, e.clientY), overBag = !!(el && el.closest('#bag'));
     const slot = el && el.closest('#bag .bi:not(.empty)'), tgtBag = slot ? G.bag[+slot.dataset.i] : null;
-    if (tgtBag && sameMerge(hand, tgtBag)) { const i = G.bag.indexOf(tgtBag); G.bag[i] = mk(tgtBag.id, tgtBag.lvl + 1); hand = null; jingle(); toast(`${IT[tgtBag.id].name} nivel ${tgtBag.lvl + 1}`); coachEvent('fused'); renderSide(); drag = null; return; }
+    if (tgtBag && sameMerge(hand, tgtBag)) { const i = G.bag.indexOf(tgtBag); G.bag[i] = mk(tgtBag.id, tgtBag.lvl + 1); hand = null; jingle(); coachEvent('fused'); renderSide(); drag = null; return; }
     if (at) { if (!placeAt(...at)) returnHand(drag.from); }
     else if (overBag || drag.from === 'bag') toBag();
     else returnHand(drag.from);

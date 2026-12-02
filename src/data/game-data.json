@@ -2278,12 +2278,14 @@
    "rarity": "evo",
    "kw": [
     "veneno",
-    "area"
+    "area",
+    "agotable"
    ],
    "color": "#2a4a3a",
    "icon": "chalice",
    "poisonMul": 1.4,
-   "poisonSpread": 0.6
+   "poisonSpread": 0.6,
+   "once": true
   },
   {
    "id": "lanzallamas",

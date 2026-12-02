@@ -270,7 +270,6 @@ function openPause() {
   });
 }
 $('#bPause').addEventListener('click', () => { audio(); openPause(); });
-$('#bLogIco').innerHTML = ico('scroll', 22, '#d8cfc0');
 $('#bLog').addEventListener('click', () => { audio(); if ($('#modal').hidden) openLog(); });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-go]'); if (!b) return;

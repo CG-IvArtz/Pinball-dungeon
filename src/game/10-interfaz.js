@@ -22,7 +22,6 @@ function hud() {
   $('#hWhere').textContent = `${actLabel()}${G.threat ? ` · Amenaza ${G.threat}` : ''}`;
   const badge = id => id === 'reloj' && CB && CB.started ? String(3 - (CB.turn - 1) % 3) : '';
   const rk = G.char + P.relics.join() + JSON.stringify(G.rlv || {}) + relicCap() + P.relics.map(badge).join(); if (rk === lastRelKey) return; lastRelKey = rk;
-  $('#hPortrait').innerHTML = `<span data-tt="${esc(CH[G.char].name)}|${esc(CH[G.char].passive)}">${portraitImg(G.char, 44)}</span>`;
   $('#hCoin').innerHTML = iconImg('coin', 26, null, null);
   let h = '';
   for (let i = 0; i < relicCap(); i++) {
