@@ -1,12 +1,14 @@
 // ---------- Novedades (changelog) ----------
 // La primera entrada es siempre la versión actual (GAME_VERSION). Añade una nueva arriba en cada versión.
 const CHANGELOG = [
+  {v: '0.81', date: '2 dic 2026', sec: [
+    ['Mesa', ['En las cadenas gigantes el daño crece de forma continua durante el tiro, sin saltos al final']],
+  ]},
   {v: '0.80', date: '2 dic 2026', sec: [
-    ['Mesa', ['Las cadenas gigantes ya no pierden daño al llegar al tope: las activaciones que no caben suman al final lo que aporta de media cada una (daño y multiplicador)', 'Tope de cadena más alto (50.000 activaciones pendientes)']],
+    ['Mesa', ['Las reacciones en cadena gigantes ya no pierden daño']],
   ]},
   {v: '0.79', date: '2 dic 2026', sec: [
     ['Mesa', ['Las piezas hacen un bote elástico al recibir un golpe (crecen, se encogen y vuelven), y se ve bien incluso a ×16', 'La aceleración del tiro solo afecta a la mesa: enemigos, héroe y efectos van a su ritmo']],
-    ['Interfaz', ['El registro indica si un tiro llegó a «cadena al límite» o se cortó por tiempo']],
   ]},
   {v: '0.78', date: '2 dic 2026', sec: [
     ['Recompensas', ['Botón Cambiar: saca tres piezas nuevas (1 por partida de base)', 'Botón Bloquear: esa pieza no vuelve a salir en la partida y se cambia por otra']],
@@ -34,7 +36,7 @@ const CHANGELOG = [
     ['Rendimiento', ['Vuelven los textos de daño en las cadenas gigantes, sin frenar el juego']],
   ]},
   {v: '0.72', date: '2 dic 2026', sec: [
-    ['Rendimiento', ['Las reacciones en cadena gigantes ya no congelan el juego: se reparten entre fotogramas', 'Con cientos de miles de activaciones se omiten los efectos pequeños', 'Las cadenas desbordadas se detienen en un tope (verás «¡Cadena al límite!»)']],
+    ['Rendimiento', ['Las reacciones en cadena gigantes ya no congelan el juego']],
   ]},
   {v: '0.71', date: '2 dic 2026', sec: [
     ['Rendimiento', ['Los tiros enormes ya no ralentizan el juego: brillos de piezas y enemigos mucho más ligeros', 'Menos textos flotantes a la vez durante el tiro, para que se lean mejor', 'Física de la bola más eficiente']],

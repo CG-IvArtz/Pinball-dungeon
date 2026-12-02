@@ -161,8 +161,8 @@ function addPoison(e, v, spread = true) { if (!e) return 0; if (has('jeringa')) 
 const QCAP = 50000;
 function qpush(q) {
   const Q = CB.queue;
-  // Desbordamiento: lo que no cabe en la cola no se pierde; al final del tiro suma lo que aporta de media cada activación.
-  if (Q.length >= QCAP) { if (CB.shot) { CB.shot.over = (CB.shot.over || 0) + 1; if (!CB.shot.capped) { CB.shot.capped = true; big = {txt: '¡Desbordamiento!', life: 1.6}; } } return; }
+  // Si la cola está llena, la activación no se simula pero cuenta: suma al momento lo que aporta de media una activación de este tiro.
+  if (Q.length >= QCAP) { const sh = CB.shot; if (sh) { const n = Math.max(1, sh.hits); sh.dmg += sh.dmg / n; sh.aoe += sh.aoe / n; sh.mult += Math.max(0, sh.mult - (sh.m0 || 1)) / n; sh.hits++; } return; }
   Q.push(q); let i = Q.length - 1;
   while (i > 0) { const p = (i - 1) >> 1; if (Q[p].t <= Q[i].t) break; [Q[p], Q[i]] = [Q[i], Q[p]]; i = p; }
 }
