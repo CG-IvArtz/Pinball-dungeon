@@ -58,6 +58,7 @@ const isInf = () => { if (!CB || !CB.shot) return false; const p = projected(); 
 async function endShot() {
   CB.mode = 'resolve';
   const hp0 = new Map(CB.enemies.map(o => [o, o.hp]));
+  { const sh = CB.shot, n = Math.max(1, sh.hits); if (sh.over) { sh.dmg += sh.over * sh.dmg / n; sh.aoe += sh.over * sh.aoe / n; sh.mult += sh.over * Math.max(0, sh.mult - (sh.m0 || 1)) / n; } }
   const sh = CB.shot, {main, aoe} = projected(), total = main + aoe;
   { const tg = tgt(); sh.final = {main, aoe, x: sh.dmg + sh.aoe, m: sh.mult, lethal: !!tg && main + aoe >= tg.hp + tg.armor}; }
   if (has('templado') && G.P.armor > (CB.shot.arm0 || 0)) { const x = Math.round((G.P.armor - (CB.shot.arm0 || 0)) * RV('templado', 1)); G.P.armor += x; rs('templado', x); relicPing('templado'); float(PX, PY - 110, `armadura ×${fmt(1 + RV('templado', 1))}`, '#7fb2ff', 24); }
@@ -66,7 +67,7 @@ async function endShot() {
     if (has('doblefilo')) rs('doblefilo', Math.round(total - total / 1.5));
     if (has('polvora')) rs('polvora', Math.round(aoe - aoe / 1.5));
     sh.rs = sh.rs || {}; G.rsLast = sh.rs; }
-  clog(`Tu tiro: <b>${bigN(main)}</b> de daño${aoe ? ` + <b>${bigN(aoe)}</b> a todos` : ''} · ${sh.hits} golpes${sh.crits ? ` · ${sh.crits} críticos` : ''}${sh.healed ? ` · +${bigN(sh.healed)} vida` : ''}${sh.capped ? ' · cadena al límite' : ''}${sh.timeCut ? ' · tiro cortado por tiempo' : ''}${(sh.slots || []).includes('sellada') ? ' · cayó en tronera sellada' : ''}`, '#ffe9b0', 'shot');
+  clog(`Tu tiro: <b>${bigN(main)}</b> de daño${aoe ? ` + <b>${bigN(aoe)}</b> a todos` : ''} · ${sh.hits} golpes${sh.crits ? ` · ${sh.crits} críticos` : ''}${sh.healed ? ` · +${bigN(sh.healed)} vida` : ''}${sh.over ? ` · ${bigN(sh.over)} activaciones desbordadas (suman su media)` : ''}${sh.timeCut ? ' · tiro cortado por tiempo' : ''}${(sh.slots || []).includes('sellada') ? ' · cayó en tronera sellada' : ''}`, '#ffe9b0', 'shot');
   G.stats.maxCombo = Math.max(G.stats.maxCombo, sh.hits); G.stats.maxHit = Math.max(G.stats.maxHit, isFinite(total) ? total || 0 : Number.MAX_VALUE);
   const t0 = tgt();
   if (total > 0) {

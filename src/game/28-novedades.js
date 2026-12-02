@@ -1,6 +1,9 @@
 // ---------- Novedades (changelog) ----------
 // La primera entrada es siempre la versión actual (GAME_VERSION). Añade una nueva arriba en cada versión.
 const CHANGELOG = [
+  {v: '0.80', date: '2 dic 2026', sec: [
+    ['Mesa', ['Las cadenas gigantes ya no pierden daño al llegar al tope: las activaciones que no caben suman al final lo que aporta de media cada una (daño y multiplicador)', 'Tope de cadena más alto (50.000 activaciones pendientes)']],
+  ]},
   {v: '0.79', date: '2 dic 2026', sec: [
     ['Mesa', ['Las piezas hacen un bote elástico al recibir un golpe (crecen, se encogen y vuelven), y se ve bien incluso a ×16', 'La aceleración del tiro solo afecta a la mesa: enemigos, héroe y efectos van a su ritmo']],
     ['Interfaz', ['El registro indica si un tiro llegó a «cadena al límite» o se cortó por tiempo']],

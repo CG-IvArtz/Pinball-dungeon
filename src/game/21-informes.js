@@ -1,7 +1,7 @@
 // ---------- Datos de partidas (para balancear) ----------
 // Versión del juego: se sube en cada publicación y viaja con cada informe de partida.
-const GAME_VERSION = '0.79';
-const GAME_BUILD = '2026-12-02 · bote elástico, reloj de mesa separado, avisos de corte en el registro';
+const GAME_VERSION = '0.80';
+const GAME_BUILD = '2026-12-02 · desbordamiento de cadena suma su media en vez de perderse';
 document.getElementById('tVer').innerHTML = `<span>Versión</span><b>${GAME_VERSION}</b>`;
 let lastReport = null;
 function reportText() {

@@ -97,7 +97,7 @@ function launch() {
   const mkb = da => ({x: LX, y: LY, vx: Math.cos(aimAng + da) * C.ballSpeed, vy: Math.sin(aimAng + da) * C.ballSpeed, slow: 0, trail: []});
   CB.balls = has('doble') ? [mkb(-.09), mkb(.09)] : [mkb(0)];
   if (has('pacto')) { G.P.hp = Math.max(1, G.P.hp - 1); relicPing('pacto'); float(PX, PY - 90, '-1 vida', '#ff6b6b', 22); }
-  CB.shot = {arm0: G.P.armor, rs: {}, dmg: 0, aoe: 0, mult: (CB.curse === 'ceniza' ? -.5 : 0) + 1 + (has('pluma') ? RV('pluma', .3) : 0) + (has('laurel') ? RV('laurel', .5) : 0) + (isChar('exploradora') && CB.turn === 1 ? 1 : 0), hits: 0, last: null, metro: 0, dealtHeal: 0};
+  CB.shot = {arm0: G.P.armor, rs: {}, dmg: 0, aoe: 0, mult: (CB.curse === 'ceniza' ? -.5 : 0) + 1 + (has('pluma') ? RV('pluma', .3) : 0) + (has('laurel') ? RV('laurel', .5) : 0) + (isChar('exploradora') && CB.turn === 1 ? 1 : 0), hits: 0, last: null, metro: 0, dealtHeal: 0}; CB.shot.m0 = CB.shot.mult;
   CB.shotT = 0; CB.mode = 'shot';
   if (has('reloj') && CB.turn % 3 === 0) { relicPing('reloj'); float(SW / 2, 120, 'Reloj de arena: ×2', '#ffd257', 26); }
   if (CB.drain) { CB.drain = false; CB.shot.mult *= .5; float(SW / 2, 150, 'Multiplicador drenado ×0,5', '#c27bff', 24); }
@@ -158,10 +158,11 @@ function addFrost(e, v) {
 const vulnF = () => has('verdugo') ? RV('verdugo', .15) : .1;
 function addPoison(e, v, spread = true) { if (!e) return 0; if (has('jeringa')) rs('jeringa', RVi('jeringa', 1)); v += (has('jeringa') ? RVi('jeringa', 1) : 0) + (isChar('alquimista') ? 1 : 0); e.poison += v; if (spread && has('nido') && CB && e === tgt()) { const h = Math.floor(v * RV('nido', .5)); if (h) for (const o of CB.enemies) if (o.alive && o !== e) { o.poison += h; rs('nido', h); } } return v; }
 // Cola de activaciones diferidas: montículo ordenado por tiempo (antes se recorría entera cada fotograma).
-const QCAP = 20000;
+const QCAP = 50000;
 function qpush(q) {
   const Q = CB.queue;
-  if (Q.length >= QCAP) { if (CB.shot && !CB.shot.capped) { CB.shot.capped = true; big = {txt: '¡Cadena al límite!', life: 1.6}; } return; }
+  // Desbordamiento: lo que no cabe en la cola no se pierde; al final del tiro suma lo que aporta de media cada activación.
+  if (Q.length >= QCAP) { if (CB.shot) { CB.shot.over = (CB.shot.over || 0) + 1; if (!CB.shot.capped) { CB.shot.capped = true; big = {txt: '¡Desbordamiento!', life: 1.6}; } } return; }
   Q.push(q); let i = Q.length - 1;
   while (i > 0) { const p = (i - 1) >> 1; if (Q[p].t <= Q[i].t) break; [Q[p], Q[i]] = [Q[i], Q[p]]; i = p; }
 }
