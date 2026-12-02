@@ -9,21 +9,21 @@ function update(dt) {
   const ak = (keysDown.ArrowLeft || keysDown.a || keysDown.A) ? -1 : (keysDown.ArrowRight || keysDown.d || keysDown.D) ? 1 : 0;
   if (ak && CB.mode === 'aim') { aimAng -= ak * dt * (keysDown.Shift ? 1.6 : .45); clampAim(); }
   const fast = CB.mode === 'shot' ? shotSpeed() : 1;
-  eachCell(cl => { cl.flash = Math.max(0, cl.flash - dt * 4); cl.cd -= dt * fast; cl.sq = Math.max(0, (cl.sq || 0) - dt * 6); });
+  eachCell(cl => { cl.flash = Math.max(0, cl.flash - dt * 4); cl.cd -= dt * fast; cl.sq = Math.max(0, (cl.sq || 0) - dt * 2.6); });
   if (CB.mode === 'shot') {
-    CB.shotT += dt; time += dt * (fast - 1);
+    CB.shotT += dt; btime += dt * fast;
     // Paso de física fijo: acelerar solo hace más pasos por fotograma, la trayectoria no cambia.
     CB.acc = Math.min((CB.acc || 0) + dt * fast, PHYS_H * 480);
     let n = Math.floor(CB.acc / PHYS_H); CB.acc -= n * PHYS_H;
     const every = Math.max(8, Math.ceil(n / 3));
     for (let s = 1; s <= n; s++) for (const b of CB.balls) { if (b.y > FLOOR_Y) continue; stepBall(b, PHYS_H); if (s % every === 0 || s === n) { b.trail.push([b.x, b.y]); if (b.trail.length > 10) b.trail.shift(); } }
     CB.balls = CB.balls.filter(b => b.y > FLOOR_Y ? land(b) : true);
-    if (CB.shotT > 25) CB.balls = [];
-    if (CB.shotT > 40) CB.queue = [];
+    if (CB.shotT > 25 && CB.balls.length) { CB.balls = []; CB.shot.timeCut = true; }
+    if (CB.shotT > 40 && CB.queue.length) { CB.queue = []; CB.shot.timeCut = true; }
     if (CB.queue.length) {
       // Presupuesto de ~8 ms por fotograma: si hay más activaciones pendientes, siguen en el siguiente.
       const t0 = performance.now(); let n = 0;
-      while (CB.queue.length && CB.queue[0].t <= time) {
+      while (CB.queue.length && CB.queue[0].t <= btime) {
         const q = qpop(), it = G.board[q.r][q.c]; if (it && it.uid === q.uid && !it.disabled) trigger(it, q.c, q.r, q.set, q.depth);
         if ((++n & 31) === 0 && performance.now() - t0 > 8) break;
       }
@@ -38,7 +38,7 @@ function update(dt) {
   floats = floats.filter(f => f.life > 0);
   for (const b of beams) b.life -= dt; beams = beams.filter(b => b.life > 0);
   for (const s of slashes) s.life -= dt; slashes = slashes.filter(s => s.life > 0);
-  for (const s of strikes) { s.t += dt * OPT.speed; if (s.t >= s.dur && !s.hit) { s.hit = true; burst(s.x1, s.y1, s.col, 30); } }
+  for (const s of strikes) { s.t += dt; if (s.t >= s.dur && !s.hit) { s.hit = true; burst(s.x1, s.y1, s.col, 30); } }
   strikes = strikes.filter(s => s.t < s.dur + .05);
   for (const m of motes) { m.y -= m.v * dt; m.x += Math.sin(time + m.a * 9) * 4 * dt; if (m.y < 0) { m.y = H; m.x = Math.random() * W; } }
   slotFlash = slotFlash.map(v => Math.max(0, v - dt * 2));

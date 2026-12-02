@@ -1,6 +1,10 @@
 // ---------- Novedades (changelog) ----------
 // La primera entrada es siempre la versión actual (GAME_VERSION). Añade una nueva arriba en cada versión.
 const CHANGELOG = [
+  {v: '0.79', date: '2 dic 2026', sec: [
+    ['Mesa', ['Las piezas hacen un bote elástico al recibir un golpe (crecen, se encogen y vuelven), y se ve bien incluso a ×16', 'La aceleración del tiro solo afecta a la mesa: enemigos, héroe y efectos van a su ritmo']],
+    ['Interfaz', ['El registro indica si un tiro llegó a «cadena al límite» o se cortó por tiempo']],
+  ]},
   {v: '0.78', date: '2 dic 2026', sec: [
     ['Recompensas', ['Botón Cambiar: saca tres piezas nuevas (1 por partida de base)', 'Botón Bloquear: esa pieza no vuelve a salir en la partida y se cambia por otra']],
     ['Campamento', ['Dados trucados: +3 cambios por nivel (hasta 10)', 'Sello de veto: +1 bloqueo por nivel (hasta 5)']],

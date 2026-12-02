@@ -66,7 +66,7 @@ async function endShot() {
     if (has('doblefilo')) rs('doblefilo', Math.round(total - total / 1.5));
     if (has('polvora')) rs('polvora', Math.round(aoe - aoe / 1.5));
     sh.rs = sh.rs || {}; G.rsLast = sh.rs; }
-  clog(`Tu tiro: <b>${bigN(main)}</b> de daño${aoe ? ` + <b>${bigN(aoe)}</b> a todos` : ''} · ${sh.hits} golpes${sh.crits ? ` · ${sh.crits} críticos` : ''}${sh.healed ? ` · +${bigN(sh.healed)} vida` : ''}${(sh.slots || []).includes('sellada') ? ' · cayó en tronera sellada' : ''}`, '#ffe9b0', 'shot');
+  clog(`Tu tiro: <b>${bigN(main)}</b> de daño${aoe ? ` + <b>${bigN(aoe)}</b> a todos` : ''} · ${sh.hits} golpes${sh.crits ? ` · ${sh.crits} críticos` : ''}${sh.healed ? ` · +${bigN(sh.healed)} vida` : ''}${sh.capped ? ' · cadena al límite' : ''}${sh.timeCut ? ' · tiro cortado por tiempo' : ''}${(sh.slots || []).includes('sellada') ? ' · cayó en tronera sellada' : ''}`, '#ffe9b0', 'shot');
   G.stats.maxCombo = Math.max(G.stats.maxCombo, sh.hits); G.stats.maxHit = Math.max(G.stats.maxHit, isFinite(total) ? total || 0 : Number.MAX_VALUE);
   const t0 = tgt();
   if (total > 0) {

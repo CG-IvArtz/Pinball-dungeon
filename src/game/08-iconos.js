@@ -73,7 +73,8 @@ function drawIcon(g, k, s, base = '#fff6e6') {
 function drawItem(g, cl, x, y, s = 1) {
   const d = IT[cl.id], r = IR * s * (1 + Math.min(cl.flash, 1) * .18);
   g.save(); g.translate(x, y);
-  const sq = cl.sq || 0; g.scale(1 + sq * .22, 1 - sq * .18);
+  // Bote elástico: crece, se encoge un poco y vuelve a su tamaño. Solo visual: la zona de choque no cambia.
+  const sq = cl.sq || 0; if (sq > 0) { const p = 1 - sq, k = 1 + .3 * Math.exp(-4.5 * p) * Math.sin(p * Math.PI * 2.6 + .35) ; g.scale(k, k); }
   if (cl.disabled) g.globalAlpha *= .28;
   if (cl.webNow && cl.disabled) { g.save(); g.globalAlpha = .9; g.strokeStyle = '#d8d8e0'; g.lineWidth = 1.2; for (let k = 0; k < 4; k++) { const a = k * Math.PI / 4; g.beginPath(); g.moveTo(Math.cos(a) * IR * 1.2, Math.sin(a) * IR * 1.2); g.lineTo(-Math.cos(a) * IR * 1.2, -Math.sin(a) * IR * 1.2); g.stroke(); } g.beginPath(); g.arc(0, 0, IR * .6, 0, 7); g.stroke(); g.restore(); }
   // Piezas de un uso por combate: cuerpo hexagonal en vez de circular.

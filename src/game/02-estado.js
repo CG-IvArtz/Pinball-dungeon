@@ -1,7 +1,7 @@
 // ---------- Estado ----------
 let uidN = 1;
 const mk = (id, lvl = 1, rot = 0) => { seeItem(id); return {id, lvl, rot, uid: uidN++, flash: 0, disabled: false, hits: 0, cd: 0, sq: 0, used: 0}; };
-let G = null, CB = null, time = 0;
+let G = null, CB = null, time = 0, btime = 0; // time: reloj real (animaciones); btime: reloj de la mesa, que se acelera en los tiros
 const has = id => !!G && G.P.relics.includes(id);
 const isChar = id => !!G && G.char === id;
 const relicCap = () => C.relicSlots + (META.upg.hueco || 0);

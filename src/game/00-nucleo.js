@@ -32,7 +32,7 @@ const HX = 544, HW = 404 / (COLS + .5), HR = HW / Math.sqrt(3), HS = HR * 1.5, H
 const LX = 746, LY = 26, CEIL = 16, WL = 540, WR = 952, FLOOR_Y = 436, SLOT_Y = 438;
 const PX = 96, PY = 292, GROUND = 360;
 
-const sleep = ms => new Promise(r => setTimeout(r, ms / (OPT.speed || 1)));
+const sleep = ms => new Promise(r => setTimeout(r, ms)); // la velocidad del juego solo afecta a la mesa
 const bigN = n => { if (!isFinite(n) || n >= Number.MAX_VALUE) return '∞'; n = Math.round(n); const a = Math.abs(n); if (a >= 1e9) { const e = Math.floor(Math.log10(a)); return fmt(+(n / Math.pow(10, e)).toFixed(3)) + 'e' + e; } if (a >= 1e6) return fmt(+(n / 1e6).toFixed(a >= 1e7 ? 1 : 2)) + ' M'; if (a < 1e4) return String(n); const s = String(a); let o = ''; for (let i = 0; i < s.length; i++) { if (i && (s.length - i) % 3 === 0) o += '.'; o += s[i]; } return (n < 0 ? '-' : '') + o; };
 const fmt = n => String(+(+n).toFixed(2)).replace('.', ',');
 const rnd = a => a[Math.floor(Math.random() * a.length)];

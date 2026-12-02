@@ -217,7 +217,7 @@ function openOpts(back, cat) {
   const cats = [['audio', 'Sonido', 'note'], ['juego', 'Juego', 'gear'], ['controles', 'Controles', 'keys'], ['datos', 'Datos', 'scroll']];
   const pane = {
     audio: () => row('Efectos', 'Golpes, monedas, avisos.', sld('sfx', 'Volumen de efectos')) + row('Música', 'Una canción por acto.', sld('music', 'Volumen de música')),
-    juego: () => row('Velocidad de la bola', 'Afecta solo a la animación.', `<div class="seg">${[1, 1.5, 2].map(v => `<button class="${OPT.speed === v ? 'on' : ''}" data-m="spd" data-i="${v * 10}">×${fmt(v)}</button>`).join('')}</div>`)
+    juego: () => row('Velocidad de la bola', 'Solo afecta a la mesa: los enemigos van a su ritmo.', `<div class="seg">${[1, 1.5, 2].map(v => `<button class="${OPT.speed === v ? 'on' : ''}" data-m="spd" data-i="${v * 10}">×${fmt(v)}</button>`).join('')}</div>`)
       + row('Temblor de pantalla', 'Sacudidas al recibir y dar golpes fuertes.', tog('shake', OPT.shake))
       + row('Pistas', 'Un aviso breve la primera vez que entras en cada sala.', tog('tips', OPT.tips !== false))
       + row('Tutorial', META.tutDone ? 'Ya completado. Puedes volver a verlo en la próxima partida.' : 'Se ofrecerá al empezar la próxima partida.', `<button class="btn sm" data-m="tut" ${META.tutDone ? '' : 'disabled'}>${META.tutDone ? 'Volver a ofrecer' : 'Pendiente'}</button>`),

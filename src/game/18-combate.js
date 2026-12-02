@@ -174,7 +174,7 @@ function qpop() {
 const busyShot = () => CB && CB.queue.length > 1500;
 function trigger(cell, c, r, set, depth) {
   const d = IT[cell.id], [x, y] = center(c, r), sh = CB.shot, e = tgt(), kw = d.kw || [];
-  set.add(cell.uid); cell.flash = 1; cell.sq = 1;
+  set.add(cell.uid); cell.flash = 1; if (!(cell.sq > .55)) cell.sq = 1; // el bote no se reinicia a medias: a ×16 se sigue viendo
   if (d.perCombat) { if (cell.spent) return; cell.pcUsed = (cell.pcUsed || 0) + 1; if (cell.pcUsed >= pcUsesOf(cell)) { cell.spent = true; cell.disabled = true; } }
   if (d.endDmgPct) { // se carga ahora y actúa al final del tiro
     sh.endPct = (sh.endPct || 0) + stat(cell, 'endDmgPct'); sh.endBurn = (sh.endBurn || 0) + stat(cell, 'endBurnPct'); sh.endPoison = (sh.endPoison || 0) + stat(cell, 'endPoisonPct');
@@ -266,7 +266,7 @@ function trigger(cell, c, r, set, depth) {
     let k = 0;
     for (const L of recent) if (G.board[L.r][L.c] === L.cell && !L.cell.disabled && depth < 14) {
       const [x2, y2] = center(L.c, L.r); if (beams.length < 300) beams.push({x1: x, y1: y, x2, y2, life: .4, col: '200,220,255'});
-      qpush({t: time + .12 + k++ * .08, c: L.c, r: L.r, uid: L.cell.uid, set: new Set([cell.uid]), depth: depth + 1});
+      qpush({t: btime + .12 + k++ * .08, c: L.c, r: L.r, uid: L.cell.uid, set: new Set([cell.uid]), depth: depth + 1});
     }
     if (k) fl(k > 1 ? `eco ×${k}` : 'eco', '#c8dcff');
   } else { sh.recent = (sh.recent || []).filter(L => L.cell !== cell); sh.recent.push({cell, c, r}); if (sh.recent.length > 3) sh.recent.shift(); }
@@ -282,7 +282,7 @@ function trigger(cell, c, r, set, depth) {
     if (d.chainDmg) nb.boost = (nb.boost || 0) + stat(cell, 'chainDmg');
     if (d.imbueBurn || d.imbuePoison || d.imbueHeal || d.imbueCrit || d.imbueGold) { const f = has('tinta') ? 1 + RV('tinta', 1) : 1, m = nb.imb = nb.imb || {};
       for (const [k, key] of [['burn', 'imbueBurn'], ['poison', 'imbuePoison'], ['heal', 'imbueHeal'], ['crit', 'imbueCrit'], ['gold', 'imbueGold']]) if (d[key]) m[k] = (m[k] || 0) + Math.round(stat(cell, key) * f); }
-    qpush({t: time + .1, c: nc, r: nr, uid: nb.uid, set, depth: depth + 1});
+    qpush({t: btime + .1, c: nc, r: nr, uid: nb.uid, set, depth: depth + 1});
   }
 }
 function collide(b, cx, cy, rad, e, kick) {
