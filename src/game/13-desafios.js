@@ -218,6 +218,7 @@ function openOpts(back, cat) {
     audio: () => row('Efectos', 'Golpes, monedas, avisos.', sld('sfx', 'Volumen de efectos')) + row('Música', 'Una canción por acto.', sld('music', 'Volumen de música')),
     juego: () => row('Velocidad de la bola', 'Afecta solo a la animación.', `<div class="seg">${[1, 1.5, 2].map(v => `<button class="${OPT.speed === v ? 'on' : ''}" data-m="spd" data-i="${v * 10}">×${fmt(v)}</button>`).join('')}</div>`)
       + row('Temblor de pantalla', 'Sacudidas al recibir y dar golpes fuertes.', tog('shake', OPT.shake))
+      + row('Pistas', 'Un aviso breve la primera vez que entras en cada sala.', tog('tips', OPT.tips !== false))
       + row('Tutorial', META.tutDone ? 'Ya completado. Puedes volver a verlo en la próxima partida.' : 'Se ofrecerá al empezar la próxima partida.', `<button class="btn sm" data-m="tut" ${META.tutDone ? '' : 'disabled'}>${META.tutDone ? 'Volver a ofrecer' : 'Pendiente'}</button>`),
     controles: () => `<div class="okeys">${KEYS.map(([k, v]) => `<span>${k}</span><span>${v}</span>`).join('')}</div>`,
     datos: () => row('Informe de partidas', 'Se envía solo y anónimo al acabar cada partida, para ajustar el equilibrio.', tog('tele', OPT.telemetry !== false))
@@ -232,7 +233,8 @@ function openOpts(back, cat) {
     shake() { OPT.shake = !OPT.shake; saveMeta(); render(); },
     tele() { OPT.telemetry = OPT.telemetry === false; saveMeta(); render(); },
     spd(i) { OPT.speed = i / 10; saveMeta(); render(); },
-    tut() { META.tutDone = false; saveMeta(); render(); },
+    tut() { META.tutDone = false; META.tips = {}; OPT.tips = true; saveMeta(); render(); },
+    tips() { OPT.tips = OPT.tips === false; saveMeta(); render(); },
     cat_audio() { optCat = 'audio'; render(); }, cat_juego() { optCat = 'juego'; render(); }, cat_controles() { optCat = 'controles'; render(); }, cat_datos() { optCat = 'datos'; render(); },
     wipe() { modal(`<div class="frame" style="max-width:460px;margin:auto"><h2>¿Borrar todo?</h2><p class="dim">Se pierden almas, mejoras del campamento, héroes, desafíos, estadísticas y la partida en curso. No se puede deshacer.</p><div class="row" style="margin-top:16px"><button class="btn" data-m="no">Cancelar</button><button class="btn red" data-m="yes">Borrar</button></div></div>`, {
       no: render, close: render, yes() { try { STORE.removeItem(META_KEY); STORE.removeItem(RUN_KEY); } catch (e) {} location.reload(); } }); },

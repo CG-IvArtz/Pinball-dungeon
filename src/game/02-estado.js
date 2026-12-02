@@ -13,7 +13,7 @@ function newRun(charId, tut) {
   clearRun();
   G = {char: charId, act: 0, map: null, pos: null, threat: tut ? 0 : META.threat, tut: tut ? 0 : -1,
     P: {hp: ch.hp, max: ch.hp, gold: 0, armor: 0, relics: [], weak: 0, poison: 0},
-    slots: [2, 1, 1.5, 1, 2], gems: [null, null, null, null, null], customs: {}, board: Array.from({length: ROWS}, () => Array(COLS).fill(null)), bag: [],
+    slots: [2, 1, 1.5, 1, 2], customs: {}, board: Array.from({length: ROWS}, () => Array(COLS).fill(null)), bag: [],
     stats: {kills: 0, maxHit: 0, maxCombo: 0, fights: 0}};
   G.P.max += (u.vida || 0) * 3; G.P.hp = G.P.max;
   G.P.gold += (u.oro || 0) * 10;
@@ -34,6 +34,8 @@ function continueRun() {
   const s = loadRun(); if (!s) return;
   G = s; let mx = 0;
   G.P.relics = G.P.relics.filter(id => RL[id]);
+  if ((G.P.rbag || []).length) { G.P.gold += 15 * G.P.rbag.length; } delete G.P.rbag; // partidas antiguas: el relicario se vende
+  delete G.gems; // partidas antiguas: ya no hay gemas
   for (const [id, def] of Object.entries(G.customs || {})) registerCustom(id, def);
   while (G.board.length < ROWS) G.board.push(Array(COLS).fill(null));
   if (G.board.length > ROWS) { for (const row of G.board.slice(ROWS)) for (const c of row) if (c) G.bag.push(c); G.board.length = ROWS; }

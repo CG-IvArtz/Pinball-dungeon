@@ -37,7 +37,6 @@
   "minFights": 4,
   "enemyDmgMul": 0.5,
   "endlessHpK": 0.15,
-  "stashCap": 6,
   "endlessSoulMul": 0.25,
   "ballDmg": 2
  },
@@ -462,144 +461,6 @@
    "curse": "vacio"
   }
  ],
- "gems": {
-  "oro": {
-   "name": "Topacio",
-   "col": "#f2c14e",
-   "vals": [
-    3,
-    5,
-    8
-   ],
-   "text": "+{v} oro por cada bola que cae aquí.",
-   "verb": "Paga"
-  },
-  "fuego": {
-   "name": "Rubí",
-   "col": "#ff8a3c",
-   "vals": [
-    0.5,
-    1,
-    1.5
-   ],
-   "text": "Quemadura al objetivo igual a {v}× los golpes del tiro.",
-   "verb": "Arde"
-  },
-  "veneno": {
-   "name": "Esmeralda",
-   "col": "#8de05a",
-   "vals": [
-    0.5,
-    1,
-    1.5
-   ],
-   "text": "Veneno al objetivo igual a {v}× los golpes del tiro.",
-   "verb": "Envenena",
-   "f": true
-  },
-  "vida": {
-   "name": "Granate",
-   "col": "#e0484f",
-   "vals": [
-    3,
-    5,
-    8
-   ],
-   "text": "Te cura un {v}% de tu vida máxima.",
-   "verb": "Sangra"
-  },
-  "escudo": {
-   "name": "Zafiro",
-   "col": "#7fb2ff",
-   "vals": [
-    4,
-    8,
-    13
-   ],
-   "text": "+{v} armadura (crece en cada acto).",
-   "verb": "Protege"
-  },
-  "rebote": {
-   "name": "Ojo de gato",
-   "col": "#45d6cf",
-   "vals": [
-    1,
-    2,
-    3
-   ],
-   "text": "La bola vuelve a salir desde arriba ({v} por bola).",
-   "verb": "Rebota"
-  },
-  "eco": {
-   "name": "Ópalo",
-   "col": "#c8dcff",
-   "vals": [
-    2,
-    3,
-    4
-   ],
-   "text": "Repite las {v} últimas piezas activadas.",
-   "verb": "Repite"
-  },
-  "prisma": {
-   "name": "Diamante",
-   "col": "#ff7ad9",
-   "vals": [
-    1.25,
-    1.5,
-    2
-   ],
-   "text": "La primera bola de cada tiro que cae aquí multiplica el multiplicador ×{v}.",
-   "verb": "Multiplica"
-  },
-  "cristal": {
-   "name": "Cuarzo",
-   "col": "#9be7ff",
-   "vals": [
-    0.1,
-    0.2,
-    0.3
-   ],
-   "text": "Cada bola que cae aquí suma +{v} a esta tronera para toda la partida.",
-   "verb": "Crece"
-  },
-  "tormenta": {
-   "name": "Amatista",
-   "col": "#b38cff",
-   "vals": [
-    1,
-    2,
-    3
-   ],
-   "text": "Daño a todos igual a {v}× los golpes del tiro.",
-   "verb": "Truena",
-   "f": true
-  },
-  "vacio": {
-   "name": "Obsidiana",
-   "col": "#6b5cff",
-   "vals": [
-    1,
-    2,
-    3
-   ],
-   "text": "Recarga tus piezas agotables (hasta {v} veces por tiro).",
-   "verb": "Recarga",
-   "f": true
-  },
-  "vitalidad": {
-   "name": "Perla",
-   "col": "#ff8fa8",
-   "vals": [
-    2,
-    4,
-    6
-   ],
-   "text": "La primera bola de cada combate que cae aquí te da +{v} vida máxima.",
-   "verb": "Fortalece",
-   "f": true
-  }
- },
  "curses": {
   "sello": {
    "name": "Sello del liche",
@@ -3347,30 +3208,6 @@
  ],
  "relics": [
   {
-   "id": "joyero",
-   "name": "Joyero",
-   "icon": "gem",
-   "rar": "r",
-   "text": "Todas tus gemas actúan un nivel por encima.",
-   "up": false
-  },
-  {
-   "id": "engaste",
-   "name": "Engaste",
-   "icon": "gemslot",
-   "rar": "c",
-   "text": "Cada bola que cae en una tronera con gema: +0,3 al multiplicador.",
-   "up": true
-  },
-  {
-   "id": "resonancia",
-   "name": "Diapasón",
-   "icon": "drum",
-   "rar": "r",
-   "text": "Dos troneras contiguas con la misma gema actúan un nivel por encima.",
-   "up": false
-  },
-  {
    "id": "jeringa",
    "name": "Jeringa",
    "icon": "syringe",
@@ -5208,17 +5045,20 @@
   },
   {
    "title": "Veta cristalina",
-   "text": "Una gema late dentro de la roca.",
+   "text": "Una veta de oro asoma entre la roca.",
    "options": [
     {
-     "label": "Extraerla: gema al azar",
+     "label": "Picar a fondo: +30 oro, −6 vida",
      "fx": {
-      "gem": 1
+      "gold": 30,
+      "hp": -6
      }
     },
     {
-     "label": "Seguir",
-     "fx": {}
+     "label": "Arrancar lo fácil: +12 oro",
+     "fx": {
+      "gold": 12
+     }
     }
    ]
   },
@@ -6817,10 +6657,7 @@
    "text": "Fusiona piezas 3 veces.",
    "stat": "fusions",
    "goal": 3,
-   "souls": 5,
-   "unlocks": [
-    "resonancia"
-   ]
+   "souls": 5
   },
   {
    "cat": "Colección",
@@ -6830,10 +6667,7 @@
    "text": "Fusiona piezas 15 veces.",
    "stat": "fusions",
    "goal": 15,
-   "souls": 12,
-   "unlocks": [
-    "joyero"
-   ]
+   "souls": 12
   },
   {
    "cat": "Colección",

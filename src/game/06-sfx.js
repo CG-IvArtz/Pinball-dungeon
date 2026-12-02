@@ -25,8 +25,6 @@ const sfx = {
   coinSmall() { if (!sfxOk(.12)) return; tn(1760 + Math.random() * 200, .1, {type: 'sine', v: .025}); tn(2637, .08, {type: 'sine', v: .012, at: .03}); },
   heal() { if (!sfxOk(.6)) return; [523, 659, 784, 1046].forEach((f, i) => tn(f, .45, {type: 'sine', v: .03, at: i * .06, a: .02})); nz2(.4, {f: 6000, v: .008, type: 'highpass', a: .1}); },
   shuffle() { if (!sfxOk(.25)) return; for (let i = 0; i < 4; i++) nz2(.05, {f: 2500 + i * 400, v: .03, at: i * .045, q: 2}); tn(700, .1, {type: 'triangle', v: .02, at: .18}); },
-  gemHit(id) { if (!sfxOk(.05)) return; const k = Object.keys(DATA.gems).indexOf(id), f = [523, 587, 659, 698, 784, 880, 988, 1047, 1175, 1319, 1397, 1568][(k + 12) % 12]; tn(f * 2, .35, {type: 'sine', v: .022}); tn(f * 3, .25, {type: 'sine', v: .008, at: .02}); },
-  gemSet(id) { const k = Math.max(0, Object.keys(DATA.gems).indexOf(id)), f = [523, 587, 659, 698, 784, 880, 988, 1047, 1175, 1319, 1397, 1568][k % 12]; tn(f, .5, {type: 'triangle', v: .04}); tn(f * 1.5, .5, {type: 'sine', v: .025, at: .07}); tn(f * 2, .7, {type: 'sine', v: .02, at: .14}); nz2(.25, {type: 'highpass', f: 6000, v: .012, at: .1}); },
   pickup() { if (!sfxOk(.2)) return; tn(440, .16, {type: 'triangle', v: .04, f2: 880, glide: .1}); tn(1320, .14, {type: 'sine', v: .02, at: .08}); },
   upgrade() { if (!sfxOk(.5)) return; [392, 523, 659, 784, 1046].forEach((f, i) => tn(f, .22, {type: 'square', v: .016, lp: 3500, at: i * .045})); tn(1568, .5, {type: 'sine', v: .025, at: .22}); },
   place() { if (!sfxOk(.12)) return; tn(180, .1, {type: 'triangle', v: .07, f2: 110}); nz2(.06, {f: 900, v: .03, type: 'lowpass'}); },

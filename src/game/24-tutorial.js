@@ -1,34 +1,92 @@
 // ---------- Tutorial ----------
+// Una partida guiada, por lecciones cortas. Cada paso o espera a que hagas algo (wait) o se cierra con un botón (btn).
+// Los pasos con "on" esperan a que llegue ese momento del juego antes de aparecer.
 const TUT = [
-  {on: 'map', title: 'El mapa', text: 'Subes sala a sala hasta el guardián del acto. Elige el combate de abajo.', anchor: () => document.querySelector('.mn.reach'), wait: 'prep'},
-  {title: 'Tu mesa', text: 'Estas tres piedras son tus piezas. Arrastra la espada de la mochila a una casilla vacía.', anchor: () => $('#bag'), wait: 'placed'},
-  {title: 'Cadenas', text: 'La flecha cian de la espada activa a la pieza vecina a la que apunta. Gírala con R o la rueda para que apunte a una piedra.', anchor: () => canvasRect(GX, GY, 380, 380), btn: 'Vale'},
-  {title: 'A luchar', text: 'Cuando tengas la mesa lista, pulsa Combatir.', anchor: () => $('#bFight'), wait: 'fight'},
-  {title: 'Intenciones', text: 'Encima del enemigo ves lo que hará en su turno. Apunta con el ratón y haz clic en la mesa para lanzar.', anchor: () => canvasRect(190, 40, 310, 340), wait: 'launch'},
-  {title: 'Daño', text: 'Cada pieza que toca la bola suma daño y la tronera donde cae suma multiplicador. La parte clara de la vida del enemigo es lo que le vas a quitar.', anchor: () => canvasRect(190, 360, 310, 140), btn: 'Vale'},
-  {on: 'reward', title: 'Recompensa', text: 'Elige una pieza. Busca piezas y reliquias que se potencien entre sí: veneno con lo que aprovecha el veneno, armadura con lo que pega según tu armadura…', anchor: () => document.querySelector('#mbox .cards:last-of-type'), wait: 'pick'},
-  {on: 'map', title: 'Rutas', text: 'Los caminos se cruzan: tiendas, forjas, pozos de vida, eventos, élites con reliquias y altares de fusión, donde unes dos piezas distintas en una nueva. Planifica tu ruta.', anchor: () => $('#legend'), btn: 'Vale'},
-  {on: 'prep', title: 'Fusión', text: 'Suelta la piedra de la mochila encima de otra piedra de la mesa: suben a una piedra de nivel 2. También puedes subir piezas en la forja.', anchor: () => $('#bag'), wait: 'fused'},
-  {title: 'Listo', text: 'En los altares, ciertas parejas de piezas evolucionan en algo nuevo; el Grimorio guarda las pistas. ¡Suerte!', anchor: null, btn: 'Terminar'},
+  {on: 'map', ch: 'El descenso', title: 'El mapa', text: 'Bajas sala a sala hasta el guardián de cada acto. Las salas iluminadas son las que puedes alcanzar.', todo: 'Entra en el combate iluminado.', anchor: () => document.querySelector('.mn.reach'), wait: 'prep'},
+  {ch: 'Tu mesa', title: 'La mesa', text: 'Aquí cae la bola. Cada pieza que toca hace su efecto: las espadas pegan, los escudos dan armadura, las piedras rebotan y suman un poco.', anchor: () => canvasRect(GX, GY, 380, 380), btn: 'Entendido'},
+  {ch: 'Tu mesa', title: 'Coloca una pieza', text: 'Tienes una espada nueva en la mochila.', todo: 'Arrástrala a una casilla vacía de la mesa.', anchor: () => $('#bag'), wait: 'placed', arg: 'espada'},
+  {ch: 'Tu mesa', title: 'Cadenas', text: 'La flecha de la espada señala a una vecina: cuando la bola golpea la espada, también activa esa pieza. Un golpe, dos efectos.', todo: 'Gira la espada con R, la rueda o el botón Girar.', anchor: () => canvasRect(GX, GY, 380, 380), wait: 'rotate'},
+  {ch: 'Combate', title: 'Intenciones', text: 'Sobre cada enemigo ves lo que hará en su turno. Si va a pegar fuerte, la armadura de tus escudos lo frena.', anchor: () => canvasRect(190, 40, 310, 340), btn: 'Entendido'},
+  {ch: 'Combate', title: '¡A luchar!', text: 'La mesa está lista. Puedes volver a colocar piezas antes de cada combate, nunca durante.', todo: 'Pulsa Combatir.', anchor: () => $('#bFight'), wait: 'fight'},
+  {ch: 'Combate', title: 'Apunta y lanza', text: 'Mueve el puntero para apuntar: la línea muestra la salida de la bola. Busca tus mejores piezas.', todo: 'Haz clic en la mesa para lanzar.', anchor: () => canvasRect(GX, GY - 40, 380, 120), wait: 'launch'},
+  {on: 'resolved', ch: 'Combate', title: 'Daño × multiplicador', text: 'Las piezas suman daño; la tronera donde cae la bola suma multiplicador. Al final se multiplican: ahí salen los números grandes.', anchor: () => canvasRect(WL, SLOT_Y, WR - WL, TRON_H), btn: 'Entendido'},
+  {ch: 'Combate', title: 'Su turno', text: 'Después de tus lanzamientos actúan los enemigos. La parte clara de su barra de vida es el daño que les vas a quitar.', anchor: () => canvasRect(190, 40, 310, 340), btn: 'Seguir luchando'},
+  {on: 'reward', ch: 'Botín', title: 'Elige una pieza', text: 'Tras cada victoria eliges botín. Busca piezas que se potencien: veneno con lo que aprovecha veneno, armadura con lo que pega según tu armadura…', todo: 'Coge una (o pasa por 5 oro).', anchor: () => document.querySelector('#mbox .cards:last-of-type'), wait: 'pick'},
+  {on: 'map', ch: 'El descenso', title: 'Rutas', text: 'Los caminos se cruzan: tiendas, forjas, pozos, eventos, élites y altares. Cada sala que pises por primera vez te la explicaré allí mismo.', anchor: () => $('#legend'), btn: 'Entendido'},
+  {on: 'prep', ch: 'Fusión', title: 'Dos iguales, una mejor', text: 'Te he dado otra piedra. Dos piezas iguales del mismo nivel se funden en una de nivel superior.', todo: 'Suelta la piedra de la mochila sobre la piedra de la mesa.', anchor: () => $('#bag'), wait: 'fused'},
+  {ch: 'Reliquias', title: 'Reliquias', text: 'Arriba llevas tus reliquias: efectos pasivos para toda la partida. Los huecos son limitados; si encuentras otra con todo lleno, vendes una (15 oro) para hacerle sitio.', anchor: () => $('#hRel'), btn: 'Entendido'},
+  {ch: 'Listo', title: '¡A por todas!', text: 'Ya sabes lo esencial. El Grimorio guarda todo lo que vayas descubriendo, y te dejaré una pista la primera vez que entres en cada sala.', anchor: null, btn: 'Terminar'},
 ];
-let coachStep = null;
+
+// Pistas de un solo uso: aparecen la primera vez que ves algo, en cualquier partida.
+const TIPS = {
+  shop: ['La tienda', 'Compra piezas, reliquias y servicios.'],
+  forge: ['La forja', 'Un trabajo por visita: subir de nivel una pieza, pulir una reliquia o grabar una tronera para que multiplique más.'],
+  altar: ['El altar', 'Une dos piezas distintas en una nueva. Algunas parejas evolucionan en algo especial; el Grimorio guarda las pistas.'],
+  well: ['El pozo', 'Cura ahora o gana vida máxima para el resto de la partida.'],
+  event: ['Evento', 'Cada evento es una apuesta distinta. Lee bien las opciones: algunas cuestan vida.'],
+  elite: ['Élite', 'Más duro que un combate normal, pero suelta una reliquia.'],
+  boss: ['Guardián', 'El jefe del acto. Mira sus intenciones: algunos cambian de fase a media vida.'],
+  relicFull: ['Sin hueco', 'Tus reliquias están llenas. Vende una para quedarte la nueva, o renuncia a ella por oro.'],
+};
+
+let coachStep = null, coachTip = null;
 function canvasRect(x, y, w, h) { const r = cv.getBoundingClientRect(), s = r.width / W; return {left: r.left + x * s, top: r.top + y * s, width: w * s, height: h * s}; }
+const tutOn = () => G && G.tut >= 0 && G.tut < TUT.length;
+
 function coachEvent(ev, arg) {
-  if (!G || G.tut < 0 || G.tut >= TUT.length) return;
+  if (!tutOn()) return;
   const st = TUT[G.tut];
   if (coachStep === null) { if (st.on === ev) setTimeout(() => coachShow(), 250); return; }
-  if (st.wait === ev && (ev !== 'placed' || arg === 'espada')) coachNext();
+  if (st.wait === ev && (!st.arg || arg === st.arg)) coachNext();
 }
-function coachShow() { if (!G || G.tut < 0 || G.tut >= TUT.length) return; coachStep = G.tut; const st = TUT[G.tut]; $('#coach').innerHTML = `<b>${st.title}</b>${st.text}${st.btn ? `<div class="row"><button class="btn sm go" id="coachBtn">${st.btn}</button></div>` : ''}`; $('#coach').hidden = false; const b = $('#coachBtn'); if (b) b.onclick = coachNext; }
+function coachCard(head, title, text, todo, btns) {
+  const box = $('#coach');
+  box.innerHTML = `<div class="ch-head">${head}</div><b>${title}</b><p>${text}</p>${todo ? `<p class="ch-todo">${todo}</p>` : ''}<div class="row">${btns}</div>`;
+  box.hidden = false;
+}
+function coachShow() {
+  if (!tutOn()) return;
+  coachTip = null; coachStep = G.tut;
+  const st = TUT[G.tut], n = G.tut + 1;
+  const dots = TUT.map((_, i) => `<i class="${i < G.tut ? 'd' : i === G.tut ? 'c' : ''}"></i>`).join('');
+  coachCard(`<span>${esc(st.ch)}</span><span class="ch-dots" aria-label="Paso ${n} de ${TUT.length}">${dots}</span>`, st.title, st.text, st.todo,
+    `<button class="btn sm ghost" id="coachSkip">Saltar tutorial</button>${st.btn ? `<button class="btn sm go" id="coachBtn">${st.btn}</button>` : ''}`);
+  $('#coach').classList.remove('tip');
+  const b = $('#coachBtn'); if (b) b.onclick = coachNext;
+  $('#coachSkip').onclick = coachSkip;
+}
 function coachNext() {
   coachHide(); G.tut++; saveRun();
   if (G.tut >= TUT.length) { G.tut = -1; META.tutDone = true; saveMeta(); return; }
   const st = TUT[G.tut]; if (!st.on) setTimeout(coachShow, 200);
 }
-function coachHide() { coachStep = null; $('#coach').hidden = true; $('#coachRing').hidden = true; }
+function coachSkip() {
+  coachHide(); if (G) { G.tut = -1; saveRun(); } META.tutDone = true; saveMeta();
+  toast('Tutorial saltado. Puedes repetirlo desde Ajustes.');
+}
+function coachHide() { coachStep = null; coachTip = null; $('#coach').hidden = true; $('#coachRing').hidden = true; }
+
+// Pista puntual: no bloquea, se coloca abajo y se cierra con un botón.
+function tip(id) {
+  if (!TIPS[id] || coachStep !== null) return;
+  META.tips = META.tips || {};
+  if (META.tips[id] || META.opts.tips === false) return;
+  META.tips[id] = 1; saveMeta();
+  const [title, text] = TIPS[id];
+  coachTip = id;
+  coachCard('<span>Pista</span>', title, text, '', `<button class="btn sm ghost" id="coachOff">No más pistas</button><button class="btn sm go" id="coachBtn">Vale</button>`);
+  $('#coach').classList.add('tip');
+  $('#coachBtn').onclick = coachHide;
+  $('#coachOff').onclick = () => { META.opts.tips = false; saveMeta(); coachHide(); };
+}
+
 function coachPlace() {
-  if (coachStep === null || $('#coach').hidden) return;
-  const st = TUT[coachStep], el = st.anchor && st.anchor(), box = $('#coach'), ring = $('#coachRing');
+  const box = $('#coach'), ring = $('#coachRing');
+  if (box.hidden) return;
+  if (coachTip) { ring.hidden = true; box.style.left = (innerWidth - box.offsetWidth) / 2 + 'px'; box.style.top = innerHeight - box.offsetHeight - 16 + 'px'; return; }
+  if (coachStep === null) return;
+  const st = TUT[coachStep], el = st.anchor && st.anchor();
   let r = el ? (el.getBoundingClientRect ? el.getBoundingClientRect() : el) : null;
   if (r && !r.width) r = null;
   if (r) {
@@ -40,4 +98,3 @@ function coachPlace() {
     box.style.left = x + 'px'; box.style.top = Math.max(8, Math.min(innerHeight - bh - 8, y)) + 'px';
   } else { ring.hidden = true; box.style.left = (innerWidth - box.offsetWidth) / 2 + 'px'; box.style.top = innerHeight * .35 + 'px'; }
 }
-

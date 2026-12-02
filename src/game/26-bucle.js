@@ -33,7 +33,7 @@ function update(dt) {
   for (const s of strikes) { s.t += dt * OPT.speed; if (s.t >= s.dur && !s.hit) { s.hit = true; burst(s.x1, s.y1, s.col, 30); } }
   strikes = strikes.filter(s => s.t < s.dur + .05);
   for (const m of motes) { m.y -= m.v * dt; m.x += Math.sin(time + m.a * 9) * 4 * dt; if (m.y < 0) { m.y = H; m.x = Math.random() * W; } }
-  slotFlash = slotFlash.map(v => Math.max(0, v - dt * 2)); for (let k = 0; k < 5; k++) { gemPulse[k] = Math.max(0, gemPulse[k] - dt * 2.5); if (k < 4) engPulse[k] = Math.max(0, engPulse[k] - dt * 1.6); }
+  slotFlash = slotFlash.map(v => Math.max(0, v - dt * 2));
   if (big) { big.life -= dt; if (big.life <= 0) big = null; }
   shake = Math.max(0, shake - dt * 30); redFlash = Math.max(0, redFlash - dt * 1.5); plHurt = Math.max(0, plHurt - dt * 3); whiteFlash = Math.max(0, whiteFlash - dt * 2);
   for (const e of CB.enemies) { e.hurt = Math.max(0, e.hurt - dt * 4); e.lunge = Math.max(0, e.lunge - dt * 2.6); e.kx *= Math.pow(.001, dt); if (!e.alive) e.dead = Math.min(1, e.dead + dt * 2); }

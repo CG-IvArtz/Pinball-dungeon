@@ -56,4 +56,4 @@ Promise.all([document.fonts.load('20px "Lilita One"'), document.fonts.load('700 
 document.addEventListener('pointerdown', audio, {once: true});
 requestAnimationFrame(frame);
 window.genMapT = (a) => genMap(a);
-window.__g = {get G() { return G; }, openForge: (...a) => openForge(...a), openWell: (...a) => openWell(...a), get CB() { return CB; }, launch, beginFight, center, mk, get hand() { return hand; }, setAim: a => { aimAng = a; }, META, enterNode, reachable, pickUpgrade, openAltar, pickGem, openGrim, startCombat, openShop};
+window.__g = {get G() { return G; }, openForge: (...a) => openForge(...a), openWell: (...a) => openWell(...a), get CB() { return CB; }, launch, beginFight, center, mk, get hand() { return hand; }, setAim: a => { aimAng = a; }, META, enterNode, reachable, pickUpgrade, openAltar, placeAt, rotate, set hand(v) { hand = v; }, openGrim, startCombat, openShop};

@@ -43,14 +43,13 @@ function endScreenHTML(won, unlock, souls, mul) {
   ].filter(t => t[3] || t[1] !== 0).slice(0, 9);
   const sl = Object.entries(G.sl || {}).filter(([, v]) => v);
   const rel = G.P.relics.map(id => { const r = RL[id]; return r ? `<span class="eb-rel" data-tt="${esc(r.name)}|${esc(String(r.text).replace(/<[^>]+>/g, ''))}">${iconImg(r.icon, 36, '#36222c', RRC[r.rar])}</span>` : ''; }).join('');
-  const gems = (G.gems || []).map((g0, i) => { const g = gemAt(i); return g && DATA.gems[g.id] ? `<span class="eb-rel" data-tt="${esc(DATA.gems[g.id].name)}|${esc(DATA.gems[g.id].text.replace('{v}', DATA.gems[g.id].vals[g.lvl - 1]))}">${gemImg(g.id, 30)}</span>` : ''; }).join('');
   return `<div class="end ${won ? 'won' : 'lost'}">
     <div class="end-head"><h2 class="end-title fd">${won ? 'Victoria' : G.endless ? 'Fin del infinito' : 'Derrota'}</h2>
       <div class="end-sub">${portraitImg(G.char, 30)}<b>${esc(ch.name)}</b><span>${esc(actTxt)}</span>${G.threat ? `<span class="end-thr">Amenaza ${G.threat}</span>` : ''}</div></div>
     <div class="end-trail">${endTrail(won)}</div>
     <div class="end-grid">
       <div class="end-card end-fate">${fate}<div class="ef-hero">${bigPortrait(G.char, 120)}</div></div>
-      <div class="end-card end-build"><div class="ec-h">Tu mesa</div><div class="eb-board">${endBoard()}</div>${rel ? `<div class="ec-h sm">Reliquias</div><div class="eb-rels">${rel}</div>` : ''}${gems ? `<div class="ec-h sm">Gemas</div><div class="eb-rels">${gems}</div>` : ''}</div>
+      <div class="end-card end-build"><div class="ec-h">Tu mesa</div><div class="eb-board">${endBoard()}</div>${rel ? `<div class="ec-h sm">Reliquias</div><div class="eb-rels">${rel}</div>` : ''}</div>
       <div class="end-card end-stats"><div class="ec-h">La partida</div><div class="es-tiles">${tiles.map(([n, v, c, big], i) => `<div class="es-t${big ? ' big' : ''}" style="--d:${300 + i * 70}ms${c ? `;--c:var(--${c})` : ''}"><b class="fd">${v}</b><span>${n}</span></div>`).join('')}</div></div>
     </div>
     <div class="end-souls"><div class="esl-rows">${sl.map(([kk, v], i) => `<div class="esl" style="--d:${900 + i * 120}ms"><span>${SOUL_LBL[kk] || kk}</span><b class="fd">+${v}</b></div>`).join('')}${mul > 1 ? `<div class="esl" style="--d:${900 + sl.length * 120}ms"><span>Amenaza y cuenco</span><b class="fd">×${fmt(+mul.toFixed(2))}</b></div>` : ''}</div>

@@ -1,4 +1,4 @@
-// ---------- Troneras: cinco bocas de piedra con su engaste ----------
+// ---------- Troneras: cinco bocas de piedra con su multiplicador ----------
 const TRON_H = 56;
 // Arte de la mesa (imágenes); si no han cargado, se dibuja por código
 const BOARD_ART = {}; for (const [k, src] of [['frame', 'assets/mesa_marco.webp'], ['bg', 'assets/mesa_fondo.webp'], ['tron', 'assets/tronera.webp'], ['pin', 'assets/pivote.webp']]) { const im = new Image(); im.src = src; BOARD_ART[k] = im; }
@@ -11,7 +11,7 @@ function nine(g, im, x, y, w, h, sc, dc) {
 // Geometría de la tronera pintada (fracciones de la imagen): centro y radio del aro, y altura del número
 const TRON_ART = {ringX: .501, ringY: .269, ringR: .107, numY: .74};
 function drawTroneras(g) {
-  const sw = (WR - WL) / G.slots.length, eng = activeEng(), gy0 = SLOT_Y + 19;
+  const sw = (WR - WL) / G.slots.length;
   G.slots.forEach((m, i) => {
     const x = WL + i * sw, cx = x + sw / 2, sealed = i === CB.sealed, mb = m + ((CB.slotB && CB.slotB[i]) || 0) + (has('ojodragon') ? RV('ojodragon', .5) : 0);
     const col = sealed ? '#ff6b6b' : mb >= 3 ? '#ff7ad9' : mb >= 2 ? '#ffd257' : mb > 1 ? '#45d6cf' : '#8a7a80';
@@ -21,9 +21,6 @@ function drawTroneras(g) {
       if (mb >= 2 && !sealed) { const gg = g.createRadialGradient(cx, ty + th2 * .75, 2, cx, ty + th2 * .75, tw * .45); gg.addColorStop(0, hexA(col, .35 + .1 * Math.sin(time * 3 + i))); gg.addColorStop(1, hexA(col, 0)); g.fillStyle = gg; g.fillRect(x, ty, sw, th2); }
       g.drawImage(T, x + 1, ty, tw, th2);
       if (slotFlash[i]) { g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = slotFlash[i] * .35; g.drawImage(T, x + 1, ty, tw, th2); g.restore(); }
-      const gO = gemAt(i);
-      if (gO) { drawGem(g, gO.id, gemLvl(i), cx, gyA, rr * 1.12, time + i, gemPulse[i]); if (gO.id2) drawGem(g, gO.id2, gemLvl(i), cx + rr, gyA + rr * .6, rr * .5, time); }
-      if (gO && gemPulse[i] > .05) { g.strokeStyle = hexA(DATA.gems[gO.id].col, gemPulse[i]); g.lineWidth = 2; g.beginPath(); g.arc(cx, gyA, rr + 6 + (1 - gemPulse[i]) * 22, 0, 7); g.stroke(); }
       txt(sealed ? 'sellada' : '×' + fmt(+mb.toFixed(2)), cx, ty + TRON_ART.numY * th2, col, sealed ? 18 : (mb >= 10 ? 20 : 24));
       if (sealed) { g.strokeStyle = '#ff6b6bcc'; g.lineWidth = 3; g.beginPath(); g.moveTo(x + 14, ty + 6); g.lineTo(x + sw - 14, ty + th2 - 6); g.moveTo(x + sw - 14, ty + 6); g.lineTo(x + 14, ty + th2 - 6); g.stroke(); }
       return;
@@ -35,53 +32,18 @@ function drawTroneras(g) {
     g.fillStyle = '#3a2830'; g.fillRect(x, SLOT_Y, 2, TRON_H); g.fillRect(x + sw - 2, SLOT_Y, 2, TRON_H);
     g.fillStyle = col; g.fillRect(x + 6, SLOT_Y + TRON_H - 7, sw - 12, 3);
     if (mb >= 2 && !sealed) { g.fillStyle = hexA(col, .12 + .06 * Math.sin(time * 3 + i)); g.fillRect(x + 4, SLOT_Y + TRON_H - 24, sw - 8, 18); }
-    // engaste y gema
-    const gO = gemAt(i);
-    drawBezel(g, cx, gy0, 12, !gO);
-    if (gO) { drawGem(g, gO.id, gemLvl(i), cx, gy0, 12, time + i, gemPulse[i]); if (gO.id2) drawGem(g, gO.id2, gemLvl(i), cx + 9, gy0 + 6, 5, time); }
-    if (gO && gemPulse[i] > .05) { g.strokeStyle = hexA(DATA.gems[gO.id].col, gemPulse[i]); g.lineWidth = 2; g.beginPath(); g.arc(cx, gy0, 14 + (1 - gemPulse[i]) * 22, 0, 7); g.stroke(); }
     // multiplicador
     txt(sealed ? 'sellada' : '×' + fmt(+mb.toFixed(2)), cx, SLOT_Y + 48, col, sealed ? 20 : (mb >= 10 ? 22 : 28));
     if (sealed) { g.strokeStyle = '#ff6b6b99'; g.lineWidth = 3; g.beginPath(); g.moveTo(x + 8, SLOT_Y + 6); g.lineTo(x + sw - 8, SLOT_Y + TRON_H - 8); g.moveTo(x + sw - 8, SLOT_Y + 6); g.lineTo(x + 8, SLOT_Y + TRON_H - 8); g.stroke(); }
   });
-  // cadenas de engarce entre gemas contiguas
-  for (const A of eng) {
-    const T = bart('tron'), tw = sw - 2, th2 = T ? tw * T.naturalHeight / T.naturalWidth : 0, gyC = T ? SLOT_Y + TRON_H - th2 - 1 + TRON_ART.ringY * th2 : gy0, rr = T ? TRON_ART.ringR * tw + 3 : 17;
-    const x1 = WL + sw * (A.i + .5) + rr, x2 = WL + sw * (A.j + .5) - rr, p = engPulse[A.i], dead = A.i === CB.sealed || A.j === CB.sealed;
-    g.save(); g.strokeStyle = dead ? '#5a4650' : p > 0 ? '#fff4c8' : '#d9b25a'; g.lineWidth = 2; if (!dead) { g.shadowColor = '#ffd257'; g.shadowBlur = 4 + p * 16 + Math.sin(time * 3 + A.i) * 2; }
-    const n = Math.max(3, Math.floor((x2 - x1) / 9));
-    for (let k = 0; k < n; k++) { const lx = x1 + (k + .5) * (x2 - x1) / n, ly = gyC + Math.sin(time * 2 + k) * .6; g.beginPath(); if (k % 2) g.ellipse(lx, ly, 4.2, 2.2, 0, 0, 7); else g.ellipse(lx, ly, 4.2, 1, 0, 0, 7); g.stroke(); }
-    g.restore();
-  }
 }
 function land(b) {
   const sw = (WR - WL) / G.slots.length, i = Math.max(0, Math.min(G.slots.length - 1, Math.floor((b.x - WL) / sw)));
   CB.shot.dmg += C.ballDmg || 0; (CB.shot.slots = CB.shot.slots || []).push(i === CB.sealed ? 'sellada' : null);
   const m = i === CB.sealed ? 1 : G.slots[i] + (has('ojodragon') ? RV('ojodragon', .5) : 0) + ((CB.slotB && CB.slotB[i]) || 0); slotFlash[i] = 1;
   if (has('amuleto') && !CB.shot.amu && !b.reb) { CB.shot.amu = true; b.reb = true; b.x = LX; b.y = LY; const a = .4 + Math.random() * 2.3; b.vx = Math.cos(a) * C.ballSpeed; b.vy = Math.sin(a) * C.ballSpeed; b.trail = []; relicPing('amuleto'); rs('amuleto', 1); float(WL + sw * (i + .5), SLOT_Y - 44, '¡rebote!', '#45d6cf', 24); return true; }
-  const gO = i === CB.sealed ? null : gemAt(i), gem = gO && gO.id, gl = gO ? gemLvl(i) : 0, gx = WL + sw * (i + .5), e = tgt(), sh = CB.shot;
-  let gy = SLOT_Y - 44; const gf = (t, c) => { float(gx, gy, t, c, 22); gy -= 18; };
-  const gIds = gO ? [gO.id, gO.id2].filter(Boolean) : [];
-  const runGem = gem => { const gv = gemVal(gem, gl);
-    if (gem === 'rebote' && (b.rebN || 0) < gv) { b.rebN = (b.rebN || 0) + 1; b.x = LX; b.y = LY; const a = .4 + Math.random() * 2.3; b.vx = Math.cos(a) * C.ballSpeed; b.vy = Math.sin(a) * C.ballSpeed; b.trail = []; gf('¡rebote!', '#45d6cf'); sfx.boing(); return true; }
-    if (gem === 'oro') { G.P.gold += gv; gf(`+${gv} oro`, '#f2c14e'); }
-    if (gem === 'fuego' && e) { const bb = Math.max(1, Math.round(sh.hits * gv)) + (has('pedernal') ? RVi('pedernal', 1) : 0); if (has('pedernal')) rs('pedernal', RVi('pedernal', 1)); e.burn += bb; gf(`+${bb} quemadura`, '#ff9a3c'); }
-    if (gem === 'veneno' && e) gf(`+${addPoison(e, Math.max(1, Math.round(sh.hits * gv)))} veneno`, '#8de05a');
-    if (gem === 'vida') { gf(`+${healP(pctHp(gv))} vida`, '#8de05a'); }
-    if (gem === 'escudo') { const av = Math.round(gv * actDmgF()); G.P.armor += av; gf(`+${av} armadura`, '#7fb2ff'); }
-    if (gem === 'eco') { let k = 0; for (const L of (sh.recent || []).slice(-gv)) if (G.board[L.r][L.c] === L.cell && !L.cell.disabled) qpush({t: time + .1 + k++ * .1, c: L.c, r: L.r, uid: L.cell.uid, set: new Set(), depth: 1}); if (k) gf(k > 1 ? `eco ×${k}` : 'eco', '#c8dcff'); }
-    if (gem === 'tormenta') { const v = sh.hits * gv; if (v) { sh.aoe += v; gf(`+${bigN(v)} a todos`, '#b38cff'); } }
-    if (gem === 'vacio' && (sh.vac || 0) < gv) { let n = 0; eachCell(cl => { if (IT[cl.id].once && !IT[cl.id].recharge && cl.used) { cl.used = 0; cl.disabled = false; cl.flash = 1; n++; } }); if (n) { sh.vac = (sh.vac || 0) + 1; gf(`recarga ×${n}`, '#8f84ff'); } }
-    if (gem === 'vitalidad') { CB.vit = CB.vit || {}; if (!CB.vit[i]) { CB.vit[i] = 1; G.P.max += gv; G.P.hp += gv; gf(`+${gv} vida máx.`, '#ff8fa8'); } }
-    if (gem === 'cristal') { G.slots[i] = +(G.slots[i] + gv).toFixed(2); gf(`tronera +${fmt(gv)}`, '#9be7ff'); }
-    return false; };
-  if (gO) { gemPulse[i] = 1; sfx.gemHit(gO.id); }
-  for (const id of gIds) if (runGem(id)) return true;
-  if (gO && !gO.id2) for (const A of activeEng()) { if (A.i !== i && A.j !== i) continue; if (A.i === CB.sealed || A.j === CB.sealed) continue; if (runEng(A, b, i, e, sh, gf)) return true; }
-  if (gem && has('engaste')) { sh.mult += RV('engaste', .3); rs('engaste', RV('engaste', .3)); relicPing('engaste'); }
   if (m !== 1) { CB.shot.mult += m - 1; float(WL + sw * (i + .5), SLOT_Y - 20, '×' + fmt(m) + ' mult', '#ff5a6a', 28); }
   if (has('ojodragon') && i !== CB.sealed) rs('ojodragon', RV('ojodragon', .5));
-  if (gIds.includes('prisma') && !(sh.prism || (sh.prism = {}))[i]) { sh.prism[i] = 1; const pv = gemVal('prisma', gl), add = sh.mult * (pv - 1); sh.mult += add; gf(`×${fmt(pv)} mult`, '#ff7ad9'); }
   if (i === CB.sealed) float(WL + sw * (i + .5), SLOT_Y - 20, 'sellada', '#ff6b6b', 24);
   burst(b.x, FLOOR_Y, '#45d6cf', 18); sfx.slot();
   return false;
@@ -245,7 +207,7 @@ function openReward(base, interest, extra) {
   const choices = ids.map(id => mk(id, Math.random() < lvl2Chance(IT[id].rarity, kind) ? 2 : 1));
   const relic = null;
   const after = () => {
-    if (kind === 'elite') return pickRelic('Botín de élite', relicChoices(3), () => chooseGem('Gema de élite', finishNode));
+    if (kind === 'elite') return pickRelic('Botín de élite', relicChoices(3), finishNode);
     if (kind === 'boss' && !CB.bossRelic) { CB.bossRelic = true; { const bc = relicChoices(3, ['b']); if (bc.length < 3) bc.push(...relicChoices(3 - bc.length, ['r'])); return pickRelic('Reliquia del guardián', bc, () => bossBlessing(after)); } }
     if (kind === 'boss') {
       G.P.hp = Math.min(G.P.max, G.P.hp + Math.round(G.P.max * .5));

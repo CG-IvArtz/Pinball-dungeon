@@ -60,7 +60,7 @@ $('#charList').addEventListener('click', e => {
   const s = e.target.closest('[data-char]');
   if (s) {
     META.threat = tselOf(s.dataset.char); saveMeta();
-    if (!META.tutDone) return modal(`<div class="frame" style="max-width:460px;margin:auto"><h2>¿Tutorial?</h2><p class="dim">Te acompaña en los primeros combates.</p><div class="row" style="margin-top:16px"><button class="btn" data-m="no">Saltar</button><button class="btn go" data-m="yes">Jugar tutorial</button></div></div>`, {
+    if (!META.tutDone) return modal(`<div class="frame" style="max-width:460px;margin:auto"><h2>¿Primera vez?</h2><p class="dim">Una partida guiada con la Exploradora: colocar piezas, cadenas, lanzar, botín y fusiones, paso a paso. Puedes saltarla cuando quieras.</p><div class="row" style="margin-top:16px"><button class="btn" data-m="no">Ya sé jugar</button><button class="btn go" data-m="yes">Partida guiada</button></div></div>`, {
       yes() { closeModal(); newRun('exploradora', true); }, no() { closeModal(); META.tutDone = true; saveMeta(); newRun(s.dataset.char); },
     });
     return newRun(s.dataset.char);

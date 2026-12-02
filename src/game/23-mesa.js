@@ -52,7 +52,7 @@ function renderSide() {
   $('#bag').innerHTML = h;
   $('#bag').classList.toggle('drop', !!hand && prep);
   $('#bagCnt').textContent = `${G.bag.length}/${cap}`;
-  $('#bRot').disabled = !prep; $('#bJew').disabled = !prep || !!hand; $('#bSell').disabled = !prep || !hand;
+  $('#bRot').disabled = !prep; $('#bSell').disabled = !prep || !hand;
   $('#bSell').textContent = hand ? `Vender · ${sellPrice(hand)}` : 'Vender';
   $('#bFight').disabled = !prep && CB.mode !== 'aim';
   $('#bFight').classList.toggle('go', prep);
@@ -77,7 +77,6 @@ $('#bag').addEventListener('pointerdown', e => {
 $('#bag').addEventListener('pointerover', e => { const b = e.target.closest('.bi:not(.empty)'); if (b && G && !drag) { const r = b.getBoundingClientRect(); showTT(itemTT(G.bag[+b.dataset.i]), r.left, r.bottom - 6); } });
 $('#bag').addEventListener('pointerout', e => { if (e.target.closest('.bi')) hideTT(); });
 $('#bRot').addEventListener('click', () => rotate());
-$('#bJew').addEventListener('click', () => { if (CB && CB.mode === 'prep' && !hand) openJewels({mode: 'arrange', title: 'Joyero', then: () => { closeModal(); renderSide(); }}); });
 $('#bSell').addEventListener('click', () => { if (!hand) return; G.P.gold += sellPrice(hand); hand = null; sfx.coin(); noise(.08, .03, 3000); hud(); renderSide(); });
 $('#bFight').addEventListener('click', () => { audio(); if (CB && CB.mode === 'aim') toEdit(); else beginFight(); });
 function toEdit() { if (!CB || CB.mode !== 'aim') return; CB.mode = 'prep'; sfx.ui(); renderSide(); }
@@ -100,8 +99,7 @@ function canvasTT(e, x, y) {
     showTT(`<b>${esc(en.d.name)}</b><span class="dim">${bigN(en.hp)}/${bigN(en.max)} vida</span>${en.affix ? `<br><span style="color:#ff9a3c">${DATA.affixes[en.affix].name}: ${DATA.affixes[en.affix].text}</span>` : ''}<ul>${movesOf(en).map((m, k) => `<li style="${k === en.turn % movesOf(en).length ? 'color:var(--bone)' : ''}">${intentInfo(m, en)[0]}</li>`).join('')}${en.d.phase2 && !en.ph2 ? `<br><span style="color:#ff9a3c">Al bajar del ${Math.round(en.d.phase2.at * 100)}% de vida: ${esc(en.d.phase2.text)}</span>` : ''}</ul>`, e.clientX, e.clientY);
   } else if (y > SLOT_Y && y < SLOT_Y + TRON_H && x > WL && x < WR) {
     const sw = (WR - WL) / G.slots.length, i = Math.max(0, Math.min(4, Math.floor((x - WL) / sw)));
-    const gm = gemAt(i), gl = gemLvl(i), E = activeEng().filter(A => A.i === i || A.j === i);
-    showTT(`<b>Tronera ×${fmt(G.slots[i])}</b><span class="dim">${i === CB.sealed ? 'Sellada este turno: ni multiplica ni activa su gema.' : `Cada bola que cae aquí suma +${fmt(G.slots[i] - 1)} al multiplicador.`}</span>${gm ? `<div style="display:flex;gap:8px;align-items:center;margin-top:6px"><span style="flex:none;width:40px;height:40px;display:inline-block">${gemIcon(gm.id, gl, 40)}</span><div><span style="color:${DATA.gems[gm.id].col};font-weight:700">${esc(gemName(gm))}</span><br>${[gm.id, gm.id2].filter(Boolean).map(x => gemTxtFull(x, gl)).join(' ')}</div></div>${gl > gm.lvl ? `<span class="dim">Potenciada por reliquias (talla ${gl}).</span>` : ''}${E.map(A => `<div style="color:var(--gold);margin-top:4px">⛓ ${esc(A.E.name)}: ${esc(A.E.text(A.t))}</div>`).join('')}${!E.length && !gm.id2 ? engHint(gm.id) : ''}` : '<br><span class="dim">Sin gema.</span>'}${CB.mode === 'prep' ? '<br><span class="dim">Clic: abrir el joyero.</span>' : ''}`, e.clientX, e.clientY);
+    showTT(`<b>Tronera ×${fmt(G.slots[i])}</b><span class="dim">${i === CB.sealed ? 'Sellada este turno: no multiplica.' : `Cada bola que cae aquí suma +${fmt(G.slots[i] - 1)} al multiplicador.`}</span>`, e.clientX, e.clientY);
   } else hideTT();
 }
 cv.addEventListener('pointermove', e => {
@@ -137,7 +135,6 @@ cv.addEventListener('pointerdown', e => {
   if (CB.mode === 'prep') {
     if (e.button === 2) return rotate();
     if (CB.started && x < SW && !hand) { const ei = enemyAt(x, y); if (ei >= 0) { CB.target = ei; sfx.target(); return; } }
-    if (!hand && y > SLOT_Y && y < SLOT_Y + TRON_H && x > WL && x < WR) { openJewels({mode: 'arrange', title: 'Joyero', then: () => { closeModal(); renderSide(); }}); return; }
     const at = cellAt(x, y); if (!at) return;
     if (hand) { placeAt(...at); return; }
     if (pickFromBoard(...at)) drag = {sx: e.clientX, sy: e.clientY, moved: false, from: at};
@@ -169,7 +166,6 @@ addEventListener('keydown', e => {
     if ((k === 'e' || k === 'E') && CB.started) beginFight();
     else if (k === 'r' || k === 'R') rotate(1);
     else if (k === 'q' || k === 'Q') rotate(-1);
-    else if ((k === 'j' || k === 'J') && !hand) $('#bJew').click();
     else if (k === ' ' || k === 'Enter') { e.preventDefault(); audio(); beginFight(); }
   } else if (CB.mode === 'aim') {
     if (k === ' ' || k === 'Enter') { e.preventDefault(); audio(); launch(); }

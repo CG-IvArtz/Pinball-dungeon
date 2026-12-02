@@ -157,19 +157,14 @@ function bossBlessing(then) {
 function pickRelic(title, ids, then) {
   if (!ids.length) { G.P.gold += 25; toast('+25 oro'); return then(); }
   const full = G.P.relics.length >= relicCap();
-  if (full && (G.P.rbag || []).length >= C.stashCap) return modal(`<div class="frame"><h2>${title}</h2><p class="dim">Tus huecos y tu relicario (${C.stashCap}) están llenos. Elige una reliquia nueva y luego decide cuál de las guardadas vendes, o déjalas.</p><div class="cards">${ids.map((id, i) => relicCard(id, `data-m="pick" data-i="${i}"`, '', i)).join('')}</div>
+  const show = () => modal(`<div class="frame"><h2>${title}</h2><p class="dim">Elige una reliquia.${full ? ' Tus huecos están llenos: tendrás que vender una para quedártela.' : ''}</p><div class="cards" style="max-width:${ids.length * 240}px;margin:14px auto 0">${ids.map((id, i) => relicCard(id, `data-m="pick" data-i="${i}"`, '', i)).join('')}</div>
     <button class="btn" data-m="skip" style="margin-top:14px">Dejarla · +15 oro</button></div>`, {
-    pick(i) { const nid = ids[i]; modal(`<div class="frame"><h2>¿Cuál vendes?</h2><p class="dim">${RL[nid].name} ocupará su sitio en el relicario.</p><div class="cards">${G.P.rbag.map((r, k) => relicCard(r, `data-m="sell" data-i="${k}"`, '', k)).join('')}</div><button class="btn" data-m="no" style="margin-top:12px">Mejor no la cojo · +15 oro</button></div>`, {
-      sell(k) { G.P.rbag.splice(k, 1); G.P.gold += 15; gainRelic(nid); jingle(); then(); }, no() { G.P.gold += 15; then(); }, close() { G.P.gold += 15; then(); } }); },
-    skip() { G.P.gold += 15; then(); },
+    pick(i) { placeRelic(ids[i], () => then(), show); }, skip() { G.P.gold += 15; then(); },
   });
-  modal(`<div class="frame"><h2>${title}</h2><p class="dim">Elige una reliquia.${full ? ' Tus huecos están llenos: irá al relicario y podrás cambiarla cuando quieras.' : ''}</p><div class="cards" style="max-width:${ids.length * 240}px;margin:14px auto 0">${ids.map((id, i) => relicCard(id, `data-m="pick" data-i="${i}"`, '', i)).join('')}</div>
-    <button class="btn" data-m="skip" style="margin-top:14px">Dejarla · +15 oro</button></div>`, {
-    pick(i) { gainRelic(ids[i]); jingle(); then(); }, skip() { G.P.gold += 15; then(); },
-  });
+  show();
 }
 // Estadísticas de reliquias: [etiqueta, ¿por tiro?, ¿decimal?]
-const RSTAT = {metronomo: ['multiplicador', 1, 1], pluma: ['multiplicador', 1, 1], pacto: ['multiplicador', 1, 1], ojodragon: ['multiplicador', 1, 1], engaste: ['multiplicador', 1, 1],
+const RSTAT = {metronomo: ['multiplicador', 1, 1], pluma: ['multiplicador', 1, 1], pacto: ['multiplicador', 1, 1], ojodragon: ['multiplicador', 1, 1],
   chispa: ['daño a todos', 1], canteria: ['daño base', 1], plomo: ['daño base', 1], conductor: ['daño base', 1], halcon: ['daño base extra en críticos', 1], lupa: ['críticos', 1],
   reloj: ['daño extra', 1], doblefilo: ['daño extra', 1], polvora: ['daño en área extra', 1], caliz: ['vida curada', 1], amuleto: ['rebotes', 1],
   jeringa: ['veneno extra'], pedernal: ['quemadura extra'], yesca: ['daño de quemadura extra'], egida: ['armadura'], muralla: ['armadura conservada'], coraza: ['daño devuelto'],

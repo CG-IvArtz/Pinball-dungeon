@@ -61,6 +61,7 @@ function startCombat2() {
   show('sCombat'); hud(); renderSide();
   setSong((door.type === 'boss' ? 'boss' : 'fight') + AI());
   coachEvent('prep');
+  if (door.type === 'elite' || door.type === 'boss') setTimeout(() => tip(door.type), 400);
 }
 function beginFight() {
   if (!CB || CB.mode !== 'prep') return;
@@ -104,7 +105,7 @@ function launch() {
   sfx.launch(); renderSide();
   coachEvent('launch');
 }
-// La armadura de piezas y gemas crece con el daño enemigo del acto, para que defender siga valiendo la pena.
+// La armadura de piezas crece con el daño enemigo del acto, para que defender siga valiendo la pena.
 const defScale = () => G ? Math.min(actDmgF(), 1e300) : 1;
 const FEM = new Set(['rata', 'arana', 'sombra', 'quimera', 'reina_arana', 'tortuga', 'tortuga_lava', 'salamandra', 'gargola', 'abominacion']);
 function clog(txt, col, kind) { if (!G) return; G.clog = G.clog || []; G.clog.push({c: G.cnum || 0, t: CB ? CB.turn : 0, s: txt, col: col || '', k: kind || ''}); if (G.clog.length > 900) G.clog.splice(0, G.clog.length - 900); }
@@ -299,25 +300,4 @@ function stepBall(b, h) {
   }
 }
 
-// Efectos de engarce (dos gemas contiguas). Devuelve true si la bola vuelve a salir.
-const gemPulse = [0, 0, 0, 0, 0], engPulse = [0, 0, 0, 0];
-function runEng(A, b, i, e, sh, gf) {
-  const t = A.t, n = A.E.name, once = k => { sh.engO = sh.engO || {}; if (sh.engO[k + A.i]) return false; return sh.engO[k + A.i] = true; };
-  const fire = (txt, c = '#ffd257') => { engPulse[A.i] = 1; gf(txt, c); stt('engHits', 1); };
-  const rep = k => { let q = 0; for (const L of (sh.recent || []).slice(-k)) if (G.board[L.r][L.c] === L.cell && !L.cell.disabled) qpush({t: time + .1 + q++ * .1, c: L.c, r: L.r, uid: L.cell.uid, set: new Set(), depth: 1}); return q; };
-  const alive = CB.enemies.filter(o => o.alive);
-  if (n === 'Tormenta ígnea') { const v = Math.max(1, Math.round(sh.hits * .25 * t)); alive.forEach(o => o.burn += v); fire(`${n}: +${bigN(v)} quemadura a todos`, '#ff9a3c'); }
-  else if (n === 'Brasa tóxica' && e && once('bt')) { const v = Math.max(e.burn, e.poison); e.burn = e.poison = v; fire(`${n}: ${bigN(v)}`, '#c6e05a'); }
-  else if (n === 'Niebla tóxica') { const v = Math.max(1, Math.round(sh.hits * .25 * t)); alive.forEach(o => addPoison(o, v, false)); fire(`${n}: +${bigN(v)} veneno a todos`, '#8de05a'); }
-  else if (n === 'Lente') { const v = +(.1 * t).toFixed(2); G.slots[A.i] = +(G.slots[A.i] + v).toFixed(2); G.slots[A.j] = +(G.slots[A.j] + v).toFixed(2); fire(`${n}: troneras +${fmt(v)}`, '#9be7ff'); }
-  else if (n === 'Avaricia' && once('av')) { const v = +(.1 * t * Math.floor(G.P.gold / 10)).toFixed(2); if (v > 0) { sh.mult += v; fire(`${n}: +${fmt(v)} mult`, '#f2c14e'); } }
-  else if (n === 'Bastión carmesí') { const v = Math.max(1, Math.round(G.P.max * .04 * t)); G.P.armor += v; fire(`${n}: +${v} armadura`, '#ff8a8a'); }
-  else if (n === 'Bucle') { const q = rep(t + 1); if (q) fire(`${n}: repite ×${q}`, '#c8dcff'); }
-  else if (n === 'Moneda al aire') { G.P.gold += 2 * t; fire(`+${2 * t} oro`, '#f2c14e'); if ((b.coinN || 0) < 3 && Math.random() < Math.min(.5, .15 + .05 * t)) { b.coinN = (b.coinN || 0) + 1; b.x = LX; b.y = LY; const a = .4 + Math.random() * 2.3; b.vx = Math.cos(a) * C.ballSpeed; b.vy = Math.sin(a) * C.ballSpeed; b.trail = []; gf('¡cara! vuelve a salir', '#45d6cf'); sfx.boing(); return true; } }
-  else if (n === 'Corazón de perla') { CB.perla = CB.perla || {}; if (!CB.perla[A.i]) { CB.perla[A.i] = 1; G.P.max += 3 * t; G.P.hp += 3 * t; fire(`${n}: +${3 * t} vida máx.`, '#ff8fa8'); } }
-  else if (n === 'Eclipse' && sh.vac && once('ec')) { const v = 1 + .25 * t; sh.mult *= v; fire(`${n}: ×${fmt(v)} mult`, '#8f84ff'); }
-  else if (n === 'Eco del vacío') { let k = 0; eachCell(cl => { if (IT[cl.id].once && !IT[cl.id].recharge && cl.used) { cl.used = 0; cl.disabled = false; cl.flash = 1; k++; } }); const q = rep(t); if (k || q) fire(`${n}: recarga ×${k}, repite ×${q}`, '#8f84ff'); }
-  else if (n === 'Égida de rayos') { const v = G.P.armor * t; if (v > 0) { sh.aoe += v; fire(`${n}: +${bigN(v)} a todos`, '#7fb2ff'); } }
-  return false;
-}
 

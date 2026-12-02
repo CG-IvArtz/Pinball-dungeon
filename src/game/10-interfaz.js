@@ -20,7 +20,7 @@ function hud() {
   $('#hGold').textContent = P.gold; $('#hSouls').textContent = soulsRun(); if (CB) renderTurns();
   $('#hWhere').textContent = `${actLabel()}${G.threat ? ` · Amenaza ${G.threat}` : ''}`;
   const badge = id => id === 'reloj' && CB && CB.started ? String(3 - (CB.turn - 1) % 3) : '';
-  const rk = G.char + P.relics.join() + (P.rbag || []).join() + JSON.stringify(G.rlv || {}) + relicCap() + P.relics.map(badge).join(); if (rk === lastRelKey) return; lastRelKey = rk;
+  const rk = G.char + P.relics.join() + JSON.stringify(G.rlv || {}) + relicCap() + P.relics.map(badge).join(); if (rk === lastRelKey) return; lastRelKey = rk;
   $('#hPortrait').innerHTML = `<span data-tt="${esc(CH[G.char].name)}|${esc(CH[G.char].passive)}">${portraitImg(G.char, 44)}</span>`;
   $('#hCoin').innerHTML = iconImg('coin', 26, null, null);
   let h = '';
@@ -28,7 +28,7 @@ function hud() {
     const id = P.relics[i];
     h += id ? `<button class="rslot full" style="box-shadow:inset 0 0 0 2px ${RRC[RL[id].rar]}" data-rel="${i}" data-rid="${id}" data-tt="${esc(RL[id].name)}|${esc(RL[id].text)}">${iconImg(RL[id].icon, 34, null, null)}${badge(id) ? `<i class="rbadge">${badge(id)}</i>` : ''}</button>` : '<span class="rslot"></span>';
   }
-  const nb = (P.rbag || []).length; h += `<button class="rslot" data-relbag="1" data-tt="Relicario|Equipa, guarda, cambia o vende tus reliquias.${nb ? ` ${nb} guardadas.` : ''}" style="font:20px var(--fd);color:var(--bone)">${nb ? '+' + nb : '⋯'}</button>`;
+  h += `<button class="rslot" data-relbag="1" data-tt="Reliquias|Mira o vende tus reliquias." style="font:20px var(--fd);color:var(--bone)">⋯</button>`;
   $('#hRel').innerHTML = h;
 }
 $('#hRel').addEventListener('click', e => {

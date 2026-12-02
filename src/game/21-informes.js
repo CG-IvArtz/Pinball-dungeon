@@ -1,8 +1,8 @@
 // ---------- Datos de partidas (para balancear) ----------
 // Versión del juego: se sube en cada publicación y viaja con cada informe de partida.
-const GAME_VERSION = '0.66';
+const GAME_VERSION = '0.67';
 const GAME_BUILD = '2026-12-02 · enemigos pintados: tandas 1 a 3 ; pies anclados al suelo y tamaños ajustados; modo móvil: combate, menús y ventanas adaptados';
-document.getElementById('tVer').textContent = `v${GAME_VERSION}` + (document.documentElement.classList.contains('mob') ? ` · ${innerWidth}×${innerHeight} · vh ${getComputedStyle(document.documentElement).getPropertyValue('--vh')}` : '');
+document.getElementById('tVer').innerHTML = `<span>Versión</span><b>${GAME_VERSION}</b>`;
 let lastReport = null;
 function reportText() {
   if (!lastReport) return '';
@@ -23,8 +23,8 @@ function runRecord(won) {
   const clogTxt = (G.clog || []).map(x => `${x.k === 'head' ? '## ' : ''}[c${x.c} t${x.t}] ${String(x.s).replace(/<[^>]+>/g, '')}`);
   return {v: 1, ver: GAME_VERSION, build: GAME_BUILD, t: Date.now(), char: G.char, threat: G.threat, won: !!won, endless: !!G.endless, act: G.act + 1, row: G.row || 0,
     fights: G.stats.fights, kills: G.stats.kills, elites: G.stats.elites || 0, bosses: G.stats.bosses || 0, maxHit: G.stats.maxHit, maxCombo: G.stats.maxCombo,
-    hp: Math.max(0, G.P.hp), maxHp: G.P.max, gold: G.P.gold, souls: soulsRun(), relics: G.P.relics.map(id => id + ':' + RLV(id)), stash: G.P.rbag || [],
-    board: cells, bag: G.bag.map(c => c.id + ':' + c.lvl), gems: (G.gems || []).map((g, i) => gemAt(i) ? gemAt(i).id + ':' + gemAt(i).lvl : null), slots: G.slots,
+    hp: Math.max(0, G.P.hp), maxHp: G.P.max, gold: G.P.gold, souls: soulsRun(), relics: G.P.relics.map(id => id + ':' + RLV(id)),
+    board: cells, bag: G.bag.map(c => c.id + ':' + c.lvl), slots: G.slots,
     death: !won && CB ? {enemies: CB.enemies.map(e => e.d.id), kind: CB.kind, turn: CB.turn} : null, log: (G.log || []).slice(-400), clog: clogTxt, stats: G.stats, souls_by: G.sl || {}, hits: G.hits || [], seed: G.seed || null, relicStats: G.rsLast || null};
 }
 async function sendRun(rec) {
