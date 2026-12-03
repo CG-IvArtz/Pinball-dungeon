@@ -601,3 +601,8 @@ html.desk .nw-body{max-height:min(calc(60vh / var(--gz,1)),520px)}
 .crea-code{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left}
 .crea-code textarea{width:100%;box-sizing:border-box;font:13px/1.3 ui-monospace,monospace;padding:8px;border-radius:10px;border:2px solid #0006;background:#1a1020;color:#fff;resize:vertical}
 .crea-it small{opacity:.85;font-size:12px}.crea-opts input{font:inherit;width:9em;padding:6px 10px;border-radius:8px;border:2px solid #0006;background:#1a1020;color:#fff;margin-left:6px}
+.crea-fuse{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.crea-fuse>span{font-size:30px;opacity:.8}
+.crea-slot{width:104px;min-height:96px;justify-content:center}
+.crea-prev{min-width:180px;max-width:260px}.crea-prev .card{margin:0;max-width:260px;font-size:13px}
+.crea-fbtn{display:flex;flex-direction:column;gap:6px}
