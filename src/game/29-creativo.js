@@ -2,7 +2,7 @@
 // Entrada: en el menú principal escribe «pirula» con el teclado, o toca 7 veces seguidas el título del juego.
 // Mesa libre contra un muñeco que no muere ni ataca. Nada de lo que pase aquí se guarda: al salir, el progreso
 // (almas, grimorio, estadísticas) vuelve a como estaba y la partida normal guardada sigue intacta.
-const CREA = {meta: null, lvl: 1, tab: 'items', btn: null};
+const CREA = {meta: null, lvl: 1, tab: 'items', btn: null, open: true, q: ''};
 EN.dummy = {id: 'dummy', act: 0, name: 'Muñeco de pruebas', hp: 1, color: '#b08a5a', body: 'box', extras: [], scale: 1, moves: [{t: 'idle'}]};
 const isCrea = () => !!(G && G.creative);
 
@@ -28,62 +28,98 @@ function exitCreative() {
   try { const m = JSON.parse(CREA.meta); for (const k of Object.keys(META)) delete META[k]; Object.assign(META, m); } catch (e) {}
   C.chainInf = false; G = null; CB = null;
   if (CREA.btn) CREA.btn.hidden = true;
+  const d = $('#creaDock'); if (d) d.hidden = true;
   saveMeta();
 }
 function creaButton() {
   if (!CREA.btn) {
     const b = document.createElement('button'); b.className = 'btn sm crea-btn'; b.id = 'bCrea'; b.textContent = 'Creativo';
-    b.addEventListener('click', () => openCreative()); $('#bFight').after(b); CREA.btn = b;
+    b.addEventListener('click', () => { if (CREA.open && creaDocked()) { CREA.open = false; creaVis(); } else openCreative(); }); $('#bFight').after(b); CREA.btn = b;
   }
   CREA.btn.hidden = false;
 }
 
-function openCreative() {
-  if (!isCrea()) return;
+// Panel creativo. En PC va acoplado en el escenario (a la izquierda) y las piezas se arrastran directamente a la mesa;
+// en móvil se abre como ventana. El botón «Creativo» lo muestra u oculta; durante el tiro se esconde solo.
+function creaHTML() {
   const RC = {common: '#b9b2c8', rare: '#5aa8ff', epic: '#c27bff', legendary: '#ffb347', curse: '#e0484f'}, ORD = {common: 0, rare: 1, epic: 2, legendary: 3, curse: 4};
   const items = DATA.items.filter(d => !d.id.startsWith('fx')).sort((a, b) => (ORD[a.rarity] ?? 5) - (ORD[b.rarity] ?? 5) || a.name.localeCompare(b.name, 'es'));
   const rels = DATA.relics.slice().sort((a, b) => a.name.localeCompare(b.name, 'es'));
-  const tab = (id, t) => `<button class="btn sm ${CREA.tab === id ? 'go' : ''}" data-m="tab" data-i="${id}">${t}</button>`;
+  const tab = (id, t) => `<button class="btn sm ${CREA.tab === id ? 'go' : ''}" data-c="tab" data-v="${id}">${t}</button>`;
   let body = '';
   if (CREA.tab === 'items') {
-    body = `<div class="crea-bar"><input id="creaQ" type="search" placeholder="Buscar pieza…" autocomplete="off">
-      <span>Nivel</span>${[1, 2, 3].map(l => `<button class="btn sm ${CREA.lvl === l ? 'go' : ''}" data-m="lvl" data-i="${l}">${l}</button>`).join('')}
-      <span class="crea-n">Mochila ${G.bag.length}/${bagCap()}</span></div>
-      <div class="crea-grid">${items.map(d => `<button class="crea-it" data-m="add" data-i="${d.id}" data-q="${d.name.toLowerCase()} ${d.id}" style="--rc:${RC[d.rarity] || '#888'}">${itemImg(d.id, CREA.lvl, 56)}<b>${d.name}</b></button>`).join('')}</div>`;
+    body = `<div class="crea-bar"><input id="creaQ" type="search" placeholder="Buscar pieza…" autocomplete="off" value="${CREA.q || ''}">
+      <span>Nivel</span>${[1, 2, 3].map(l => `<button class="btn sm ${CREA.lvl === l ? 'go' : ''}" data-c="lvl" data-v="${l}">${l}</button>`).join('')}</div>
+      <p class="crea-hint">Arrastra una pieza a la mesa o haz clic para mandarla a la mochila (${G.bag.length}/${bagCap()}).</p>
+      <div class="crea-grid">${items.map(d => `<button class="crea-it" data-c="add" data-v="${d.id}" data-q="${d.name.toLowerCase()} ${d.id}" style="--rc:${RC[d.rarity] || '#888'}">${itemImg(d.id, CREA.lvl, 56)}<b>${d.name}</b></button>`).join('')}</div>`;
   } else if (CREA.tab === 'relics') {
-    body = `<div class="crea-bar"><input id="creaQ" type="search" placeholder="Buscar reliquia…" autocomplete="off"><span class="crea-n">${G.P.relics.length} activas</span></div>
-      <div class="crea-grid">${rels.map(r => `<button class="crea-it ${has(r.id) ? 'on' : ''}" data-m="rel" data-i="${r.id}" data-q="${r.name.toLowerCase()} ${r.id}" data-tt="${r.name}|${(r.text || '').replace(/"/g, '&quot;')}"><b>${r.name}</b></button>`).join('')}</div>`;
+    body = `<div class="crea-bar"><input id="creaQ" type="search" placeholder="Buscar reliquia…" autocomplete="off" value="${CREA.q || ''}"><span class="crea-n">${G.P.relics.length} activas</span></div>
+      <div class="crea-grid">${rels.map(r => `<button class="crea-it ${has(r.id) ? 'on' : ''}" data-c="rel" data-v="${r.id}" data-q="${r.name.toLowerCase()} ${r.id}" data-tt="${esc(r.name)}|${esc(r.text || '')}"><b>${r.name}</b></button>`).join('')}</div>`;
   } else {
     body = `<div class="crea-opts">
       <label>Personaje <select id="creaCh">${Object.values(CH).map(c => `<option value="${c.id}" ${G.char === c.id ? 'selected' : ''}>${c.name}</option>`).join('')}</select></label>
-      <button class="btn sm ${C.chainInf ? 'go' : ''}" data-m="inf">Bucle infinito real: ${C.chainInf ? 'sí' : 'no'}</button>
-      <button class="btn sm" data-m="clearBoard">Vaciar mesa</button>
-      <button class="btn sm" data-m="clearBag">Vaciar mochila</button>
-      <button class="btn sm red" data-m="exit">Salir del modo creativo</button></div>`;
+      <button class="btn sm ${C.chainInf ? 'go' : ''}" data-c="inf">Bucle infinito real: ${C.chainInf ? 'sí' : 'no'}</button>
+      <button class="btn sm" data-c="clearBoard">Vaciar mesa</button>
+      <button class="btn sm" data-c="clearBag">Vaciar mochila</button>
+      <button class="btn sm" data-c="reset">Combate nuevo (quita estados)</button>
+      <button class="btn sm red" data-c="exit">Salir del modo creativo</button></div>`;
   }
-  modal(`<div class="frame crea"><h2>Modo creativo</h2>
-    <div class="crea-tabs">${tab('items', 'Piezas')}${tab('relics', 'Reliquias')}${tab('opts', 'Opciones')}
-      <button class="btn sm" data-m="edit">Editar mesa</button><button class="btn sm" data-m="close">Cerrar</button></div>${body}</div>`, {
-    tab(_, b) { CREA.tab = b.dataset.i; openCreative(); }, // los ids van en b.dataset.i (el primer argumento llega convertido a número)
-    lvl(i) { CREA.lvl = +i; openCreative(); },
-    add(_, b) {
-      const id = b.dataset.i;
-      if (G.bag.length >= bagCap()) { toast('Mochila llena'); sfx.deny(); return; }
-      G.bag.push(mk(id, CREA.lvl)); sfx.ui(); renderSide(); const n = document.querySelector('#mbox .crea-n'); if (n) n.textContent = `Mochila ${G.bag.length}/${bagCap()}`;
-    },
-    rel(_, b) { const id = b.dataset.i, i = G.P.relics.indexOf(id); if (i >= 0) G.P.relics.splice(i, 1); else G.P.relics.push(id); hud(); openCreative(); },
-    inf() { C.chainInf = !C.chainInf; openCreative(); },
-    clearBoard() { eachCell((cl, c, r) => { G.board[r][c] = null; }); creaFight(); openCreative(); },
-    clearBag() { G.bag = []; renderSide(); openCreative(); },
-    edit() { closeModal(); creaFight(); },
-    close() { closeModal(); },
-    exit() { closeModal(); exitCreative(); goTitle(); },
-  });
-  document.querySelectorAll('#mbox .crea-it[data-m=add]').forEach(b => { b.addEventListener('pointerenter', ev => showTT(itemTT(mk(b.dataset.i, CREA.lvl)), ev.clientX, ev.clientY)); b.addEventListener('pointerleave', () => hideTT()); });
-  const q = $('#creaQ'); if (q) { q.addEventListener('input', () => { const v = q.value.trim().toLowerCase(); document.querySelectorAll('#mbox .crea-it').forEach(b => { b.hidden = !!v && !b.dataset.q.includes(v); }); }); }
-  const ch = $('#creaCh'); if (ch) ch.addEventListener('change', () => { G.char = ch.value; hud(); renderSide(); });
+  return `<div class="crea-tabs">${tab('items', 'Piezas')}${tab('relics', 'Reliquias')}${tab('opts', 'Opciones')}<button class="btn sm crea-x" data-c="close" aria-label="Ocultar">✕</button></div>${body}`;
 }
-
+const creaDocked = () => LAY.desk && $('#sceneSlot') && $('#sceneSlot').offsetWidth > 0;
+function creaHost() {
+  let d = $('#creaDock');
+  if (!d) { d = document.createElement('div'); d.id = 'creaDock'; d.className = 'frame crea crea-dock'; d.hidden = true; d.addEventListener('click', creaClick); d.addEventListener('pointerdown', creaDown); d.addEventListener('dragstart', e => e.preventDefault()); $('#sceneSlot').appendChild(d); }
+  return d;
+}
+function openCreative() {
+  if (!isCrea()) return;
+  CREA.open = true;
+  if (creaDocked()) { const d = creaHost(); d.innerHTML = creaHTML(); creaBind(d); creaVis(); return; }
+  modal(`<div class="frame crea"><h2>Modo creativo</h2>${creaHTML()}</div>`, {});
+  const box = $('#mbox'); if (!box.__crea) { box.__crea = 1; box.addEventListener('click', creaClick); box.addEventListener('pointerdown', creaDown); box.addEventListener('dragstart', e => { if (e.target.closest('.crea-it')) e.preventDefault(); }); } creaBind(box);
+}
+// Visible solo mientras se prepara o se apunta; durante el tiro y el turno enemigo se oculta para ver el combate.
+function creaVis() { const d = $('#creaDock'); if (d) { const h = !(isCrea() && CREA.open && CB && (CB.mode === 'prep' || CB.mode === 'aim')); if (d.hidden !== h) d.hidden = h; } }
+{ const tick = () => { if (isCrea()) creaVis(); requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+function creaBind(root) {
+  const q = root.querySelector('#creaQ');
+  const filt = () => { const v = (CREA.q = q.value).trim().toLowerCase(); root.querySelectorAll('.crea-it').forEach(b => { b.hidden = !!v && !b.dataset.q.includes(v); }); };
+  if (q) { q.addEventListener('input', filt); filt(); }
+  root.querySelectorAll('.crea-it[data-c=add]').forEach(b => { b.addEventListener('pointerenter', ev => { if (!drag) showTT(itemTT(mk(b.dataset.v, CREA.lvl)), ev.clientX, ev.clientY); }); b.addEventListener('pointerleave', () => hideTT()); });
+  const ch = root.querySelector('#creaCh'); if (ch) ch.addEventListener('change', () => { G.char = ch.value; hud(); renderSide(); });
+}
+function creaClick(ev) {
+  const b = ev.target.closest('[data-c]'); if (!b || !isCrea()) return;
+  const v = b.dataset.v, A = {
+    tab() { CREA.tab = v; CREA.q = ''; },
+    lvl() { CREA.lvl = +v; },
+    add() { if (CREA.dragged) return; if (G.bag.length >= bagCap()) { toast('Mochila llena'); sfx.deny(); return; } G.bag.push(mk(v, CREA.lvl)); sfx.ui(); renderSide(); const h = document.querySelector('.crea-hint'); if (h) h.textContent = `Arrastra una pieza a la mesa o haz clic para mandarla a la mochila (${G.bag.length}/${bagCap()}).`; return 'keep'; },
+    rel() { const i = G.P.relics.indexOf(v); if (i >= 0) G.P.relics.splice(i, 1); else G.P.relics.push(v); hud(); },
+    inf() { C.chainInf = !C.chainInf; },
+    clearBoard() { eachCell((cl, c, r) => { G.board[r][c] = null; }); if (CB.mode !== 'prep') toEdit(); renderSide(); },
+    clearBag() { G.bag = []; renderSide(); },
+    reset() { creaFight(); },
+    close() { CREA.open = false; if (!$('#modal').hidden) closeModal(); creaVis(); return 'keep'; },
+    exit() { if (!$('#modal').hidden) closeModal(); exitCreative(); goTitle(); return 'keep'; },
+  };
+  if (!A[b.dataset.c]) return;
+  if (A[b.dataset.c]() !== 'keep') openCreative();
+}
+// Arrastrar desde el panel: al moverse unos píxeles la pieza pasa a la mano y se suelta en la mesa como cualquier otra.
+function creaDown(ev) {
+  const b = ev.target.closest('.crea-it[data-c=add]'); if (!b || !isCrea()) return;
+  CREA.dragged = false;
+  const sx = ev.clientX, sy = ev.clientY, id = b.dataset.v;
+  const mv = e => {
+    if (hand || Math.hypot(e.clientX - sx, e.clientY - sy) < 8) return;
+    if (CB.mode === 'aim') toEdit(); if (CB.mode !== 'prep') return;
+    hideTT(); CREA.dragged = true; hand = mk(id, CREA.lvl); drag = {sx, sy, moved: true, from: 'crea'};
+    const [x, y] = posB(e); aimPt = {x, y}; hover = cellAt(x, y);
+  };
+  const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); setTimeout(() => { CREA.dragged = false; }, 0); };
+  addEventListener('pointermove', mv); addEventListener('pointerup', up);
+}
 // Entradas secretas
 {
   let buf = '', taps = [];

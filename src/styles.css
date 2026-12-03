@@ -592,3 +592,9 @@ html.desk .nw-body{max-height:min(calc(60vh / var(--gz,1)),520px)}
 .crea-it b{font-weight:700;line-height:1.1}
 .crea-opts{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .crea-opts select{font:inherit;padding:6px 10px;border-radius:8px;margin-left:8px}
+.crea-dock{position:absolute;inset:0;pointer-events:auto;background:#2a1830!important;box-shadow:0 10px 30px #0008;overflow:hidden;zoom:var(--uiz,1);z-index:4}
+.crea-dock[hidden]{display:none}
+.crea-tabs .crea-x{margin-left:auto}
+.crea-hint{margin:0;opacity:.75;font-size:14px;text-align:left}
+.crea-dock .crea-it{touch-action:none;user-select:none}
+.crea-it img{pointer-events:none}

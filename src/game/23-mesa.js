@@ -126,7 +126,8 @@ window.addEventListener('pointerup', e => {
   }
   drag = null;
 });
-function returnHand(from) { if (!hand) return; if (Array.isArray(from) && !G.board[from[1]][from[0]]) { G.board[from[1]][from[0]] = hand; hand = null; renderSide(); } else toBag(); }
+// Del panel creativo (from 'crea'): soltar fuera de la mesa es cancelar.
+function returnHand(from) { if (!hand) return; if (from === 'crea') { hand = null; renderSide(); return; } if (Array.isArray(from) && !G.board[from[1]][from[0]]) { G.board[from[1]][from[0]] = hand; hand = null; renderSide(); } else toBag(); }
 cv.addEventListener('pointerleave', () => { hover = null; hideTT(); });
 cv.addEventListener('contextmenu', e => e.preventDefault());
 cv.addEventListener('wheel', e => { if (CB && CB.mode === 'prep') { e.preventDefault(); rotate(e.deltaY > 0 ? 1 : -1); } }, {passive: false});
