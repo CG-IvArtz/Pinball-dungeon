@@ -141,7 +141,7 @@ function launch() {
   CB.balls = has('doble') ? [mkb(-.09), mkb(.09)] : [mkb(0)];
   if (has('pacto')) { G.P.hp = Math.max(1, G.P.hp - 1); relicPing('pacto'); float(PX, PY - 90, '-1 vida', '#ff6b6b', 22); }
   CB.shot = {arm0: G.P.armor, rs: {}, dmg: 0, aoe: 0, mult: (CB.curse === 'ceniza' ? -.5 : 0) + 1 + (has('pluma') ? RV('pluma', .3) : 0) + (has('laurel') ? RV('laurel', .5) : 0) + (isChar('exploradora') && CB.turn === 1 ? 1 : 0), hits: 0, last: null, metro: 0, dealtHeal: 0}; CB.shot.m0 = CB.shot.mult;
-  CB.shotT = 0; CB.mode = 'shot';
+  CB.shotT = 0; CB.mode = 'shot'; CB.flush = false; CB.lastHit = btime; CB.qmap = new Map();
   if (has('reloj') && CB.turn % 3 === 0) { relicPing('reloj'); float(SW / 2, 120, 'Reloj de arena: ×2', '#ffd257', 26); }
   if (CB.drain) { CB.drain = false; CB.shot.mult *= .5; float(SW / 2, 150, 'Multiplicador drenado ×0,5', '#c27bff', 24); }
   if (has('pacto')) { CB.shot.mult += RV('pacto', 1); rs('pacto', RV('pacto', 1)); }
@@ -202,119 +202,157 @@ const vulnF = () => .5 + (has('verdugo') ? RV('verdugo', .25) : 0); // vulnerabl
 function addPoison(e, v, spread = true) { if (!e) return 0; if (has('jeringa')) rs('jeringa', RVi('jeringa', 1)); v += (has('jeringa') ? RVi('jeringa', 1) : 0) + (isChar('alquimista') ? 1 : 0); e.poison += v; if (spread && has('nido') && CB && e === tgt()) { const h = Math.floor(v * RV('nido', .5)); if (h) for (const o of CB.enemies) if (o.alive && o !== e) { o.poison += h; rs('nido', h); } } return v; }
 // Cola de activaciones diferidas: montículo ordenado por tiempo (antes se recorría entera cada fotograma).
 const QCAP = 50000;
+// Activaciones agrupadas: activaciones idénticas (misma pieza, mismo instante, misma cadena) viajan juntas como una sola con n copias.
+// El coste del tiro depende de cuántas activaciones distintas hay, no de cuántas hay en total.
+const QBUCKET = 30; // instantes a menos de 1/30 s se juntan
+let setSeq = 0;
+const setId = st => st.__id || (st.__id = ++setSeq);
 function qpush(q) {
-  const Q = CB.queue;
+  const Q = CB.queue; q.n = q.n || 1;
+  const key = Math.floor(q.t * QBUCKET) + '|' + q.uid + '|' + (q.sig || setId(q.set));
+  const M = CB.qmap || (CB.qmap = new Map()), ex = M.get(key);
+  if (ex && ex.live && ex.qa === Q) { ex.n += q.n; return; } // misma activación ya pendiente: se suma al grupo
+  q.key = key; q.live = true; q.qa = Q; M.set(key, q);
   // Si la cola está llena, la activación no se simula pero cuenta: suma al momento lo que aporta de media una activación de este tiro.
-  if (Q.length >= QCAP) { const sh = CB.shot; if (sh) { const n = Math.max(1, sh.hits); sh.dmg += sh.dmg / n; sh.aoe += sh.aoe / n; sh.mult += Math.max(0, sh.mult - (sh.m0 || 1)) / n; sh.hits++; } return; }
+  if (Q.length >= QCAP) { M.delete(key); const sh = CB.shot; if (sh) { const n = Math.max(1, sh.hits); sh.dmg += sh.dmg / n * q.n; sh.aoe += sh.aoe / n * q.n; sh.mult += Math.max(0, sh.mult - (sh.m0 || 1)) / n * q.n; sh.hits += q.n; } return; }
   Q.push(q); let i = Q.length - 1;
   while (i > 0) { const p = (i - 1) >> 1; if (Q[p].t <= Q[i].t) break; [Q[p], Q[i]] = [Q[i], Q[p]]; i = p; }
 }
 function qpop() {
   const Q = CB.queue, top = Q[0], last = Q.pop();
   if (Q.length) { Q[0] = last; let i = 0; for (;;) { const l = i * 2 + 1, r = l + 1; let m = i; if (l < Q.length && Q[l].t < Q[m].t) m = l; if (r < Q.length && Q[r].t < Q[m].t) m = r; if (m === i) break; [Q[m], Q[i]] = [Q[i], Q[m]]; i = m; } }
+  if (top) { top.live = false; if (CB.qmap && CB.qmap.get(top.key) === top) CB.qmap.delete(top.key); }
   return top;
 }
+// Tope de saltos de una cadena (C.chainDepth, 14 como siempre). Con C.chainInf, el tope sube a 120 y un bucle
+// que sigue vivo a esa profundidad se alimenta solo: el tiro es infinito.
+const DINF = 120;
+const dcap = () => C.chainInf ? DINF : (C.chainDepth || 14);
+// Ritmo de las cadenas: cuantos más saltos, más rápido va cada uno (como Balatro al puntuar).
+let PACE = true;
+// Pasados 40 saltos ya es un bucle desatado: el resto se resuelve en el acto (con presupuesto por fotograma) hasta el ∞ o hasta que se apague.
+const pace = depth => !PACE ? 1 : depth > 40 ? 0 : Math.max(.1, 1 / (1 + depth * .08));
+// Cuántas de n activaciones son críticas (exacto para pocas; aproximación normal para muchas).
+function binom(n, p) {
+  if (n <= 0) return 0;
+  if (n <= 40) { let k = 0; for (let i = 0; i < n; i++) if (Math.random() < p) k++; return k; }
+  if (p <= 0) return 0; if (p >= 1) return n;
+  if (n > 1e12) return Math.round(n * p);
+  const g = Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+  return Math.max(0, Math.min(n, Math.round(n * p + Math.sqrt(n * p * (1 - p)) * g)));
+}
+const crossings = (a, b, step) => Math.floor(b / step) - Math.floor(a / step); // cuántos múltiplos de step se cruzan al pasar de a a b
 // Con la cola muy llena se omiten los efectos pequeños (textos, chispas) para que el juego no se congele.
 const busyShot = () => CB && CB.queue.length > 1500;
-function trigger(cell, c, r, set, depth) {
+function trigger(cell, c, r, set, depth, n = 1) {
   const d = IT[cell.id], [x, y] = center(c, r), sh = CB.shot, e = tgt(), kw = d.kw || [];
+  CB.lastHit = btime;
   set.add(cell.uid); cell.flash = 1; if (!(cell.sq > .55)) cell.sq = 1; // el bote no se reinicia a medias: a ×16 se sigue viendo
-  if (d.perCombat) { if (cell.spent) return; cell.pcUsed = (cell.pcUsed || 0) + 1; if (cell.pcUsed >= pcUsesOf(cell)) { cell.spent = true; cell.disabled = true; } }
+  if (d.perCombat) { if (cell.spent) return; n = Math.min(n, pcUsesOf(cell) - (cell.pcUsed || 0)); cell.pcUsed = (cell.pcUsed || 0) + n; if (cell.pcUsed >= pcUsesOf(cell)) { cell.spent = true; cell.disabled = true; } }
+  if (d.once) n = Math.max(1, Math.min(n, usesOf(cell) - cell.used)); // las de usos limitados solo cuentan los usos que les quedan
   if (d.endDmgPct) { // se carga ahora y actúa al final del tiro
-    sh.endPct = (sh.endPct || 0) + stat(cell, 'endDmgPct'); sh.endBurn = (sh.endBurn || 0) + stat(cell, 'endBurnPct'); sh.endPoison = (sh.endPoison || 0) + stat(cell, 'endPoisonPct');
+    sh.endPct = (sh.endPct || 0) + stat(cell, 'endDmgPct') * n; sh.endBurn = (sh.endBurn || 0) + stat(cell, 'endBurnPct') * n; sh.endPoison = (sh.endPoison || 0) + stat(cell, 'endPoisonPct') * n;
     float(x, y - 26, '¡Cargado!', d.endBurnPct ? '#ff9a3c' : '#8de05a', 26); burst(x, y, d.color, 24);
   }
   const imb = cell.imb; cell.imb = null;
-  const isRune = (d.kw || []).includes('runa'); if (isRune) { CB.shot.runes = (CB.shot.runes || 0) + 1; stt('runes', 1); if (has('circulo') && CB.shot.runes % 5 === 0) { CB.shot.mult += RV('circulo', .5); rs('circulo', RV('circulo', .5)); relicPing('circulo'); } }
+  const isRune = (d.kw || []).includes('runa'); if (isRune) { const r0 = CB.shot.runes || 0; CB.shot.runes = r0 + n; stt('runes', n); const k5 = crossings(r0, r0 + n, 5); if (has('circulo') && k5) { CB.shot.mult += RV('circulo', .5) * k5; rs('circulo', RV('circulo', .5) * k5); relicPing('circulo'); } }
   if (d.rarity === 'curse') { float(x, y - 22, 'atrapada', '#9a9aa0', 20); return; }
   let dmg = stat(cell, 'dmg');
   if (cell.id === 'piedra') { dmg = CB.curse === 'piedras' ? 0 : dmg + (has('canteria') ? RVi('canteria', 2) : 0); if (has('canteria') && CB.curse !== 'piedras') rs('canteria', RVi('canteria', 2)); }
   if (d.perStone) dmg += countStones() * stat(cell, 'perStone');
   if (d.grow) dmg += cell.hits * stat(cell, 'grow');
+  const growX = d.grow && n > 1 ? stat(cell, 'grow') * n * (n - 1) / 2 : 0; // crece con cada golpe: la suma de todo el grupo
   if (d.perItem) dmg += Math.floor(countItems() * stat(cell, 'perItem'));
   if (d.dmgPerGold) dmg += Math.floor(G.P.gold * stat(cell, 'dmgPerGold'));
   if (d.dmgFromPoison && e) dmg += Math.round(e.poison * stat(cell, 'dmgFromPoison'));
-  if (d.armorPerHits) { const a = Math.round(Math.sqrt(sh.hits) * stat(cell, 'armorPerHits') * 8); if (a) { G.P.armor += a; float(x, y - 56, `+${bigN(a)} armadura`, '#7fb2ff', 20); } }
-  if (d.armorPctHp) { const a = Math.max(1, Math.round(G.P.max * stat(cell, 'armorPctHp') / 100)); G.P.armor += a; float(x, y - 56, `+${bigN(a)} armadura`, '#7fb2ff', 20); }
-  if (d.armorPerNb) { let n = 0; for (let k = 0; k < (C.offsetGrid ? 6 : 8); k++) { const [nc, nr] = step(c, r, k); const nb = G.board[nr] && G.board[nr][nc]; if (nb && (IT[nb.id].kw || []).includes('armadura')) n++; } const a = n * stat(cell, 'armorPerNb'); if (a) { G.P.armor += a; float(x, y - 56, `+${a} armadura`, '#7fb2ff', 20); } }
-  if (d.armor) { const a = stat(cell, 'armor'); G.P.armor += a; float(x, y - 40, `+${a} armadura`, '#7fb2ff', 20); }
+  if (d.armorPerHits) { const a = Math.round(Math.sqrt(sh.hits) * stat(cell, 'armorPerHits') * 8) * n; if (a) { G.P.armor += a; float(x, y - 56, `+${bigN(a)} armadura`, '#7fb2ff', 20); } }
+  if (d.armorPctHp) { const a = Math.max(1, Math.round(G.P.max * stat(cell, 'armorPctHp') / 100)) * n; G.P.armor += a; float(x, y - 56, `+${bigN(a)} armadura`, '#7fb2ff', 20); }
+  if (d.armorPerNb) { let na = 0; for (let k = 0; k < (C.offsetGrid ? 6 : 8); k++) { const [nc, nr] = step(c, r, k); const nb = G.board[nr] && G.board[nr][nc]; if (nb && (IT[nb.id].kw || []).includes('armadura')) na++; } const a = na * stat(cell, 'armorPerNb') * n; if (a) { G.P.armor += a; float(x, y - 56, `+${a} armadura`, '#7fb2ff', 20); } }
+  if (d.armor) { const a = stat(cell, 'armor') * n; G.P.armor += a; float(x, y - 40, `+${a} armadura`, '#7fb2ff', 20); }
   if (d.dmgFromArmor) dmg += Math.round(G.P.armor * stat(cell, 'dmgFromArmor'));
   if (dmg && kw.includes('arma') && isChar('herrera')) dmg += 1;
-  if (depth === 0 && !d.echo && has('plomo')) { dmg += RVi('plomo', 3); rs('plomo', RVi('plomo', 3)); }
-  if (depth > 0 && !d.echo && has('conductor')) { dmg += RVi('conductor', 2); rs('conductor', RVi('conductor', 2)); }
+  if (depth === 0 && !d.echo && has('plomo')) { dmg += RVi('plomo', 3); rs('plomo', RVi('plomo', 3) * n); }
+  if (depth > 0 && !d.echo && has('conductor')) { dmg += RVi('conductor', 2); rs('conductor', RVi('conductor', 2) * n); }
   if (d.dmgFromBurn && e) dmg += Math.round(e.burn * stat(cell, 'dmgFromBurn'));
   if (d.dmgPerHp) dmg += Math.floor(G.P.hp * stat(cell, 'dmgPerHp'));
   if (d.dmgPerCrit) dmg += (sh.crits || 0) * stat(cell, 'dmgPerCrit');
   if (d.dmgPerRune) dmg += (sh.runes || 0) * stat(cell, 'dmgPerRune');
   if (d.dmgFromFrost && e) dmg += (e.frost || 0) * stat(cell, 'dmgFromFrost');
   if (d.dmgVsCtrl && e && (e.stunned || e.frozen)) dmg += stat(cell, 'dmgVsCtrl');
-  if (isRune && has('angular')) { dmg += RVi('angular', 3); rs('angular', RVi('angular', 3)); }
-  if (cell.boost && dmg) { dmg += cell.boost; } cell.boost = 0;
-  if (d.selfDmg) { const sd = stat(cell, 'selfDmg'); G.P.hp = Math.max(1, G.P.hp - sd); plHurt = .6; float(PX, PY - 90, `-${sd} vida`, '#ff6b6b', 20); }
-  const crit = dmg > 0 && Math.random() * 100 < stat(cell, 'crit') + (has('lupa') ? RVi('lupa', 10) : 0) + (isChar('duelista') ? 10 : 0) + (sh.critB || 0) + ((imb && imb.crit) || 0);
-  if (crit) {
-    if (has('halcon')) rs('halcon', dmg); if (has('lupa')) rs('lupa', 1);
-    let cm = (d.critX ? stat(cell, 'critX') : 2) + (has('halcon') ? RV('halcon', 1) : 0);
-    if (has('cuchillas') && !sh.crits) { cm = Math.max(cm, RV('cuchillas', 5)); relicPing('cuchillas'); rs('cuchillas', 1); }
-    dmg = Math.round(dmg * cm); whiteFlash = .25; sh.crits = (sh.crits || 0) + 1; stt('crits', 1);
-    if (d.poisonOnCrit && e) { const pv = addPoison(e, stat(cell, 'poisonOnCrit')); fl(`crítico: +${pv || stat(cell, 'poisonOnCrit')} veneno`, '#8de05a'); }
-    if (d.burnOnCrit && e) { const bv = stat(cell, 'burnOnCrit'); e.burn += bv; fl(`crítico: +${bv} quemadura`, '#ff9a3c'); }
-    if (has('filo')) { sh.mult += RV('filo', .2); rs('filo', RV('filo', .2)); relicPing('filo'); }
-    if (has('mira')) { sh.critB = (sh.critB || 0) + RVi('mira', 5); rs('mira', RVi('mira', 5)); }
-    if (d.critMultAdd) { sh.mult += stat(cell, 'critMultAdd'); }
-  }
-  cell.hits++; sh.hits++;
-  if (has('metronomo') && Math.floor(sh.hits / 10) > sh.metro) { sh.metro++; sh.mult += RV('metronomo', .5); rs('metronomo', RV('metronomo', .5)); float(LX, 400, '+0,5 mult', '#ff5a6a', 24); relicPing('metronomo'); }
-  if (has('chispa') && sh.hits % 8 === 0) { relicPing('chispa'); for (const o of CB.enemies) if (o.alive) rs('chispa', RVi('chispa', 3) - Math.max(0, dealTo(o, RVi('chispa', 3), false, '#9ab4ff'))); }
-  if (dmg) { if (d.aoe) sh.aoe += dmg; else sh.dmg += dmg; float(x, y - 22, (crit ? '¡CRÍTICO! ' : '+') + bigN(dmg), crit ? '#ff7a7a' : d.aoe ? '#ff9a3c' : '#fff', crit ? 30 : 24); }
+  if (isRune && has('angular')) { dmg += RVi('angular', 3); rs('angular', RVi('angular', 3) * n); }
+  const boost = cell.boost && dmg ? cell.boost : 0; cell.boost = 0; // la carga de la cadena se gasta una vez
+  if (d.selfDmg) { const sd = stat(cell, 'selfDmg') * n; G.P.hp = Math.max(1, G.P.hp - sd); plHurt = .6; float(PX, PY - 90, `-${sd} vida`, '#ff6b6b', 20); }
   let oy = y - 42;
   const fl = (t, col) => { float(x, oy, t, col, 20); oy -= 16; };
-  if (d.mult) { const m = stat(cell, 'mult'); sh.mult += m; fl('+' + (m >= 1e6 ? bigN(m) : fmt(m)) + ' mult', '#ff5a6a'); }
+  const pc = Math.min(1, (stat(cell, 'crit') + (has('lupa') ? RVi('lupa', 10) : 0) + (isChar('duelista') ? 10 : 0) + (sh.critB || 0) + ((imb && imb.crit) || 0)) / 100);
+  const ncr = dmg + boost > 0 ? binom(n, pc) : 0, crit = ncr > 0; // ncr: cuántas de las n activaciones son críticas
+  let dmgT = dmg * n + growX + boost; // la carga de cadena (boost) va en la primera activación, como antes
+  if (crit) {
+    if (has('halcon')) rs('halcon', dmg * ncr); if (has('lupa')) rs('lupa', ncr);
+    let cm = (d.critX ? stat(cell, 'critX') : 2) + (has('halcon') ? RV('halcon', 1) : 0);
+    let extra = 0;
+    if (has('cuchillas') && !sh.crits) { const c1 = Math.max(cm, RV('cuchillas', 5)); extra = Math.round((dmg + boost) * c1) - Math.round((dmg + boost) * cm); relicPing('cuchillas'); rs('cuchillas', 1); }
+    dmgT += (Math.round(dmg * cm) - dmg) * ncr + extra + (boost ? Math.round((dmg + boost) * cm) - Math.round(dmg * cm) - boost : 0); whiteFlash = .25; sh.crits = (sh.crits || 0) + ncr; stt('crits', ncr);
+    if (d.poisonOnCrit && e) { const pv = addPoison(e, stat(cell, 'poisonOnCrit') * ncr); fl(`crítico: +${bigN(pv || stat(cell, 'poisonOnCrit') * ncr)} veneno`, '#8de05a'); }
+    if (d.burnOnCrit && e) { const bv = stat(cell, 'burnOnCrit') * ncr; e.burn += bv; fl(`crítico: +${bigN(bv)} quemadura`, '#ff9a3c'); }
+    if (has('filo')) { sh.mult += RV('filo', .2) * ncr; rs('filo', RV('filo', .2) * ncr); relicPing('filo'); }
+    if (has('mira')) { sh.critB = (sh.critB || 0) + RVi('mira', 5) * ncr; rs('mira', RVi('mira', 5) * ncr); }
+    if (d.critMultAdd) { sh.mult += stat(cell, 'critMultAdd') * ncr; }
+  }
+  const h0 = sh.hits; cell.hits += n; sh.hits += n;
+  if (has('metronomo')) { const k = Math.floor(sh.hits / 10) - sh.metro; if (k > 0) { sh.metro += k; sh.mult += RV('metronomo', .5) * k; rs('metronomo', RV('metronomo', .5) * k); float(LX, 400, '+' + fmt(RV('metronomo', .5) * k) + ' mult', '#ff5a6a', 24); relicPing('metronomo'); } }
+  if (has('chispa')) { const k = crossings(h0, sh.hits, 8); if (k) { relicPing('chispa'); for (const o of CB.enemies) if (o.alive) rs('chispa', RVi('chispa', 3) * k - Math.max(0, dealTo(o, RVi('chispa', 3) * k, false, '#9ab4ff'))); } }
+  if (dmgT) { if (d.aoe) sh.aoe += dmgT; else sh.dmg += dmgT; float(x, y - 22, (crit ? '¡CRÍTICO! ' : '+') + bigN(dmgT) + (n > 1 ? ` (×${bigN(n)})` : ''), crit ? '#ff7a7a' : d.aoe ? '#ff9a3c' : '#fff', crit ? 30 : 24); }
+  if (d.mult) { const m = stat(cell, 'mult') * n; sh.mult += m; fl('+' + (m >= 1e6 ? bigN(m) : fmt(m)) + ' mult', '#ff5a6a'); }
   if (d.heal && onceShot(cell, 'heal')) { const h = healP(pctHp(stat(cell, 'heal') * 1.5)); fl(`+${h} vida`, '#8de05a'); }
   if (d.gold && !cell.gShot) { cell.gShot = 1; const g = stat(cell, 'gold'); G.P.gold += g; fl(`+${g} oro`, '#f2c14e'); sfx.coinSmall(); }
-  if (d.burn && e) { const b = stat(cell, 'burn') + (has('pedernal') ? RVi('pedernal', 1) : 0); if (has('pedernal')) rs('pedernal', RVi('pedernal', 1)); e.burn += b; fl(`+${b} quemadura`, '#ff9a3c'); }
-  if (d.critShot) { const v = stat(cell, 'critShot'); sh.critB = (sh.critB || 0) + v; fl(`+${v}% crítico`, '#ff7a7a'); }
+  if (d.burn && e) { const b = (stat(cell, 'burn') + (has('pedernal') ? RVi('pedernal', 1) : 0)) * n; if (has('pedernal')) rs('pedernal', RVi('pedernal', 1) * n); e.burn += b; fl(`+${bigN(b)} quemadura`, '#ff9a3c'); }
+  if (d.critShot) { const v = stat(cell, 'critShot') * n; sh.critB = (sh.critB || 0) + v; fl(`+${bigN(v)}% crítico`, '#ff7a7a'); }
   if (d.critMultAdd && crit) fl(`+${fmt(stat(cell, 'critMultAdd'))} mult`, '#ff5a6a');
-  if (d.burnAll) { const v = stat(cell, 'burnAll') + (has('pedernal') ? RVi('pedernal', 1) : 0); for (const o of CB.enemies) if (o.alive) o.burn += v; fl(`+${v} quemadura a todos`, '#ff9a3c'); }
-  if (d.multFromBurn && e && e.burn) { const m = Math.round(Math.sqrt(e.burn) * stat(cell, 'multFromBurn') * 100) / 100; if (m) { sh.mult += m; fl(`+${fmt(m)} mult`, '#ff5a6a'); } }
+  if (d.burnAll) { const v = (stat(cell, 'burnAll') + (has('pedernal') ? RVi('pedernal', 1) : 0)) * n; for (const o of CB.enemies) if (o.alive) o.burn += v; fl(`+${bigN(v)} quemadura a todos`, '#ff9a3c'); }
+  if (d.multFromBurn && e && e.burn) { const m = Math.round(Math.sqrt(e.burn) * stat(cell, 'multFromBurn') * 100) / 100 * n; if (m) { sh.mult += m; fl(`+${fmt(m)} mult`, '#ff5a6a'); } }
   if (d.poisonMul && e && e.poison && !cell.mulShot) { cell.mulShot = 1; e.poison = Math.round(e.poison * stat(cell, 'poisonMul')); fl(`veneno ${e.poison}`, '#8de05a'); }
-  if (d.poisonSpread && e && e.poison) { const v = Math.floor(e.poison * stat(cell, 'poisonSpread')); if (v) { for (const o of CB.enemies) if (o.alive && o !== e) o.poison += v; fl(`contagio +${v}`, '#8de05a'); } }
-  if (d.multFromPoison && e && e.poison) { const m = Math.round(Math.sqrt(e.poison) * stat(cell, 'multFromPoison') * 100) / 100; if (m) { sh.mult += m; fl(`+${fmt(m)} mult`, '#ff5a6a'); } }
+  if (d.poisonSpread && e && e.poison) { const v = Math.floor(e.poison * stat(cell, 'poisonSpread')) * n; if (v) { for (const o of CB.enemies) if (o.alive && o !== e) o.poison += v; fl(`contagio +${bigN(v)}`, '#8de05a'); } }
+  if (d.multFromPoison && e && e.poison) { const m = Math.round(Math.sqrt(e.poison) * stat(cell, 'multFromPoison') * 100) / 100 * n; if (m) { sh.mult += m; fl(`+${fmt(m)} mult`, '#ff5a6a'); } }
   if (d.leech && onceShot(cell, 'leech')) { sh.leech = (sh.leech || 0) + stat(cell, 'leech'); }
   if (d.stun && e) { const v = ctlAdd(e, 'stun', Math.round(stat(cell, 'stun') / 3.4) + (has('conmocion') ? RVi('conmocion', 3) : 0), cell); if (v) fl(`+${v} aturdimiento`, '#ffd257'); }
   if (d.frost && e) { const v = ctlAdd(e, 'frost', stat(cell, 'frost'), cell); if (v) fl(`+${v} escarcha`, '#7fc8ff'); }
   if (d.frostAll) { const v = stat(cell, 'frostAll'); let n = 0; for (const o of CB.enemies) if (o.alive) n += ctlAdd(o, 'frost', v, cell); if (n) fl(`+${v} escarcha a todos`, '#7fc8ff'); }
-  if (d.vuln && e) { const v = stat(cell, 'vuln'); e.vuln = (e.vuln || 0) + v; stt('vuln', v); fl(`vulnerable +${v}`, '#ff7a7a'); }
+  if (d.vuln && e) { const v = stat(cell, 'vuln') * n; e.vuln = (e.vuln || 0) + v; stt('vuln', v); fl(`vulnerable +${v}`, '#ff7a7a'); }
   if (d.eweak && e) { const v = stat(cell, 'eweak'); e.eweak = Math.max(e.eweak || 0, v); fl('debilitado', '#c27bff'); }
-  if (d.maxhp) { const v = stat(cell, 'maxhp'); G.P.max += v; G.P.hp += v; fl(`+${v} vida máx.`, '#ff8fa8'); }
-  if (d.slotUp) { CB.slotB = CB.slotB || G.slots.map(() => 0); const k = ri(0, G.slots.length - 1), v = stat(cell, 'slotUp'); CB.slotB[k] = Math.round((CB.slotB[k] + v) * 100) / 100; slotFlash[k] = 1; fl(`tronera +${fmt(v)}`, '#45d6cf'); }
+  if (d.maxhp) { const v = stat(cell, 'maxhp') * n; G.P.max += v; G.P.hp += v; fl(`+${v} vida máx.`, '#ff8fa8'); }
+  if (d.slotUp) { CB.slotB = CB.slotB || G.slots.map(() => 0); const v = stat(cell, 'slotUp'), L = G.slots.length;
+    if (n <= 24) for (let i = 0; i < n; i++) { const k = ri(0, L - 1); CB.slotB[k] = Math.round((CB.slotB[k] + v) * 100) / 100; slotFlash[k] = 1; }
+    else for (let k = 0; k < L; k++) { CB.slotB[k] = Math.round((CB.slotB[k] + v * n / L) * 100) / 100; slotFlash[k] = 1; }
+    fl(`tronera +${fmt(v)}${n > 1 ? ' ×' + bigN(n) : ''}`, '#45d6cf'); }
   if (imb) {
     if (imb.burn && e) { e.burn += imb.burn; fl(`+${imb.burn} quemadura`, '#ff9a3c'); }
     if (imb.poison && e) fl(`+${addPoison(e, imb.poison)} veneno`, '#8de05a');
     if (imb.heal && onceShot(cell, 'iheal')) fl(`+${healP(pctHp(imb.heal * 1.5))} vida`, '#8de05a');
     if (imb.gold && !cell.gShot) { cell.gShot = 1; G.P.gold += imb.gold; fl(`+${imb.gold} oro`, '#f2c14e'); }
   }
-  if (d.multPerHeal && sh.healed) { const m = Math.round(sh.healed * stat(cell, 'multPerHeal') * 100) / 100; if (m) { sh.mult += m; fl(`+${fmt(m)} mult`, '#ff5a6a'); } }
+  if (d.multPerHeal && sh.healed) { const m = Math.round(sh.healed * stat(cell, 'multPerHeal') * 100) / 100 * n; if (m) { sh.mult += m; fl(`+${fmt(m)} mult`, '#ff5a6a'); } }
   if (d.burnMul && e && e.burn && !cell.mulShot) { cell.mulShot = 1; e.burn = Math.round(e.burn * stat(cell, 'burnMul')); fl(`quemadura ${e.burn}`, '#ff9a3c'); }
-  if (d.poison && e) fl(`+${addPoison(e, stat(cell, 'poison'))} veneno`, '#8de05a');
-  if (d.poisonAll) { let v = 0; for (const o of CB.enemies) if (o.alive) v = addPoison(o, stat(cell, 'poisonAll')); fl(`+${v} veneno a todos`, '#8de05a'); }
+  if (d.poison && e) fl(`+${bigN(addPoison(e, stat(cell, 'poison') * n))} veneno`, '#8de05a');
+  if (d.poisonAll) { let v = 0; for (const o of CB.enemies) if (o.alive) v = addPoison(o, stat(cell, 'poisonAll') * n); fl(`+${bigN(v)} veneno a todos`, '#8de05a'); }
   if (d.pierce) { if (!sh.pierce) fl('perforante', '#dfe6ff'); sh.pierce = true; }
-  if (d.arc) { const a = stat(cell, 'arc'); sh.aoe += a; fl(`+${a} a todos`, '#9ab4ff'); }
+  if (d.arc) { const a = stat(cell, 'arc') * n; sh.aoe += a; fl(`+${bigN(a)} a todos`, '#9ab4ff'); }
   if (d.split) { const n = Math.min(cell.lvl, 10 - CB.balls.length); for (let k = 0; k < n; k++) CB.balls.push({x, y: y - IR - BR - 2, vx: (k % 2 ? -1 : 1) * (150 + Math.random() * 110), vy: -200 - k * 40, slow: 0, trail: []}); if (n > 0) fl(n > 1 ? `+${n} bolas` : '¡bola extra!', '#c27bff'); }
   if (d.recharge) { const re = nb => { if (nb && nb !== cell && IT[nb.id].once && !IT[nb.id].recharge && nb.used) { nb.used = 0; nb.disabled = false; nb.flash = 1; } }; if (cell.lvl >= 3) eachCell(re); else for (const k of C.offsetGrid ? (cell.lvl >= 2 ? [0, 1, 2, 3, 4, 5] : [0, 2, 3, 5]) : (cell.lvl >= 2 ? [0, 1, 2, 3, 4, 5, 6, 7] : [0, 1, 2, 3])) { const [nc, nr] = step(c, r, k); re(G.board[nr] && G.board[nr][nc]); } }
-  if (d.once) { cell.used++; if (has('mechacorta') && cell.used > cell.lvl) rs('mechacorta', 1); if (cell.used >= usesOf(cell)) cell.disabled = true; }
+  if (d.once) { cell.used += n; if (has('mechacorta') && cell.used > cell.lvl) rs('mechacorta', 1); if (cell.used >= usesOf(cell)) cell.disabled = true; }
   burst(x, y, d.color, 6 + Math.min(sh.hits, 18));
   sfx.hit(sh.hits);
   if (d.echo) {
     const recent = (sh.recent || []).slice(-cell.lvl);
     let k = 0;
-    for (const L of recent) if (G.board[L.r][L.c] === L.cell && !L.cell.disabled && depth < 14) {
+    for (const L of recent) if (G.board[L.r][L.c] === L.cell && !L.cell.disabled) {
+      if (depth >= dcap()) { if (C.chainInf) sh.loopInf = true; break; }
       const [x2, y2] = center(L.c, L.r); if (beams.length < 300) beams.push({x1: x, y1: y, x2, y2, life: .4, col: '200,220,255'});
-      qpush({t: btime + .12 + k++ * .08, c: L.c, r: L.r, uid: L.cell.uid, set: new Set([cell.uid]), depth: depth + 1});
+      qpush({t: btime + (.12 + k++ * .08) * pace(depth), c: L.c, r: L.r, uid: L.cell.uid, set: new Set([cell.uid]), sig: 'e' + cell.uid, depth: depth + 1, n});
     }
     if (k) fl(k > 1 ? `eco ×${k}` : 'eco', '#c8dcff');
   } else { sh.recent = (sh.recent || []).filter(L => L.cell !== cell); sh.recent.push({cell, c, r}); if (sh.recent.length > 3) sh.recent.shift(); }
-  if (depth >= 14) return;
+  if (depth >= dcap()) { if (C.chainInf) sh.loopInf = true; return; }
   for (const dir of links(cell)) {
     const [nc, nr] = step(c, r, dir);
     if (nc < 0 || nc >= COLS || nr < 0 || nr >= ROWS) continue;
@@ -323,10 +361,10 @@ function trigger(cell, c, r, set, depth) {
     set.add(nb.uid);
     const [x2, y2] = center(nc, nr);
     if (beams.length < 300) beams.push({x1: x, y1: y, x2, y2, life: .35});
-    if (d.chainDmg) nb.boost = (nb.boost || 0) + stat(cell, 'chainDmg');
+    if (d.chainDmg) nb.boost = (nb.boost || 0) + stat(cell, 'chainDmg') * n;
     if (d.imbueBurn || d.imbuePoison || d.imbueHeal || d.imbueCrit || d.imbueGold) { const f = has('tinta') ? 1 + RV('tinta', 1) : 1, m = nb.imb = nb.imb || {};
-      for (const [k, key] of [['burn', 'imbueBurn'], ['poison', 'imbuePoison'], ['heal', 'imbueHeal'], ['crit', 'imbueCrit'], ['gold', 'imbueGold']]) if (d[key]) m[k] = (m[k] || 0) + Math.round(stat(cell, key) * f); }
-    qpush({t: btime + .1, c: nc, r: nr, uid: nb.uid, set, depth: depth + 1});
+      for (const [k, key] of [['burn', 'imbueBurn'], ['poison', 'imbuePoison'], ['heal', 'imbueHeal'], ['crit', 'imbueCrit'], ['gold', 'imbueGold']]) if (d[key]) m[k] = (m[k] || 0) + Math.round(stat(cell, key) * f) * n; }
+    qpush({t: btime + .1 * pace(depth), c: nc, r: nr, uid: nb.uid, set, depth: depth + 1, n});
   }
 }
 function collide(b, cx, cy, rad, e, kick) {

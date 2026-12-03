@@ -197,4 +197,6 @@ function relicStatHtml(id) {
   h += `<br><span class="dim">En la partida: ${f(r ? r.tot : 0)} ${m[0]}</span>`;
   return h;
 }
-function relicPing(id) { const el = document.querySelector(`#hRel [data-rid="${id}"]`); if (el) { el.classList.remove('ping'); void el.offsetWidth; el.classList.add('ping'); } }
+// El destello de la reliquia fuerza a recalcular la página: como mucho uno cada 0,2 s por reliquia (en combos enormes se llamaba miles de veces).
+const pingT = {};
+function relicPing(id) { const now = performance.now(); if (now - (pingT[id] || 0) < 200) return; pingT[id] = now; const el = document.querySelector(`#hRel [data-rid="${id}"]`); if (el) { el.classList.remove('ping'); void el.offsetWidth; el.classList.add('ping'); } }

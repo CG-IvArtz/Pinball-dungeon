@@ -1,7 +1,16 @@
 // ---------- Bucle ----------
 // Aceleración potencial: los tiros largos se aceleran cada vez más.
 const PHYS_H = 1 / 420;
-const shotAccel = () => !CB || CB.mode !== 'shot' ? 1 : Math.min(C.speedMax, 1 + C.speedK * Math.pow(Math.max(0, CB.shotT - C.speedDelay), C.speedPow));
+// Ritmo del tiro: normal al principio; los momentos muertos (la bola rueda sin tocar nada) van más rápido;
+// los tiros largos aceleran poco a poco y, como techo de seguridad, el final de un tiro eterno se resuelve en un instante.
+const SHOT_FF = 8.5, SHOT_END = 10.5;
+const shotAccel = () => {
+  if (!CB || CB.mode !== 'shot') return 1;
+  const t = CB.shotT; let a = Math.min(C.speedMax, 1 + C.speedK * Math.pow(Math.max(0, t - C.speedDelay), C.speedPow));
+  if (CB.lastHit != null && btime - CB.lastHit > .8 && !CB.queue.length) a *= 2.5;
+  if (t > SHOT_FF) a *= 1 + (t - SHOT_FF) * 40;
+  return a;
+};
 const shotSpeed = () => (fastHeld ? 3 : 1) * OPT.speed * shotAccel();
 function update(dt) {
   time += dt;
@@ -13,18 +22,18 @@ function update(dt) {
   if (CB.mode === 'shot') {
     CB.shotT += dt; btime += dt * fast;
     // Paso de física fijo: acelerar solo hace más pasos por fotograma, la trayectoria no cambia.
-    CB.acc = Math.min((CB.acc || 0) + dt * fast, PHYS_H * 480);
+    CB.acc = Math.min((CB.acc || 0) + dt * fast, PHYS_H * 2400);
     let n = Math.floor(CB.acc / PHYS_H); CB.acc -= n * PHYS_H;
     const every = Math.max(8, Math.ceil(n / 3));
     for (let s = 1; s <= n; s++) for (const b of CB.balls) { if (b.y > FLOOR_Y) continue; stepBall(b, PHYS_H); if (s % every === 0 || s === n) { b.trail.push([b.x, b.y]); if (b.trail.length > 10) b.trail.shift(); } }
     CB.balls = CB.balls.filter(b => b.y > FLOOR_Y ? land(b) : true);
-    if (CB.shotT > 25 && CB.balls.length) { CB.balls = []; CB.shot.timeCut = true; }
+    if (CB.shotT > SHOT_END && !CB.flush) { CB.flush = true; if (CB.balls.length) { CB.balls = []; CB.shot.timeCut = true; } } // lo pendiente se resuelve ya
     if (CB.shotT > 40 && CB.queue.length) { CB.queue = []; CB.shot.timeCut = true; }
     if (CB.queue.length) {
       // Presupuesto de ~8 ms por fotograma: si hay más activaciones pendientes, siguen en el siguiente.
       const t0 = performance.now(); let n = 0;
-      while (CB.queue.length && CB.queue[0].t <= btime) {
-        const q = qpop(), it = G.board[q.r][q.c]; if (it && it.uid === q.uid && !it.disabled) trigger(it, q.c, q.r, q.set, q.depth);
+      while (CB.queue.length && (CB.flush || CB.queue[0].t <= btime)) {
+        const q = qpop(), it = G.board[q.r][q.c]; if (it && it.uid === q.uid && !it.disabled) trigger(it, q.c, q.r, q.set, q.depth, q.n);
         if ((++n & 31) === 0 && performance.now() - t0 > 8) break;
       }
     }

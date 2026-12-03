@@ -1,6 +1,10 @@
 // ---------- Novedades (changelog) ----------
 // La primera entrada es siempre la versión actual (GAME_VERSION). Añade una nueva arriba en cada versión.
 const CHANGELOG = [
+  {v: '0.90', date: '3 dic 2026', sec: [
+    ['Rendimiento', ['Los combos enormes ya no ralentizan el juego, por grande que sea el tiro', 'Los tiros muy largos aceleran poco a poco y nunca se eternizan']],
+    ['Combate', ['El daño de los combos gigantes ahora es exacto']],
+  ]},
   {v: '0.89', date: '2 dic 2026', sec: [
     ['Interfaz', ['Toda la interfaz escala con la pantalla en PC: menú, campamento, grimorio, mapa, tienda y ventanas', 'Iconos más grandes en la mochila']],
   ]},

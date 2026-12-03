@@ -38,7 +38,9 @@
   "enemyDmgMul": 0.5,
   "endlessHpK": 0.15,
   "endlessSoulMul": 0.25,
-  "ballDmg": 2
+  "ballDmg": 2,
+  "chainDepth": 14,
+  "chainInf": false
  },
  "acts": [
   {

@@ -53,7 +53,7 @@ const finalMul = () => weakMul() * (has('abismo') ? 1 + RV('abismo', 1) : 1) * (
 // Producto que no se rompe con infinitos: ∞ × 0 cuenta como ∞ si hay algo de daño.
 const infMul = (a, b) => (!isFinite(a) && b > 0) || (!isFinite(b) && a > 0) ? Infinity : (a * b) || 0;
 const endMul = () => 1 + ((CB.shot && CB.shot.endPct) || 0) / 100;
-const projected = () => CB.shot ? {main: Math.round(infMul(CB.shot.dmg, CB.shot.mult * finalMul() * endMul())), aoe: Math.round(infMul(CB.shot.aoe, CB.shot.mult * finalMul() * endMul() * (has('polvora') ? 1 + RV('polvora', .5) : 1)))} : {main: 0, aoe: 0};
+const projected = () => CB.shot && CB.shot.loopInf ? {main: Infinity, aoe: Infinity} : CB.shot ? {main: Math.round(infMul(CB.shot.dmg, CB.shot.mult * finalMul() * endMul())), aoe: Math.round(infMul(CB.shot.aoe, CB.shot.mult * finalMul() * endMul() * (has('polvora') ? 1 + RV('polvora', .5) : 1)))} : {main: 0, aoe: 0};
 const isInf = () => { if (!CB || !CB.shot) return false; const p = projected(); return !isFinite(p.main) || !isFinite(p.aoe); };
 async function endShot() {
   CB.mode = 'resolve';
@@ -66,7 +66,7 @@ async function endShot() {
     if (has('doblefilo')) rs('doblefilo', Math.round(total - total / 1.5));
     if (has('polvora')) rs('polvora', Math.round(aoe - aoe / 1.5));
     sh.rs = sh.rs || {}; G.rsLast = sh.rs; }
-  clog(`Tu tiro: <b>${bigN(main)}</b> de daño${aoe ? ` + <b>${bigN(aoe)}</b> a todos` : ''} · ${sh.hits} golpes${sh.crits ? ` · ${sh.crits} críticos` : ''}${sh.healed ? ` · +${bigN(sh.healed)} vida` : ''}${(sh.slots || []).includes('sellada') ? ' · cayó en tronera sellada' : ''}`, '#ffe9b0', 'shot');
+  clog(`Tu tiro: <b>${bigN(main)}</b> de daño${aoe ? ` + <b>${bigN(aoe)}</b> a todos` : ''} · ${bigN(sh.hits)} golpes${sh.crits ? ` · ${bigN(sh.crits)} críticos` : ''}${sh.healed ? ` · +${bigN(sh.healed)} vida` : ''}${(sh.slots || []).includes('sellada') ? ' · cayó en tronera sellada' : ''}`, '#ffe9b0', 'shot');
   G.stats.maxCombo = Math.max(G.stats.maxCombo, sh.hits); G.stats.maxHit = Math.max(G.stats.maxHit, isFinite(total) ? total || 0 : Number.MAX_VALUE);
   const t0 = tgt();
   if (total > 0) {
@@ -92,7 +92,7 @@ async function endShot() {
     const lp = (sh.leech || 0) * 2 + (has('sed') ? RV('sed', 6) : 0) + (isChar('vampiresa') ? 8 : 0);
     if (lp && frac > 0) { const h = Math.max(1, Math.round(G.P.max * lp / 100 * frac)); if (has('sed')) rs('sed', Math.round(G.P.max * RV('sed', 6) / 100 * frac)); float(PX, PY - 110, `+${bigN(healP(h))} vida`, '#e0484f', 26); }
     if (has('caliz') && frac > 0) { const h = Math.max(1, Math.round(G.P.max * RV('caliz', 6) / 100 * frac)); rs('caliz', h); relicPing('caliz'); float(PX, PY - 80, `+${healP(h)} vida`, '#8de05a', 26); } }
-  if (sh.hits >= 15) big = {txt: `Combo ×${sh.hits}`, life: 1.2};
+  if (sh.hits >= 15) big = {txt: `Combo ×${bigN(sh.hits)}`, life: 1.2};
   for (const e of CB.enemies) if (e.alive && e.thorns && sh.hits >= 10) { const raw = Math.min(Math.floor(sh.hits / 10) * e.thorns, Math.ceil(G.P.max * .35)), bl = Math.min(G.P.armor, raw), dmg = raw - bl; G.P.armor -= bl; G.P.hp = Math.max(0, G.P.hp - dmg); hitLog(`${e.d.name} · espinas`, dmg); plHurt = 1; float(PX, PY - 90, dmg ? `-${bigN(dmg)} espinas` : 'espinas bloqueadas', '#ff9a3c', 26); sfx.thorns(); }
   if (G.P.hp <= 0) return endRun(false);
   for (const e of CB.enemies) { e.armor = 0; if (e.vuln) e.vuln--; }
