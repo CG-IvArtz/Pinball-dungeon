@@ -112,6 +112,7 @@ async function endShot() {
   if (has('iniciativa') && CB.turn === 1) { relicPing('iniciativa'); rs('iniciativa', 1); float(SW / 2, 120, 'Capa de sombras', '#c27bff', 26); await sleep(500); { const kept = has('muralla') ? Math.floor(G.P.armor * Math.min(1, RV('muralla', .3))) : 0; rs('muralla', kept); G.P.armor = kept; } return startAim(); }
   for (const e of CB.enemies) {
     if (!e.alive) continue;
+    if (e.d.id === 'dummy') continue; // el muñeco no ataca
     CB.acting = CB.enemies.indexOf(e); renderTurns();
     if (e.affix === 'blindado') { e.armor += 6; float(e.x, e.y - 66, '+6 armadura', '#7fb2ff', 22); }
     if (e.affix === 'furioso' && !(e.str > 0)) { e.str = 1; e.strNew = true; float(e.x, e.y - 66, 'Fortalecido', '#c27bff', 22); }
@@ -181,7 +182,7 @@ function dealTo(e, v, useArmor, col = '#fff') {
   if (e.frozen && v > 0) v = Math.round(v * 1.25);
   if (has('grilletes') && (e.stunned || e.frozen)) { const x = Math.round(v * RV('grilletes', .5)); v += x; rs('grilletes', x); }
   if (useArmor && e.armor > 0) { const a = Math.min(e.armor, v); v -= a; e.armor -= a; if (a) float(e.x - 34, e.y - 40, `${a} bloq.`, '#7fb2ff', 22); }
-  const dealt = Math.min(e.hp, v); e.hp -= dealt; if (CB) { CB.dmgAll = Math.min(Number.MAX_VALUE, (CB.dmgAll || 0) + dealt); if (!useArmor) CB.dmgDot = Math.min(Number.MAX_VALUE, (CB.dmgDot || 0) + dealt); } e.hurt = 1; e.kx = (Math.random() < .5 ? -1 : 1) * Math.min(14, 4 + dealt / 6);
+  const dealt = Math.min(e.hp, v); e.hp -= dealt; if (e.d.id === 'dummy') e.hp = e.max; // el muñeco del modo creativo no muere if (CB) { CB.dmgAll = Math.min(Number.MAX_VALUE, (CB.dmgAll || 0) + dealt); if (!useArmor) CB.dmgDot = Math.min(Number.MAX_VALUE, (CB.dmgDot || 0) + dealt); } e.hurt = 1; e.kx = (Math.random() < .5 ? -1 : 1) * Math.min(14, 4 + dealt / 6);
   if (dealt) { float(e.x + ri(-16, 16), e.y - 24, '-' + bigN(dealt), col, Math.min(56, 32 + Math.log10(dealt + 1) * 6)); burst(e.x, e.y, col === '#fff' ? '#e0484f' : col, 10 + Math.min(dealt, 30)); }
   if (e.d.phase2 && !e.ph2 && e.hp > 0 && e.hp <= e.max * e.d.phase2.at) { e.ph2 = true; e.turn = 0; if (e.d.phase2.str) { e.str = (e.str || 0) + e.d.phase2.str; e.strNew = true; } big = {txt: '¡' + e.d.name + ' se enfurece!', life: 1.6}; whiteFlash = .4; addShake(14); float(e.x, e.y - 100, e.d.phase2.text, '#ff9a3c', 22); }
   if (e.hp <= 0 && e.alive && CB) {

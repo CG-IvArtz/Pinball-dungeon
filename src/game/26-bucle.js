@@ -175,10 +175,10 @@ function draw() {
     else {
       const bw = 92, by = GROUND + 16;
       toonBar(g, e.x, by, bw, e.hp / e.max, '#e0404f', e.armor, hit > 0 ? Math.min(e.hp, Math.max(0, hit - e.armor)) / e.max : 0);
-      { const t = `${bigN(e.hp)}/${bigN(e.max)}`; txt(t, e.x, by + 7, '#fff', t.length > 9 ? 14 : t.length > 7 ? 16 : 18); }
+      { const t = e.d.id === 'dummy' ? '∞' : `${bigN(e.hp)}/${bigN(e.max)}`; txt(t, e.x, by + 7, '#fff', t.length > 9 ? 14 : t.length > 7 ? 16 : 18); }
     }
     const mv = curMove(e);
-    const ic = {atk: ['sword', '#ff6b6b'], multi: ['sword', '#ff6b6b'], def: ['shield', '#7fb2ff'], defall: ['shield', '#7fb2ff'], buf: ['up', '#c27bff'], heal: ['heart', '#8de05a'], regen: ['heart', '#8de05a'], weak: ['down', '#c27bff'], ppoison: ['drop', '#8de05a'], web: ['web', '#c8c8d0'], charge: ['hourglass', '#ffd257'], release: ['sword', '#ff3a3a'], wound: ['fang', '#e0484f'], shell: ['shield', '#ffd257'], thorns: ['spikes', '#ff9a3c'], drain: ['down', '#c27bff'], summon: ['skull', '#c27bff']}[mv.t];
+    const ic = {atk: ['sword', '#ff6b6b'], multi: ['sword', '#ff6b6b'], def: ['shield', '#7fb2ff'], defall: ['shield', '#7fb2ff'], buf: ['up', '#c27bff'], heal: ['heart', '#8de05a'], regen: ['heart', '#8de05a'], weak: ['down', '#c27bff'], ppoison: ['drop', '#8de05a'], web: ['web', '#c8c8d0'], charge: ['hourglass', '#ffd257'], release: ['sword', '#ff3a3a'], wound: ['fang', '#e0484f'], shell: ['shield', '#ffd257'], thorns: ['spikes', '#ff9a3c'], drain: ['down', '#c27bff'], summon: ['skull', '#c27bff'], idle: ['shield', '#9a8aa8']}[mv.t] || ['shield', '#9a8aa8'];
     const val = mv.t === 'multi' ? `${bigN(atkVal(mv, e))}×${mv.n}` : mv.t === 'atk' || mv.t === 'release' ? bigN(atkVal(mv, e)) : mv.t === 'charge' ? '…' : mv.t === 'wound' ? bigN(mv.v) : mv.v == null ? '' : bigN(mv.v);
     const iy = intentY(e);
     if (e.stunned || e.frozen) { g.beginPath(); g.roundRect(e.x - 52, iy - 15, 104, 30, 9); g.fillStyle = '#2a1530'; g.fill(); ol(g, 3); txt(e.frozen ? 'Congelado' : 'Aturdido', e.x, iy, e.frozen ? '#bfe8ff' : '#ffd257', 22); } else {

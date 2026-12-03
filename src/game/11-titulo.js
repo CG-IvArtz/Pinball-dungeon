@@ -1,5 +1,6 @@
 // ---------- Título, personajes, campamento, grimorio, ajustes ----------
 function goTitle() {
+  if (G && G.creative) exitCreative();
   G = null; CB = null; coachHide(); show('sTitle'); setSong('title');
   $('#tSouls').textContent = META.souls ? `${META.souls} almas` : '';
   const s = loadRun(); $('#bCont').hidden = !s; $('#bNew').classList.toggle('go', !s);

@@ -1,6 +1,9 @@
 // ---------- Novedades (changelog) ----------
 // La primera entrada es siempre la versión actual (GAME_VERSION). Añade una nueva arriba en cada versión.
 const CHANGELOG = [
+  {v: '0.92', date: '3 dic 2026', sec: [
+    ['Interno', ['Herramientas de pruebas para equilibrar piezas y combos']],
+  ]},
   {v: '0.91', date: '3 dic 2026', sec: [
     ['Rendimiento', ['Corregidos los tirones en pantallas grandes o de alta resolución', 'La calidad gráfica del combate se ajusta sola si el equipo va justo']],
   ]},

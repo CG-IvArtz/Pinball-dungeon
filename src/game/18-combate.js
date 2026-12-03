@@ -423,7 +423,7 @@ function stepBall(b, h) {
 // Se guarda una foto del combate al empezar y al inicio de cada turno (y al salir en la preparación),
 // con la vida/estado del jugador de ese momento: si sales a mitad de tiro, vuelves al inicio de ese turno.
 function snapCombat() {
-  if (!G || !CB || CB.mode === 'won') return;
+  if (!G || !CB || CB.mode === 'won' || G.creative) return;
   try {
     const {balls, queue, shot, enemies, _door, ...rest} = CB;
     G.cb = JSON.parse(JSON.stringify({rest, door: _door, mode: CB.mode === 'prep' ? 'prep' : 'aim', enemies: enemies.map(e => ({...e, d: e.d.id, hurt: 0, lunge: 0, kx: 0})), P: G.P}));

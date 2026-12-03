@@ -23,6 +23,7 @@ const chalDone = c => chalVal(c.stat) >= c.goal;
 const chalClaimable = () => [];
 // Se completan solos: desbloquean lo suyo y avisan con un cartel arriba.
 function checkChallenges(quiet) {
+  if (G && G.creative) return; // el modo creativo no cuenta para desafíos
   META.claimed = META.claimed || []; const got = [];
   for (const c of DATA.challenges) if (!META.claimed.includes(c.id) && chalDone(c)) {
     META.claimed.push(c.id); if (window.pdm && window.pdm.steam) window.pdm.steam.achievement(c.id.toUpperCase()); if (c.char && !META.chars.includes(c.char)) META.chars.push(c.char); got.push(c);

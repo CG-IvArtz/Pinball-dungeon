@@ -5,7 +5,7 @@ let G = null, CB = null, time = 0, btime = 0; // time: reloj real (animaciones);
 const has = id => !!G && G.P.relics.includes(id);
 const isChar = id => !!G && G.char === id;
 const relicCap = () => C.relicSlots + (META.upg.hueco || 0);
-const bagCap = () => C.bagCap + 5 * (META.upg.mochila || 0);
+const bagCap = () => G && G.creative ? 20 : C.bagCap + 5 * (META.upg.mochila || 0);
 const T = () => G ? G.threat : 0;
 
 function newRun(charId, tut) {

@@ -64,6 +64,7 @@ function endCountUp() {
   requestAnimationFrame(step);
 }
 function endRun(won) {
+  if (G && G.creative) return goTitle();
   if (!won && CB && CB.mode !== 'won') clog('Has caído', '#ff6b6b', 'end');
   closeModal(); clearRun(); coachHide();
   if (G.stats.maxHit == null) G.stats.maxHit = Number.MAX_VALUE;
