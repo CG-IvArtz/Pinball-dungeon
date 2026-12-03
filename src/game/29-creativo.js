@@ -18,6 +18,22 @@ function startCreative() {
   setTimeout(() => openCreative(), 300);
 }
 // Combate nuevo contra el muñeco (se conserva la mesa y la mochila): sirve también para volver a editar la mesa.
+// Diseño de mesa en texto para compartir: «PDM1:» + JSON {ch: personaje, rel: reliquias, b: [[col, fila, id, nivel, giro], …]}.
+function boardCode() {
+  const b = []; eachCell((cl, c, r) => b.push([c, r, cl.id, cl.lvl, cl.rot || 0]));
+  return 'PDM1:' + JSON.stringify({ch: G.char, rel: G.P.relics, b});
+}
+function applyBoardCode(txt) {
+  const m = String(txt || '').trim().match(/^PDM1:(.+)$/s); if (!m) return 'El texto no empieza por PDM1:';
+  let o; try { o = JSON.parse(m[1]); } catch (e) { return 'El diseño está mal copiado (no se puede leer)'; }
+  if (!o || !Array.isArray(o.b)) return 'Al diseño le falta la mesa';
+  const bad = o.b.filter(x => !IT[x[2]]).map(x => x[2]); if (bad.length) return 'Piezas desconocidas: ' + bad.join(', ');
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) G.board[r][c] = null;
+  for (const [c, r, id, lvl, rot] of o.b) if (r >= 0 && r < ROWS && c >= 0 && c < COLS) G.board[r][c] = mk(id, Math.max(1, Math.min(3, lvl || 1)), rot || 0);
+  if (Array.isArray(o.rel)) G.P.relics = o.rel.filter(id => RL[id]);
+  if (o.ch && CH[o.ch]) G.char = o.ch;
+  creaFight(); hud(); return '';
+}
 function creaFight() {
   if (hand) { addBag(hand); hand = null; }
   startCombat({type: 'combat', enc: ['dummy']});
@@ -62,6 +78,9 @@ function creaHTML() {
       <button class="btn sm" data-c="clearBoard">Vaciar mesa</button>
       <button class="btn sm" data-c="clearBag">Vaciar mochila</button>
       <button class="btn sm" data-c="reset">Combate nuevo (quita estados)</button>
+      <div class="crea-code"><b>Diseño de mesa</b>
+        <textarea id="creaCode" rows="4" spellcheck="false" placeholder="Pega aquí un diseño (PDM1:…)"></textarea>
+        <div class="crea-bar"><button class="btn sm go" data-c="paste">Cargar diseño</button><button class="btn sm" data-c="copy">Copiar diseño actual</button><span id="creaMsg" class="crea-n"></span></div></div>
       <button class="btn sm red" data-c="exit">Salir del modo creativo</button></div>`;
   }
   return `<div class="crea-tabs">${tab('items', 'Piezas')}${tab('relics', 'Reliquias')}${tab('opts', 'Opciones')}<button class="btn sm crea-x" data-c="close" aria-label="Ocultar">✕</button></div>${body}`;
@@ -102,6 +121,8 @@ function creaClick(ev) {
     clearBoard() { eachCell((cl, c, r) => { G.board[r][c] = null; }); if (CB.mode !== 'prep') toEdit(); renderSide(); },
     clearBag() { G.bag = []; renderSide(); },
     reset() { creaFight(); },
+    paste() { const err = applyBoardCode($('#creaCode').value); const m = $('#creaMsg'); if (err) { if (m) m.textContent = err; sfx.deny(); return 'keep'; } toast('Diseño cargado'); sfx.ui(); },
+    copy() { const code = boardCode(), t = $('#creaCode'); t.value = code; t.select(); try { navigator.clipboard.writeText(code); } catch (e) {} const m = $('#creaMsg'); if (m) m.textContent = 'Copiado'; return 'keep'; },
     close() { CREA.open = false; if (!$('#modal').hidden) closeModal(); creaVis(); return 'keep'; },
     exit() { if (!$('#modal').hidden) closeModal(); exitCreative(); goTitle(); return 'keep'; },
   };

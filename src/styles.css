@@ -598,3 +598,5 @@ html.desk .nw-body{max-height:min(calc(60vh / var(--gz,1)),520px)}
 .crea-hint{margin:0;opacity:.75;font-size:14px;text-align:left}
 .crea-dock .crea-it{touch-action:none;user-select:none}
 .crea-it img{pointer-events:none}
+.crea-code{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left}
+.crea-code textarea{width:100%;box-sizing:border-box;font:13px/1.3 ui-monospace,monospace;padding:8px;border-radius:10px;border:2px solid #0006;background:#1a1020;color:#fff;resize:vertical}
