@@ -108,7 +108,7 @@ function startCombat2() {
   const door = CB._door;
   layoutEnemies();
   if (G) { G.cnum = (G.cnum || 0) + 1; clog(`${CB.kind === 'boss' ? 'Guardián' : CB.kind === 'elite' ? 'Élite' : 'Combate'} · ${actLabel()}: ${CB.enemies.map(e => e.d.name).join(', ')}`, '', 'head'); }
-  eachCell(cl => { cl.disabled = false; cl.used = 0; cl.hits = 0; cl.flash = 0; });
+  eachCell(cl => { cl.disabled = false; cl.used = 0; cl.echoUsed = 0; cl.hits = 0; cl.flash = 0; });
   CB.started = false;
   for (const e of CB.enemies) seeEn(e.d.id);
   G.P.armor = 0; hand = null; drag = null;
@@ -133,7 +133,7 @@ function beginFight() {
 }
 function startAim() {
   if (CB.curse === 'vacio') { const L = []; eachCell(cl => { if (!cl.spent) L.push(cl); }); for (const cl of shuffle(L).slice(0, 2)) cl.voided = true; }
-  eachCell(cl => { cl.webNow = !!cl.webbed; cl.disabled = !!cl.spent || !!cl.voided || !!cl.webbed; cl.voided = false; cl.webbed = false; cl.hits = 0; cl.cd = 0; cl.used = 0; cl.bh = 0; cl.imb = null; cl.boost = 0; cl.gShot = 0; cl.mulShot = 0; });
+  eachCell(cl => { cl.webNow = !!cl.webbed; cl.disabled = !!cl.spent || !!cl.voided || !!cl.webbed; cl.voided = false; cl.webbed = false; cl.hits = 0; cl.cd = 0; cl.used = 0; cl.echoUsed = 0; cl.bh = 0; cl.imb = null; cl.boost = 0; cl.gShot = 0; cl.mulShot = 0; });
   CB.balls = []; CB.queue = []; CB.mode = 'aim'; CB.turn++;
   if (has('baluarte')) { let n = 0; eachCell(cl => { if ((IT[cl.id].kw || []).includes('armadura')) n++; }); const a = n * RVi('baluarte', 2); if (a) { G.P.armor += a; rs('baluarte', a); relicPing('baluarte'); } }
   CB.sealed = CB.curse === 'sello' ? ri(0, G.slots.length - 1) : -1;
@@ -350,20 +350,23 @@ function trigger(cell, c, r, set, depth, n = 1) {
   if (d.pierce) { if (!sh.pierce) fl('perforante', '#dfe6ff'); sh.pierce = true; }
   if (d.arc) { const a = stat(cell, 'arc') * n; sh.aoe += a; fl(`+${bigN(a)} a todos`, '#9ab4ff'); }
   if (d.split) { const n = Math.min(cell.lvl, 10 - CB.balls.length); for (let k = 0; k < n; k++) CB.balls.push({x, y: y - IR - BR - 2, vx: (k % 2 ? -1 : 1) * (150 + Math.random() * 110), vy: -200 - k * 40, slow: 0, trail: []}); if (n > 0) fl(n > 1 ? `+${n} bolas` : '¡bola extra!', '#c27bff'); }
-  if (d.recharge) { const re = nb => { if (nb && nb !== cell && IT[nb.id].once && !IT[nb.id].recharge && nb.used) { nb.used = 0; nb.disabled = false; nb.flash = 1; } }; if (cell.lvl >= 3) eachCell(re); else for (const k of C.offsetGrid ? (cell.lvl >= 2 ? [0, 1, 2, 3, 4, 5] : [0, 2, 3, 5]) : (cell.lvl >= 2 ? [0, 1, 2, 3, 4, 5, 6, 7] : [0, 1, 2, 3])) { const [nc, nr] = step(c, r, k); re(G.board[nr] && G.board[nr][nc]); } }
+  if (d.recharge) { const re = nb => { if (nb && nb !== cell && IT[nb.id].once && !IT[nb.id].recharge && nb.used) { nb.used = 0; nb.disabled = false; nb.flash = 1; } if (nb && IT[nb.id].echo && nb.echoUsed) { nb.echoUsed = 0; nb.flash = 1; } }; if (cell.lvl >= 3) eachCell(re); else for (const k of C.offsetGrid ? (cell.lvl >= 2 ? [0, 1, 2, 3, 4, 5] : [0, 2, 3, 5]) : (cell.lvl >= 2 ? [0, 1, 2, 3, 4, 5, 6, 7] : [0, 1, 2, 3])) { const [nc, nr] = step(c, r, k); re(G.board[nr] && G.board[nr][nc]); } }
   if (d.once) { cell.used += n; if (has('mechacorta') && cell.used > cell.lvl) rs('mechacorta', 1); if (cell.used >= usesOf(cell)) cell.disabled = true; }
   burst(x, y, d.color, 6 + Math.min(sh.hits, 18));
   sfx.hit(sh.hits);
-  if (d.echo) {
+  // El eco tiene usos por tiro (según nivel); la pieza no se apaga: agotado el eco, sigue activándose y pasando la cadena.
+  const echoLeft = d.echo ? echoUsesOf(cell) - (cell.echoUsed || 0) : 0, ne = Math.min(n, echoLeft);
+  if (d.echo && ne > 0) {
+    cell.echoUsed = (cell.echoUsed || 0) + ne; if (has('mechacorta') && cell.echoUsed > cell.lvl) rs('mechacorta', 1);
     const recent = (sh.recent || []).slice(-cell.lvl);
     let k = 0;
     for (const L of recent) if (G.board[L.r][L.c] === L.cell && !L.cell.disabled) {
       if (depth >= dcap()) { if (C.chainInf) sh.loopInf = true; break; }
       const [x2, y2] = center(L.c, L.r); if (beams.length < 300) beams.push({x1: x, y1: y, x2, y2, life: .4, col: '200,220,255'});
-      qpush({t: btime + (.12 + k++ * .08) * pace(depth), c: L.c, r: L.r, uid: L.cell.uid, set: new Set([cell.uid]), sig: 'e' + cell.uid, depth: depth + 1, n});
+      qpush({t: btime + (.12 + k++ * .08) * pace(depth), c: L.c, r: L.r, uid: L.cell.uid, set: new Set([cell.uid]), sig: 'e' + cell.uid, depth: depth + 1, n: ne});
     }
     if (k) fl(k > 1 ? `eco ×${k}` : 'eco', '#c8dcff');
-  } else { sh.recent = (sh.recent || []).filter(L => L.cell !== cell); sh.recent.push({cell, c, r}); if (sh.recent.length > 3) sh.recent.shift(); }
+  } else if (!d.echo) { sh.recent = (sh.recent || []).filter(L => L.cell !== cell); sh.recent.push({cell, c, r}); if (sh.recent.length > 3) sh.recent.shift(); }
   if (depth >= dcap()) { if (C.chainInf) sh.loopInf = true; return; }
   for (const dir of links(cell)) {
     const [nc, nr] = step(c, r, dir);
@@ -434,7 +437,7 @@ function resumeCombat() {
   G.P = S.P || G.P;
   CB = Object.assign({balls: [], queue: [], shot: null, shotT: 0}, S.rest, {mode: S.mode, _door: S.door, enemies: S.enemies.map(e => ({...e, d: EN[e.d]}))});
   layoutEnemies(); hand = null; drag = null;
-  eachCell(cl => { cl.disabled = !!cl.spent || (S.mode === 'aim' && !!cl.webNow); cl.used = 0; cl.hits = 0; cl.flash = 0; cl.cd = 0; });
+  eachCell(cl => { cl.disabled = !!cl.spent || (S.mode === 'aim' && !!cl.webNow); cl.used = 0; cl.echoUsed = 0; cl.hits = 0; cl.flash = 0; cl.cd = 0; });
   show('sCombat'); hud(); renderSide();
   setSong((S.door.type === 'boss' ? 'boss' : 'fight') + AI());
   toast('Combate reanudado');

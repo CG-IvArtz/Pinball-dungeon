@@ -1,7 +1,7 @@
 // ---------- Datos de partidas (para balancear) ----------
 // Versión del juego: se sube en cada publicación y viaja con cada informe de partida.
-const GAME_VERSION = '0.94';
-const GAME_BUILD = '2026-12-02 · ecos con usos y Shift + clic a la mesa';
+const GAME_VERSION = '0.95';
+const GAME_BUILD = '2026-12-02 · el eco tiene usos, no la pieza';
 document.getElementById('tVer').innerHTML = `<span>Versión</span><b>${GAME_VERSION}</b>`;
 let lastReport = null;
 function reportText() {

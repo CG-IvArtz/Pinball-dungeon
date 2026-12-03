@@ -1,6 +1,9 @@
 // ---------- Novedades (changelog) ----------
 // La primera entrada es siempre la versión actual (GAME_VERSION). Añade una nueva arriba en cada versión.
 const CHANGELOG = [
+  {v: '0.95', date: '3 dic 2026', sec: [
+    ['Piezas', ['Los usos por tiro de los ecos son del eco, no de la pieza: al gastarlos, la pieza sigue activándose y enlazando', 'La Mecha también recarga los ecos']],
+  ]},
   {v: '0.94', date: '3 dic 2026', sec: [
     ['Piezas', ['Espejo, Runa del eco, Runa espejo y Coro rúnico ahora tienen usos por tiro según su nivel']],
     ['Interfaz', ['Shift + clic en una pieza de la mochila la coloca en el primer hueco libre de la mesa']],

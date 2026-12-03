@@ -80,7 +80,7 @@ function describe(cl) {
   if (d.dmgVsCtrl) P(1, `+${stat(cl, 'dmgVsCtrl')} daño contra enemigos aturdidos o congelados`);
   if (d.arc) P(1, `+${stat(cl, 'arc')} daño a todos`);
   if (d.pierce) P(8, 'El tiro se vuelve perforante');
-  if (d.echo) P(8, cl.lvl > 1 ? `Repite las últimas ${cl.lvl} piezas activadas` : 'Repite la última pieza activada');
+  if (d.echo) { P(8, cl.lvl > 1 ? `Repite las últimas ${cl.lvl} piezas activadas` : 'Repite la última pieza activada'); P(8, `Eco: ${echoUsesOf(cl) > 1 ? echoUsesOf(cl) + ' veces' : '1 vez'} por tiro (luego la pieza sigue enlazando)`); }
   if (d.recharge) P(8, cl.lvl >= 3 ? 'Recarga todas las piezas agotables de la mesa' : cl.lvl === 2 ? (C.offsetGrid ? 'Recarga los 6 agotables vecinos' : 'Recarga los agotables vecinos, diagonales incluidas') : (C.offsetGrid ? 'Recarga los agotables vecinos en diagonal' : 'Recarga los agotables vecinos'));
   if (d.recharge) P(8, 'No recarga otras mechas');
   if (d.kick) P(8, 'Rebote muy potente');
@@ -98,6 +98,7 @@ function describe(cl) {
 const kwHtml = () => '';
 const pcUsesOf = cl => cl.lvl; // piezas de combate: tantos usos por combate como su nivel
 const usesOf = cl => cl.lvl + (has('mechacorta') ? RLV('mechacorta') : 0);
+const echoUsesOf = usesOf; // usos del eco por tiro: igual que las agotables (nivel + Mecha corta)
 const stars = l => '★'.repeat(l) + '☆'.repeat(3 - l);
 const shopMul = () => (1 - .06 * (META.upg.regateo || 0)) * (T() >= 3 ? 1.25 : 1) * (has('mercader') ? 1 - RV('mercader', .2) : 1) * (isChar('tahur') ? .85 : 1);
 const basePrice = cl => IT[cl.id].price || PRICE[IT[cl.id].rarity];
