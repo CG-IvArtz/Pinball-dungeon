@@ -1,6 +1,17 @@
 // ---------- Combate ----------
 const cv = $('#cv'), ctx = cv.getContext('2d');
 let CS = 1;
+// Resolución del canvas de combate: a pantalla completa con pantallas grandes o de alta densidad salían 7–8 millones
+// de píxeles por fotograma (tres veces más que antes) y el juego iba a tirones. Se limita el total de píxeles y,
+// si aun así los fotogramas van lentos, se baja un poco más la calidad sola (y se recupera cuando va sobrado).
+const PXMAX = 3.6e6;
+let RSC = DPR, QUAL = 1;
+function perfWatch(dt) {
+  const P = perfWatch; P.n = (P.n || 0) + 1; P.sum = (P.sum || 0) + dt;
+  if (P.sum < 2) return; const avg = P.sum / P.n; P.n = 0; P.sum = 0;
+  if (avg > .022 && QUAL > .6) { QUAL = Math.max(.6, QUAL * .85); P.good = 0; fitCanvas(); }
+  else if (avg < .0175 && QUAL < 1 && ++P.good >= 4) { QUAL = Math.min(1, QUAL / .85); P.good = 0; fitCanvas(); }
+}
 // Disposición: en PC el canvas ocupa toda la pantalla y el escenario y la mesa tienen cada uno su escala (LAY, en px CSS del canvas).
 // En móvil, una sola escala como siempre.
 const LAY = {desk: false, ks: 1, sx: 0, sy: 0, kb: 1, bx: 0, by: 0, split: SW, vx0: 0, vx1: SW, vy0: 0, vy1: H};
@@ -41,7 +52,8 @@ function computeLay() {
 }
 function fitCanvas() {
   const r = cv.getBoundingClientRect(); if (!r.width) return;
-  const w = Math.round(r.width * DPR), h = Math.round(r.height * DPR);
+  RSC = Math.max(.5, Math.min(DPR, Math.sqrt(PXMAX / (r.width * r.height))) * QUAL);
+  const w = Math.round(r.width * RSC), h = Math.round(r.height * RSC);
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   CS = w / W; computeLay();
 }

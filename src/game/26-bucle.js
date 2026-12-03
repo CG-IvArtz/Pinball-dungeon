@@ -22,7 +22,7 @@ function update(dt) {
   if (CB.mode === 'shot') {
     CB.shotT += dt; btime += dt * fast;
     // Paso de física fijo: acelerar solo hace más pasos por fotograma, la trayectoria no cambia.
-    CB.acc = Math.min((CB.acc || 0) + dt * fast, PHYS_H * 2400);
+    CB.acc = Math.min((CB.acc || 0) + dt * fast, PHYS_H * 960);
     let n = Math.floor(CB.acc / PHYS_H); CB.acc -= n * PHYS_H;
     const every = Math.max(8, Math.ceil(n / 3));
     for (let s = 1; s <= n; s++) for (const b of CB.balls) { if (b.y > FLOOR_Y) continue; stepBall(b, PHYS_H); if (s % every === 0 || s === n) { b.trail.push([b.x, b.y]); if (b.trail.length > 10) b.trail.shift(); } }
@@ -158,8 +158,9 @@ function draw() {
   g.clearRect(0, 0, cv.width, cv.height);
   g.save();
   const shx = shake ? (Math.random() - .5) * shake * LAY.ks : 0, shy = shake ? (Math.random() - .5) * shake * LAY.ks : 0;
-  const toS = () => g.setTransform(DPR * LAY.ks, 0, 0, DPR * LAY.ks, DPR * (LAY.sx + shx), DPR * (LAY.sy + shy));
-  const toB = () => g.setTransform(DPR * LAY.kb, 0, 0, DPR * LAY.kb, DPR * (LAY.bx + shx), DPR * (LAY.by + shy));
+  const R = RSC; // px del canvas por px de pantalla
+  const toS = () => g.setTransform(R * LAY.ks, 0, 0, R * LAY.ks, R * (LAY.sx + shx), R * (LAY.sy + shy));
+  const toB = () => g.setTransform(R * LAY.kb, 0, 0, R * LAY.kb, R * (LAY.bx + shx), R * (LAY.by + shy));
   toS();
   // Escenario (izquierda)
   let gr; toonScene(g, th, CB.kind === 'boss', time);

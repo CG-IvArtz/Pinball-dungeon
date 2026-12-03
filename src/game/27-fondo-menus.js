@@ -4,8 +4,9 @@ let bgBalls = [];
 function bgFrame(dt) {
   if (bg.hidden) return;
   const w = innerWidth, h = innerHeight;
-  if (bg.width !== Math.round(w * DPR) || bg.height !== Math.round(h * DPR)) { bg.width = Math.round(w * DPR); bg.height = Math.round(h * DPR); }
-  bgx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const R = Math.min(DPR, Math.sqrt(PXMAX / (w * h))); // mismo límite de píxeles que el combate
+  if (bg.width !== Math.round(w * R) || bg.height !== Math.round(h * R)) { bg.width = Math.round(w * R); bg.height = Math.round(h * R); }
+  bgx.setTransform(R, 0, 0, R, 0, 0);
   const th = DATA.acts[G ? AI() : 0].theme;
   const gr = bgx.createRadialGradient(w / 2, -h * .1, 50, w / 2, h * .3, Math.max(w, h)); gr.addColorStop(0, th.sky[0]); gr.addColorStop(1, '#0a0408');
   bgx.fillStyle = gr; bgx.fillRect(0, 0, w, h);
@@ -42,9 +43,9 @@ function bgFrame(dt) {
 }
 let last = performance.now(), hudT = 0;
 function frame(t) {
-  const dt = Math.min(.033, (t - last) / 1000); last = t;
+  const raw = (t - last) / 1000, dt = Math.min(.033, raw); last = t;
   update(dt);
-  if (scene === 'sCombat' && CB) { draw(); if ((hudT += dt) > .15) { hudT = 0; hud(); } }
+  if (scene === 'sCombat' && CB) { if (raw < .5 && !document.hidden) perfWatch(raw); draw(); if ((hudT += dt) > .15) { hudT = 0; hud(); } }
   else bgFrame(dt);
   syncCombatBg();
   coachPlace();
