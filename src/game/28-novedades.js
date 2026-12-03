@@ -1,6 +1,9 @@
 // ---------- Novedades (changelog) ----------
 // La primera entrada es siempre la versión actual (GAME_VERSION). Añade una nueva arriba en cada versión.
 const CHANGELOG = [
+  {v: '0.97', date: '3 dic 2026', sec: [
+    ['Interno', ['Mejoras en las herramientas de pruebas']],
+  ]},
   {v: '0.96', date: '3 dic 2026', sec: [
     ['Interno', ['Mejoras en las herramientas de pruebas']],
   ]},

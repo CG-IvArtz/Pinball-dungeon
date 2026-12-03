@@ -2,7 +2,7 @@
 // Entrada: en el menú principal escribe «pirula» con el teclado, o toca 7 veces seguidas el título del juego.
 // Mesa libre contra un muñeco que no muere ni ataca. Nada de lo que pase aquí se guarda: al salir, el progreso
 // (almas, grimorio, estadísticas) vuelve a como estaba y la partida normal guardada sigue intacta.
-const CREA = {meta: null, lvl: 1, tab: 'items', btn: null, open: true, q: ''};
+const CREA = {meta: null, lvl: 1, rlvl: 1, tab: 'items', btn: null, open: true, q: '', pHp: 9999, dHp: Infinity};
 EN.dummy = {id: 'dummy', act: 0, name: 'Muñeco de pruebas', hp: 1, color: '#b08a5a', body: 'box', extras: [], scale: 1, moves: [{t: 'idle'}]};
 const isCrea = () => !!(G && G.creative);
 
@@ -11,7 +11,7 @@ function startCreative() {
   CREA.meta = JSON.stringify(META);
   const ch = CH[selChar] ? selChar : Object.keys(CH)[0];
   G = {char: ch, act: 0, map: null, pos: null, row: 0, threat: 0, tut: -1, creative: true,
-    P: {hp: 9999, max: 9999, gold: 0, armor: 0, relics: [], weak: 0, poison: 0},
+    rlv: {}, P: {hp: CREA.pHp, max: CREA.pHp, gold: 0, armor: 0, relics: [], weak: 0, poison: 0},
     slots: [2, 1, 1.5, 1, 2], customs: {}, board: Array.from({length: ROWS}, () => Array(COLS).fill(null)), bag: [],
     stats: {kills: 0, maxHit: 0, maxCombo: 0, fights: 0}, rerolls: 0, locks: 0, ban: []};
   creaFight(); creaButton(); toast('Modo creativo');
@@ -21,7 +21,7 @@ function startCreative() {
 // Diseño de mesa en texto para compartir: «PDM1:» + JSON {ch: personaje, rel: reliquias, b: [[col, fila, id, nivel, giro], …]}.
 function boardCode() {
   const b = []; eachCell((cl, c, r) => b.push([c, r, cl.id, cl.lvl, cl.rot || 0]));
-  return 'PDM1:' + JSON.stringify({ch: G.char, rel: G.P.relics, b});
+  return 'PDM1:' + JSON.stringify({ch: G.char, rel: G.P.relics, rlv: G.rlv || {}, b});
 }
 function applyBoardCode(txt) {
   const m = String(txt || '').trim().match(/^PDM1:(.+)$/s); if (!m) return 'El texto no empieza por PDM1:';
@@ -31,14 +31,17 @@ function applyBoardCode(txt) {
   for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) G.board[r][c] = null;
   for (const [c, r, id, lvl, rot] of o.b) if (r >= 0 && r < ROWS && c >= 0 && c < COLS) G.board[r][c] = mk(id, Math.max(1, Math.min(3, lvl || 1)), rot || 0);
   if (Array.isArray(o.rel)) G.P.relics = o.rel.filter(id => RL[id]);
+  G.rlv = {}; if (o.rlv && typeof o.rlv === 'object') for (const k in o.rlv) if (RL[k]) G.rlv[k] = Math.max(1, Math.min(5, +o.rlv[k] || 1));
   if (o.ch && CH[o.ch]) G.char = o.ch;
   creaFight(); hud(); return '';
 }
 function creaFight() {
   if (hand) { addBag(hand); hand = null; }
   startCombat({type: 'combat', enc: ['dummy']});
-  for (const e of CB.enemies) { e.hp = e.max = Number.MAX_VALUE; }
+  dummyHp();
 }
+// Vida del muñeco: infinita (no baja nunca) o un número; si llega a 0 no muere, se rellena al empezar tu siguiente turno.
+function dummyHp() { if (!CB) return; for (const e of CB.enemies) if (e.d.id === 'dummy') { e.hp = e.max = isFinite(CREA.dHp) ? CREA.dHp : Number.MAX_VALUE; e.alive = true; } }
 function exitCreative() {
   if (!isCrea()) return;
   try { const m = JSON.parse(CREA.meta); for (const k of Object.keys(META)) delete META[k]; Object.assign(META, m); } catch (e) {}
@@ -69,10 +72,15 @@ function creaHTML() {
       <p class="crea-hint">Arrastra una pieza a la mesa, Shift + clic para ponerla en el primer hueco libre o clic para la mochila (${G.bag.length}/${bagCap()}).</p>
       <div class="crea-grid">${items.map(d => `<button class="crea-it" data-c="add" data-v="${d.id}" data-q="${d.name.toLowerCase()} ${d.id}" style="--rc:${RC[d.rarity] || '#888'}">${itemImg(d.id, CREA.lvl, 56)}<b>${d.name}</b></button>`).join('')}</div>`;
   } else if (CREA.tab === 'relics') {
-    body = `<div class="crea-bar"><input id="creaQ" type="search" placeholder="Buscar reliquia…" autocomplete="off" value="${CREA.q || ''}"><span class="crea-n">${G.P.relics.length} activas</span></div>
-      <div class="crea-grid">${rels.map(r => `<button class="crea-it ${has(r.id) ? 'on' : ''}" data-c="rel" data-v="${r.id}" data-q="${r.name.toLowerCase()} ${r.id}" data-tt="${esc(r.name)}|${esc(r.text || '')}"><b>${r.name}</b></button>`).join('')}</div>`;
+    body = `<div class="crea-bar"><input id="creaQ" type="search" placeholder="Buscar reliquia…" autocomplete="off" value="${CREA.q || ''}">
+      <span>Nivel</span>${[1, 2, 3, 4, 5].map(l => `<button class="btn sm ${CREA.rlvl === l ? 'go' : ''}" data-c="rlvl" data-v="${l}">${l}</button>`).join('')}<span class="crea-n">${G.P.relics.length} activas</span></div>
+      <p class="crea-hint">Clic: activa la reliquia al nivel elegido. Si ya está activa, le pone ese nivel; si ya lo tiene, la quita.</p>
+      <div class="crea-grid">${rels.map(r => `<button class="crea-it ${has(r.id) ? 'on' : ''}" data-c="rel" data-v="${r.id}" data-q="${r.name.toLowerCase()} ${r.id}" data-tt="${esc(r.name)}|${esc(r.text || '')}"><b>${r.name}</b>${has(r.id) ? `<small>Nv ${RLV(r.id)}</small>` : ''}</button>`).join('')}</div>`;
   } else {
     body = `<div class="crea-opts">
+      <div class="crea-bar"><label>Vida del personaje <input id="creaPHp" type="number" min="1" step="1" value="${G.P.max}"></label>
+        <label>Vida del muñeco <input id="creaDHp" type="text" inputmode="numeric" placeholder="∞ (vacío)" value="${isFinite(CREA.dHp) ? CREA.dHp : ''}"></label>
+        <button class="btn sm go" data-c="hp">Aplicar vida</button></div>
       <label>Personaje <select id="creaCh">${Object.values(CH).map(c => `<option value="${c.id}" ${G.char === c.id ? 'selected' : ''}>${c.name}</option>`).join('')}</select></label>
       <button class="btn sm ${C.chainInf ? 'go' : ''}" data-c="inf">Bucle infinito real: ${C.chainInf ? 'sí' : 'no'}</button>
       <button class="btn sm" data-c="clearBoard">Vaciar mesa</button>
@@ -116,7 +124,16 @@ function creaClick(ev) {
     add() { if (CREA.dragged) return;
       if (ev.shiftKey) { if (CB.mode === 'aim') toEdit(); if (CB.mode === 'prep') placeFirstEmpty(mk(v, CREA.lvl)); return 'keep'; }
       if (G.bag.length >= bagCap()) { toast('Mochila llena'); sfx.deny(); return; } G.bag.push(mk(v, CREA.lvl)); sfx.ui(); renderSide(); const h = document.querySelector('.crea-hint'); if (h) h.textContent = `Arrastra una pieza a la mesa, Shift + clic para ponerla en el primer hueco libre o clic para la mochila (${G.bag.length}/${bagCap()}).`; return 'keep'; },
-    rel() { const i = G.P.relics.indexOf(v); if (i >= 0) G.P.relics.splice(i, 1); else G.P.relics.push(v); hud(); },
+    rlvl() { CREA.rlvl = +v; },
+    rel() { G.rlv = G.rlv || {}; const i = G.P.relics.indexOf(v);
+      if (i < 0) { G.P.relics.push(v); G.rlv[v] = CREA.rlvl; }
+      else if (RLV(v) !== CREA.rlvl) G.rlv[v] = CREA.rlvl;
+      else { G.P.relics.splice(i, 1); delete G.rlv[v]; }
+      hud(); },
+    hp() {
+      const ph = Math.max(1, Math.round(+$('#creaPHp').value || 1)), dv = ($('#creaDHp').value || '').trim().replace(/[.\s]/g, '').replace(',', '.');
+      const dh = dv === '' || dv === '∞' ? Infinity : Math.max(1, Number(dv)); if (!isFinite(dh) && dv !== '' && dv !== '∞') { toast('Vida del muñeco no válida'); return 'keep'; }
+      CREA.pHp = ph; G.P.max = G.P.hp = ph; CREA.dHp = dh; dummyHp(); hud(); toast('Vida aplicada'); },
     inf() { C.chainInf = !C.chainInf; },
     clearBoard() { eachCell((cl, c, r) => { G.board[r][c] = null; }); if (CB.mode !== 'prep') toEdit(); renderSide(); },
     clearBag() { G.bag = []; renderSide(); },
@@ -143,6 +160,9 @@ function creaDown(ev) {
   const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); setTimeout(() => { CREA.dragged = false; }, 0); };
   addEventListener('pointermove', mv); addEventListener('pointerup', up);
 }
+// El muñeco con vida finita no muere: al empezar tu siguiente turno vuelve a tener la vida completa.
+{ const _sa = startAim; startAim = function () { if (isCrea() && CB) for (const e of CB.enemies) if (e.d.id === 'dummy' && e.hp <= 0) { e.hp = e.max; float(e.x, e.y - 90, 'Vida restaurada', '#8de05a', 24); } return _sa.apply(this, arguments); }; }
+
 // Entradas secretas
 {
   let buf = '', taps = [];
