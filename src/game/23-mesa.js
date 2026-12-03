@@ -18,6 +18,11 @@ function placeAt(c, r) {
   if (placed) coachEvent('placed', placed.id);
   renderSide(); return true;
 }
+// Shift + clic: la pieza va directa al primer hueco libre de la mesa (de arriba abajo, de izquierda a derecha).
+function placeFirstEmpty(cl) {
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (!G.board[r][c]) { const keep = hand; hand = cl; placeAt(c, r); hand = keep; renderSide(); return true; }
+  toast('No hay huecos libres en la mesa'); sfx.deny(); return false;
+}
 function pickFromBoard(c, r) {
   const cur = G.board[r][c]; if (!cur || IT[cur.id].rarity === 'curse') return false;
   hand = cur; G.board[r][c] = null; sfx.lift(); renderSide(); return true;
@@ -67,6 +72,7 @@ $('#bag').addEventListener('pointerdown', e => {
   if (!b) { if (hand) toBag(); return; }
   e.preventDefault(); hideTT();
   const i = +b.dataset.i, cl = G.bag[i];
+  if (e.shiftKey && !hand) { G.bag.splice(i, 1); if (!placeFirstEmpty(cl)) { G.bag.splice(i, 0, cl); renderSide(); } return; }
   if (hand) {
     if (sameMerge(hand, cl)) { G.bag[i] = mk(cl.id, cl.lvl + 1); hand = null; jingle(); coachEvent('fused'); renderSide(); return; }
     G.bag[i] = hand; hand = cl; renderSide(); return;

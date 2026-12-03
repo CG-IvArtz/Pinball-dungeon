@@ -1243,11 +1243,13 @@
    "rarity": "epic",
    "pack": "arcano",
    "kw": [
-    "cadena"
+    "cadena",
+    "agotable"
    ],
    "color": "#5a6a7a",
    "icon": "mirror",
-   "echo": true
+   "echo": true,
+   "once": true
   },
   {
    "id": "prisma",
@@ -2200,7 +2202,8 @@
    "pack": "runas",
    "kw": [
     "cadena",
-    "runa"
+    "runa",
+    "agotable"
    ],
    "color": "#5a6a9a",
    "icon": "rune",
@@ -2226,7 +2229,8 @@
      2,
      4
     ]
-   ]
+   ],
+   "once": true
   },
   {
    "id": "resonante",
@@ -2353,7 +2357,8 @@
    "rarity": "evo",
    "kw": [
     "cadena",
-    "runa"
+    "runa",
+    "agotable"
    ],
    "color": "#5a6a8a",
    "icon": "rune",
@@ -2363,7 +2368,8 @@
     1,
     2,
     3
-   ]
+   ],
+   "once": true
   },
   {
    "id": "corazon_dragon",
@@ -3019,7 +3025,8 @@
    "kw": [
     "cadena",
     "runa",
-    "combo"
+    "combo",
+    "agotable"
    ],
    "color": "#5a5a9a",
    "icon": "rune",
@@ -3048,7 +3055,8 @@
      4,
      5
     ]
-   ]
+   ],
+   "once": true
   },
   {
    "id": "bomba_escarcha",

@@ -1,6 +1,10 @@
 // ---------- Novedades (changelog) ----------
 // La primera entrada es siempre la versión actual (GAME_VERSION). Añade una nueva arriba en cada versión.
 const CHANGELOG = [
+  {v: '0.94', date: '3 dic 2026', sec: [
+    ['Piezas', ['Espejo, Runa del eco, Runa espejo y Coro rúnico ahora tienen usos por tiro según su nivel']],
+    ['Interfaz', ['Shift + clic en una pieza de la mochila la coloca en el primer hueco libre de la mesa']],
+  ]},
   {v: '0.93', date: '3 dic 2026', sec: [
     ['Interno', ['Mejoras en las herramientas de pruebas']],
   ]},

@@ -50,7 +50,7 @@ function creaHTML() {
   if (CREA.tab === 'items') {
     body = `<div class="crea-bar"><input id="creaQ" type="search" placeholder="Buscar pieza…" autocomplete="off" value="${CREA.q || ''}">
       <span>Nivel</span>${[1, 2, 3].map(l => `<button class="btn sm ${CREA.lvl === l ? 'go' : ''}" data-c="lvl" data-v="${l}">${l}</button>`).join('')}</div>
-      <p class="crea-hint">Arrastra una pieza a la mesa o haz clic para mandarla a la mochila (${G.bag.length}/${bagCap()}).</p>
+      <p class="crea-hint">Arrastra una pieza a la mesa, Shift + clic para ponerla en el primer hueco libre o clic para la mochila (${G.bag.length}/${bagCap()}).</p>
       <div class="crea-grid">${items.map(d => `<button class="crea-it" data-c="add" data-v="${d.id}" data-q="${d.name.toLowerCase()} ${d.id}" style="--rc:${RC[d.rarity] || '#888'}">${itemImg(d.id, CREA.lvl, 56)}<b>${d.name}</b></button>`).join('')}</div>`;
   } else if (CREA.tab === 'relics') {
     body = `<div class="crea-bar"><input id="creaQ" type="search" placeholder="Buscar reliquia…" autocomplete="off" value="${CREA.q || ''}"><span class="crea-n">${G.P.relics.length} activas</span></div>
@@ -94,7 +94,9 @@ function creaClick(ev) {
   const v = b.dataset.v, A = {
     tab() { CREA.tab = v; CREA.q = ''; },
     lvl() { CREA.lvl = +v; },
-    add() { if (CREA.dragged) return; if (G.bag.length >= bagCap()) { toast('Mochila llena'); sfx.deny(); return; } G.bag.push(mk(v, CREA.lvl)); sfx.ui(); renderSide(); const h = document.querySelector('.crea-hint'); if (h) h.textContent = `Arrastra una pieza a la mesa o haz clic para mandarla a la mochila (${G.bag.length}/${bagCap()}).`; return 'keep'; },
+    add() { if (CREA.dragged) return;
+      if (ev.shiftKey) { if (CB.mode === 'aim') toEdit(); if (CB.mode === 'prep') placeFirstEmpty(mk(v, CREA.lvl)); return 'keep'; }
+      if (G.bag.length >= bagCap()) { toast('Mochila llena'); sfx.deny(); return; } G.bag.push(mk(v, CREA.lvl)); sfx.ui(); renderSide(); const h = document.querySelector('.crea-hint'); if (h) h.textContent = `Arrastra una pieza a la mesa, Shift + clic para ponerla en el primer hueco libre o clic para la mochila (${G.bag.length}/${bagCap()}).`; return 'keep'; },
     rel() { const i = G.P.relics.indexOf(v); if (i >= 0) G.P.relics.splice(i, 1); else G.P.relics.push(v); hud(); },
     inf() { C.chainInf = !C.chainInf; },
     clearBoard() { eachCell((cl, c, r) => { G.board[r][c] = null; }); if (CB.mode !== 'prep') toEdit(); renderSide(); },
